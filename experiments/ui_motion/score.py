@@ -14,12 +14,20 @@ What is measured, all on 320 px wide frames (differences are mean absolute, 0 to
                                 that should have stayed put.
     static_flicker              over the same pixels, how much the clip changes from frame to frame.
     start, seconds              when the transition starts and how long it takes, from the progress
-                                between the two given frames (10% and 90% of the way). `ref_*` is the
+                                between the two given frames: from the last frame within 10% of the start
+                                to the last frame short of 90% of the way. `ref_*` is the
                                 same for the reference.
     overshoot                   how far progress goes past the end state before settling (0 = none).
     cuts                        frames where the whole picture jumps.
     timing                      v2ui's timing correlation with the reference; below about 0.95 means
                                 the motion happens at different moments (see docs/experiments/metric_ceiling.md).
+
+    align, aligned              a generated clip is usually the page slightly scaled and shifted as a
+                                whole. `align` is the scale and shift (in pixels of the 1280 px stage)
+                                that best lays its first frame over the given first frame; `aligned`
+                                repeats the anchors, the static drift and the transition after applying
+                                them to every frame, leaving out a border. What remains is difference in
+                                content: blur, colour, things that should not be there.
 
 None of this says whether a clip looks right. It says where it differs from the page it was asked
 to animate; a person still has to look at the sheets.
@@ -41,6 +49,7 @@ OUT = HERE / "out"
 SIZE = (320, 180)
 CUT = 25.0            # a frame-to-frame change this large over the whole picture is a cut
 STATIC = 6            # a reference pixel that varies less than this over the clip counts as static
+BORDER = 10           # pixels left out on every side after aligning: the shift wraps the edges around
 
 
 def still(path: Path) -> np.ndarray:
@@ -57,12 +66,75 @@ def transition(frames: np.ndarray, first: np.ndarray, last: np.ndarray, fps: flo
     if hi - lo < 0.05:
         return {"start": None, "seconds": None, "overshoot": 0.0}
     p = (raw - lo) / (hi - lo)
-    begun, done = np.flatnonzero(p > 0.1), np.flatnonzero(p > 0.9)
-    start = float(begun[0] / fps) if len(begun) else None
-    seconds = float((done[0] - begun[0]) / fps) if len(begun) and len(done) else None
+    # The last frame still at the start and the last frame not yet at the end: a first crossing
+    # would be set off by noise when the two given frames differ little.
+    before, unfinished = np.flatnonzero(p <= 0.1), np.flatnonzero(p < 0.9)
+    begin = int(before[-1]) + 1 if len(before) else 0
+    end = int(unfinished[-1]) + 1 if len(unfinished) else 0
+    start = float(begin / fps) if begin < len(p) else None
+    seconds = float((end - begin) / fps) if start is not None and end > begin else None
     return {"start": None if start is None else round(start, 2),
             "seconds": None if seconds is None else round(seconds, 2),
             "overshoot": round(max(0.0, float(p.max()) - 1.0), 2)}
+
+
+def _gray(x: np.ndarray) -> np.ndarray:
+    g = x.astype(np.float64).mean(axis=-1)
+    return g - g.mean()
+
+
+def _scaled(frame: np.ndarray, scale: float) -> np.ndarray:
+    """`frame` (h, w, 3 uint8) resized by `scale` about its centre, on a canvas of the same size."""
+    h, w = frame.shape[:2]
+    nw, nh = max(8, round(w * scale)), max(8, round(h * scale))
+    img = Image.fromarray(frame).resize((nw, nh), Image.BICUBIC)
+    canvas = Image.new("RGB", (w, h))
+    canvas.paste(img, ((w - nw) // 2, (h - nh) // 2))
+    return np.asarray(canvas)
+
+
+def find_alignment(frame: np.ndarray, target: np.ndarray) -> tuple[float, int, int]:
+    """Scale and whole-pixel shift (dx, dy) that best lay `frame` over `target`, by cross-correlation."""
+    ft = np.fft.rfft2(_gray(target))
+    best = (-1.0, 1.0, 0, 0)
+    for scale in np.arange(0.96, 1.0401, 0.004):
+        g = _gray(_scaled(frame, float(scale)))
+        corr = np.fft.irfft2(ft * np.conj(np.fft.rfft2(g)), s=g.shape)
+        dy, dx = np.unravel_index(int(corr.argmax()), corr.shape)
+        value = float(corr.max() / (np.linalg.norm(g) * np.linalg.norm(_gray(target)) + 1e-9))
+        if value > best[0]:
+            h, w = g.shape
+            best = (value, float(scale), int(dx - w if dx > w // 2 else dx), int(dy - h if dy > h // 2 else dy))
+    return best[1], best[2], best[3]
+
+
+def apply_alignment(frames: np.ndarray, scale: float, dx: int, dy: int) -> np.ndarray:
+    return np.stack([np.roll(_scaled(f, scale), (dy, dx), axis=(0, 1)) for f in frames])
+
+
+def halve(frames: np.ndarray) -> np.ndarray:
+    """Frames at 640x360 down to SIZE by averaging 2x2 blocks."""
+    n, h, w, c = frames.shape
+    return frames.reshape(n, h // 2, 2, w // 2, 2, c).mean(axis=(2, 4)).astype(np.int16)
+
+
+def aligned_scores(clip: Path, case_dir: Path, ref: np.ndarray, fps: float) -> tuple[dict, dict]:
+    big = (SIZE[0] * 2, SIZE[1] * 2)
+    gen = all_frames(clip, big)
+    first_big = np.asarray(Image.open(case_dir / "first.png").convert("RGB").resize(big, Image.BOX))
+    scale, dx, dy = find_alignment(gen[0], first_big)
+    gen = halve(apply_alignment(gen, scale, dx, dy))
+    first, last = still(case_dir / "first.png"), still(case_dir / "last.png")
+    b = BORDER
+    inner = (slice(None), slice(b, -b), slice(b, -b))
+    static = ((ref.max(axis=0) - ref.min(axis=0)).max(axis=-1) < STATIC)[b:-b, b:-b]
+    g, f, l = gen[inner], first[b:-b, b:-b], last[b:-b, b:-b]
+    out = {"anchor_first": round(float(np.abs(g[0] - f).mean()), 2),
+           "anchor_last": round(float(np.abs(g[-1] - l).mean()), 2),
+           "static_drift": round(float(np.abs(g - f)[:, static].mean()), 2)}
+    out.update(transition(g, f, l, fps))
+    k = 1280 / big[0]
+    return {"scale": round(scale, 3), "dx": round(dx * k), "dy": round(dy * k)}, out
 
 
 def score_clip(clip: Path, case_dir: Path) -> dict:
@@ -87,6 +159,7 @@ def score_clip(clip: Path, case_dir: Path) -> dict:
     }
     row.update(transition(gen, first, last, info["fps"]))
     row.update({f"ref_{k}": v for k, v in transition(ref, first, last, ref_info["fps"]).items() if k != "overshoot"})
+    row["align"], row["aligned"] = aligned_scores(clip, case_dir, ref, info["fps"])
     sheet(clip, case_dir, info, ref_info)
     return row
 
@@ -115,6 +188,9 @@ def main() -> int:
               f"drift {row['static_drift']:5.2f} flicker {row['static_flicker']:4.2f}  "
               f"start {row['start']} (ref {row['ref_start']})  takes {row['seconds']} (ref {row['ref_seconds']})  "
               f"overshoot {row['overshoot']}  cuts {row['cuts']}  timing {row['timing']}", flush=True)
+        print(f"{'':45s} aligned {row['align']}: first {row['aligned']['anchor_first']:5.2f} "
+              f"last {row['aligned']['anchor_last']:5.2f}  drift {row['aligned']['static_drift']:5.2f}  "
+              f"start {row['aligned']['start']}  takes {row['aligned']['seconds']}", flush=True)
     (HERE / "results.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
     print(f"{len(results)} clips, wrote {HERE / 'results.json'}")
     return 0
