@@ -7,7 +7,6 @@ Two reports:
 from __future__ import annotations
 
 import json
-import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -66,9 +65,7 @@ def diff(source: str | Path, html: str | Path, out: str | Path, times: list[floa
         anim.close()
 
     if len(rows) > 1:
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-pattern_type", "glob", "-i", str(out / "pair_*.png"),
-                        "-vf", f"scale=800:-2,tile=2x{(len(rows) + 1) // 2}:padding=6:color=0x000000",
-                        "-frames:v", "1", str(out / "sheet.png")], check=True)
+        _sheet([out / r["pair"] for r in rows], out / "sheet.png")
     diffs = [r["diff"] for r in rows]
     report.update({
         "rows": rows,
@@ -79,6 +76,20 @@ def diff(source: str | Path, html: str | Path, out: str | Path, times: list[floa
     })
     (out / "diff.json").write_text(json.dumps(report, indent=1))
     return report
+
+
+def _sheet(pairs: list[Path], out: Path, width: int = 800, columns: int = 2, padding: int = 6) -> None:
+    """Tile the pair images into one overview. Done with Pillow: ffmpeg on Windows cannot glob."""
+    tiles = []
+    for p in pairs:
+        img = Image.open(p)
+        tiles.append(img.resize((width, round(width * img.height / img.width / 2) * 2), Image.BOX))
+    h = tiles[0].height
+    rows = (len(tiles) + columns - 1) // columns
+    sheet = Image.new("RGB", (columns * width + (columns - 1) * padding, rows * h + (rows - 1) * padding))
+    for i, tile in enumerate(tiles):
+        sheet.paste(tile, ((i % columns) * (width + padding), (i // columns) * (h + padding)))
+    sheet.save(out)
 
 
 def _timing(source: Path, anim, info: dict, size: tuple[int, int], offset: float) -> dict:

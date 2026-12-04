@@ -1,0 +1,3172 @@
+{
+ "fps": 24,
+ "stage": [
+  960,
+  540
+ ],
+ "score_size": [
+  192,
+  108
+ ],
+ "reference": {
+  "ease": "power2.inOut",
+  "k": 1.0,
+  "delay": 0.0,
+  "gap": 0.08
+ },
+ "ceiling": [
+  {
+   "scene": "slide",
+   "source": "same page captured twice",
+   "diff_mean": 0.0,
+   "diff_max": 0.0,
+   "ssim_mean": 1.0,
+   "stills_diff_mean": 0.0,
+   "stills_diff_max": 0.0,
+   "timing_corr": 1.0,
+   "best_lag": 0,
+   "best_lag_corr": 1.0,
+   "clipped_corr": 1.0,
+   "profile_l1": 0.0,
+   "px_mean": 0.0,
+   "px_max": 0.0,
+   "opacity_mean": 0.0
+  },
+  {
+   "scene": "slide",
+   "source": "h264 crf16 (v2ui render)",
+   "diff_mean": 0.775,
+   "diff_max": 0.846,
+   "ssim_mean": 0.9997,
+   "stills_diff_mean": 0.784,
+   "stills_diff_max": 0.846,
+   "timing_corr": 0.9999,
+   "best_lag": 0,
+   "best_lag_corr": 0.9999,
+   "clipped_corr": 0.999,
+   "profile_l1": 0.0085
+  },
+  {
+   "scene": "slide",
+   "source": "h264 crf30",
+   "diff_mean": 0.778,
+   "diff_max": 0.85,
+   "ssim_mean": 0.9997,
+   "stills_diff_mean": 0.787,
+   "stills_diff_max": 0.85,
+   "timing_corr": 0.9999,
+   "best_lag": 0,
+   "best_lag_corr": 0.9999,
+   "clipped_corr": 0.948,
+   "profile_l1": 0.0095
+  },
+  {
+   "scene": "slide",
+   "source": "h264 crf40",
+   "diff_mean": 0.797,
+   "diff_max": 0.872,
+   "ssim_mean": 0.9995,
+   "stills_diff_mean": 0.804,
+   "stills_diff_max": 0.855,
+   "timing_corr": 0.9999,
+   "best_lag": 0,
+   "best_lag_corr": 0.9999,
+   "clipped_corr": 0.97,
+   "profile_l1": 0.0109
+  },
+  {
+   "scene": "slide",
+   "source": "temporal noise",
+   "diff_mean": 2.651,
+   "diff_max": 2.736,
+   "ssim_mean": 0.9565,
+   "stills_diff_mean": 2.659,
+   "stills_diff_max": 2.736,
+   "timing_corr": 0.9999,
+   "best_lag": 0,
+   "best_lag_corr": 0.9999,
+   "clipped_corr": 0.9723,
+   "profile_l1": 0.6704
+  },
+  {
+   "scene": "slide",
+   "source": "heavy temporal noise",
+   "diff_mean": 6.202,
+   "diff_max": 6.288,
+   "ssim_mean": 0.7991,
+   "stills_diff_mean": 6.204,
+   "stills_diff_max": 6.288,
+   "timing_corr": 0.9996,
+   "best_lag": 0,
+   "best_lag_corr": 0.9996,
+   "clipped_corr": 0.9977,
+   "profile_l1": 0.8343
+  },
+  {
+   "scene": "slide",
+   "source": "12 fps source",
+   "diff_mean": 1.181,
+   "diff_max": 6.616,
+   "ssim_mean": 0.9932,
+   "stills_diff_mean": 0.785,
+   "stills_diff_max": 0.848,
+   "timing_corr": 0.651,
+   "best_lag": -1,
+   "best_lag_corr": 0.6542,
+   "clipped_corr": 0.6364,
+   "profile_l1": 0.5013
+  },
+  {
+   "scene": "slide",
+   "source": "8 fps source",
+   "diff_mean": 1.314,
+   "diff_max": 6.495,
+   "ssim_mean": 0.9904,
+   "stills_diff_mean": 1.487,
+   "stills_diff_max": 4.743,
+   "timing_corr": 0.521,
+   "best_lag": 0,
+   "best_lag_corr": 0.521,
+   "clipped_corr": 0.3961,
+   "profile_l1": 0.6577
+  },
+  {
+   "scene": "stagger",
+   "source": "same page captured twice",
+   "diff_mean": 0.0,
+   "diff_max": 0.0,
+   "ssim_mean": 1.0,
+   "stills_diff_mean": 0.0,
+   "stills_diff_max": 0.0,
+   "timing_corr": 1.0,
+   "best_lag": 0,
+   "best_lag_corr": 1.0,
+   "clipped_corr": 1.0,
+   "profile_l1": 0.0,
+   "px_mean": 0.0,
+   "px_max": 0.0,
+   "opacity_mean": 0.0
+  },
+  {
+   "scene": "stagger",
+   "source": "h264 crf16 (v2ui render)",
+   "diff_mean": 1.118,
+   "diff_max": 1.341,
+   "ssim_mean": 0.9997,
+   "stills_diff_mean": 1.121,
+   "stills_diff_max": 1.328,
+   "timing_corr": 0.9998,
+   "best_lag": 0,
+   "best_lag_corr": 0.9998,
+   "clipped_corr": 0.994,
+   "profile_l1": 0.0102
+  },
+  {
+   "scene": "stagger",
+   "source": "h264 crf30",
+   "diff_mean": 1.179,
+   "diff_max": 1.459,
+   "ssim_mean": 0.9991,
+   "stills_diff_mean": 1.183,
+   "stills_diff_max": 1.403,
+   "timing_corr": 0.9996,
+   "best_lag": 0,
+   "best_lag_corr": 0.9996,
+   "clipped_corr": 0.9548,
+   "profile_l1": 0.0127
+  },
+  {
+   "scene": "stagger",
+   "source": "h264 crf40",
+   "diff_mean": 1.384,
+   "diff_max": 1.811,
+   "ssim_mean": 0.9958,
+   "stills_diff_mean": 1.407,
+   "stills_diff_max": 1.712,
+   "timing_corr": 0.9983,
+   "best_lag": 0,
+   "best_lag_corr": 0.9983,
+   "clipped_corr": 0.9579,
+   "profile_l1": 0.0229
+  },
+  {
+   "scene": "stagger",
+   "source": "temporal noise",
+   "diff_mean": 2.894,
+   "diff_max": 3.068,
+   "ssim_mean": 0.9626,
+   "stills_diff_mean": 2.896,
+   "stills_diff_max": 3.057,
+   "timing_corr": 0.9987,
+   "best_lag": 0,
+   "best_lag_corr": 0.9987,
+   "clipped_corr": 0.9693,
+   "profile_l1": 0.6475
+  },
+  {
+   "scene": "stagger",
+   "source": "heavy temporal noise",
+   "diff_mean": 6.402,
+   "diff_max": 6.568,
+   "ssim_mean": 0.8262,
+   "stills_diff_mean": 6.401,
+   "stills_diff_max": 6.568,
+   "timing_corr": 0.996,
+   "best_lag": 0,
+   "best_lag_corr": 0.996,
+   "clipped_corr": 0.9867,
+   "profile_l1": 0.8216
+  },
+  {
+   "scene": "stagger",
+   "source": "12 fps source",
+   "diff_mean": 1.53,
+   "diff_max": 7.091,
+   "ssim_mean": 0.992,
+   "stills_diff_mean": 1.12,
+   "stills_diff_max": 1.327,
+   "timing_corr": 0.6205,
+   "best_lag": -1,
+   "best_lag_corr": 0.6467,
+   "clipped_corr": 0.4841,
+   "profile_l1": 0.5086
+  },
+  {
+   "scene": "stagger",
+   "source": "8 fps source",
+   "diff_mean": 1.672,
+   "diff_max": 8.104,
+   "ssim_mean": 0.9889,
+   "stills_diff_mean": 2.088,
+   "stills_diff_max": 5.851,
+   "timing_corr": 0.4751,
+   "best_lag": 1,
+   "best_lag_corr": 0.5224,
+   "clipped_corr": 0.468,
+   "profile_l1": 0.6828
+  },
+  {
+   "scene": "cut",
+   "source": "same page captured twice",
+   "diff_mean": 0.0,
+   "diff_max": 0.0,
+   "ssim_mean": 1.0,
+   "stills_diff_mean": 0.0,
+   "stills_diff_max": 0.0,
+   "timing_corr": 1.0,
+   "best_lag": 0,
+   "best_lag_corr": 1.0,
+   "clipped_corr": 1.0,
+   "profile_l1": 0.0,
+   "px_mean": 0.0,
+   "px_max": 0.0,
+   "opacity_mean": 0.0
+  },
+  {
+   "scene": "cut",
+   "source": "h264 crf16 (v2ui render)",
+   "diff_mean": 1.198,
+   "diff_max": 1.804,
+   "ssim_mean": 0.9998,
+   "stills_diff_mean": 1.139,
+   "stills_diff_max": 1.775,
+   "timing_corr": 1.0,
+   "best_lag": 0,
+   "best_lag_corr": 1.0,
+   "clipped_corr": 0.9994,
+   "profile_l1": 0.0035
+  },
+  {
+   "scene": "cut",
+   "source": "h264 crf30",
+   "diff_mean": 1.201,
+   "diff_max": 1.801,
+   "ssim_mean": 0.9997,
+   "stills_diff_mean": 1.142,
+   "stills_diff_max": 1.771,
+   "timing_corr": 1.0,
+   "best_lag": 0,
+   "best_lag_corr": 1.0,
+   "clipped_corr": 0.9566,
+   "profile_l1": 0.0035
+  },
+  {
+   "scene": "cut",
+   "source": "h264 crf40",
+   "diff_mean": 1.221,
+   "diff_max": 1.807,
+   "ssim_mean": 0.9992,
+   "stills_diff_mean": 1.161,
+   "stills_diff_max": 1.788,
+   "timing_corr": 1.0,
+   "best_lag": 0,
+   "best_lag_corr": 1.0,
+   "clipped_corr": 0.9677,
+   "profile_l1": 0.0037
+  },
+  {
+   "scene": "cut",
+   "source": "temporal noise",
+   "diff_mean": 2.788,
+   "diff_max": 3.051,
+   "ssim_mean": 0.9577,
+   "stills_diff_mean": 2.776,
+   "stills_diff_max": 2.997,
+   "timing_corr": 1.0,
+   "best_lag": 0,
+   "best_lag_corr": 1.0,
+   "clipped_corr": 0.9829,
+   "profile_l1": 0.2479
+  },
+  {
+   "scene": "cut",
+   "source": "heavy temporal noise",
+   "diff_mean": 6.315,
+   "diff_max": 6.559,
+   "ssim_mean": 0.8005,
+   "stills_diff_mean": 6.299,
+   "stills_diff_max": 6.491,
+   "timing_corr": 1.0,
+   "best_lag": 0,
+   "best_lag_corr": 1.0,
+   "clipped_corr": 0.9923,
+   "profile_l1": 0.4512
+  },
+  {
+   "scene": "cut",
+   "source": "12 fps source",
+   "diff_mean": 3.694,
+   "diff_max": 207.38,
+   "ssim_mean": 0.9853,
+   "stills_diff_mean": 1.139,
+   "stills_diff_max": 1.775,
+   "timing_corr": 0.4859,
+   "best_lag": 0,
+   "best_lag_corr": 0.4859,
+   "clipped_corr": 0.576,
+   "profile_l1": 0.5013
+  },
+  {
+   "scene": "cut",
+   "source": "8 fps source",
+   "diff_mean": 3.813,
+   "diff_max": 207.381,
+   "ssim_mean": 0.9828,
+   "stills_diff_mean": 1.722,
+   "stills_diff_max": 4.731,
+   "timing_corr": 0.4854,
+   "best_lag": 0,
+   "best_lag_corr": 0.4854,
+   "clipped_corr": 0.4118,
+   "profile_l1": 0.524
+  }
+ ],
+ "sensitivity": [
+  {
+   "scene": "slide",
+   "group": "ease",
+   "label": "none",
+   "true": {
+    "px_mean": 30.03,
+    "px_max": 115.36,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 2.74,
+    "diff_max": 8.374,
+    "ssim_mean": 0.9746,
+    "stills_diff_mean": 3.086,
+    "stills_diff_max": 8.193,
+    "timing_corr": 0.6709,
+    "best_lag": 0,
+    "best_lag_corr": 0.6709,
+    "clipped_corr": 0.6876,
+    "profile_l1": 0.3774
+   },
+   "vs_clean": {
+    "diff_mean": 2.011,
+    "diff_max": 7.725,
+    "ssim_mean": 0.9748,
+    "stills_diff_mean": 2.355,
+    "stills_diff_max": 7.535,
+    "timing_corr": 0.6638,
+    "best_lag": 0,
+    "best_lag_corr": 0.6638,
+    "clipped_corr": 0.6731,
+    "profile_l1": 0.3829
+   },
+   "vs_noisy": {
+    "diff_mean": 4.594,
+    "diff_max": 10.161,
+    "ssim_mean": 0.9319,
+    "stills_diff_mean": 4.938,
+    "stills_diff_max": 9.991,
+    "timing_corr": 0.667,
+    "best_lag": 0,
+    "best_lag_corr": 0.667,
+    "clipped_corr": 0.7328,
+    "profile_l1": 0.6704
+   }
+  },
+  {
+   "scene": "slide",
+   "group": "ease",
+   "label": "power1.inOut",
+   "true": {
+    "px_mean": 10.02,
+    "px_max": 44.44,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 1.422,
+    "diff_max": 3.69,
+    "ssim_mean": 0.9869,
+    "stills_diff_mean": 1.541,
+    "stills_diff_max": 3.567,
+    "timing_corr": 0.9657,
+    "best_lag": 0,
+    "best_lag_corr": 0.9657,
+    "clipped_corr": 0.9738,
+    "profile_l1": 0.142
+   },
+   "vs_clean": {
+    "diff_mean": 0.671,
+    "diff_max": 2.976,
+    "ssim_mean": 0.9871,
+    "stills_diff_mean": 0.785,
+    "stills_diff_max": 2.825,
+    "timing_corr": 0.963,
+    "best_lag": 0,
+    "best_lag_corr": 0.963,
+    "clipped_corr": 0.968,
+    "profile_l1": 0.1472
+   },
+   "vs_noisy": {
+    "diff_mean": 3.29,
+    "diff_max": 5.542,
+    "ssim_mean": 0.9438,
+    "stills_diff_mean": 3.409,
+    "stills_diff_max": 5.405,
+    "timing_corr": 0.9644,
+    "best_lag": 0,
+    "best_lag_corr": 0.9644,
+    "clipped_corr": 0.9826,
+    "profile_l1": 0.6704
+   }
+  },
+  {
+   "scene": "slide",
+   "group": "ease",
+   "label": "sine.inOut",
+   "true": {
+    "px_mean": 13.64,
+    "px_max": 61.11,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 1.66,
+    "diff_max": 4.789,
+    "ssim_mean": 0.9845,
+    "stills_diff_mean": 1.816,
+    "stills_diff_max": 4.648,
+    "timing_corr": 0.9203,
+    "best_lag": 0,
+    "best_lag_corr": 0.9203,
+    "clipped_corr": 0.9357,
+    "profile_l1": 0.1963
+   },
+   "vs_clean": {
+    "diff_mean": 0.913,
+    "diff_max": 4.093,
+    "ssim_mean": 0.9847,
+    "stills_diff_mean": 1.065,
+    "stills_diff_max": 3.927,
+    "timing_corr": 0.9162,
+    "best_lag": 0,
+    "best_lag_corr": 0.9162,
+    "clipped_corr": 0.9252,
+    "profile_l1": 0.2022
+   },
+   "vs_noisy": {
+    "diff_mean": 3.526,
+    "diff_max": 6.632,
+    "ssim_mean": 0.9415,
+    "stills_diff_mean": 3.681,
+    "stills_diff_max": 6.474,
+    "timing_corr": 0.9183,
+    "best_lag": 0,
+    "best_lag_corr": 0.9183,
+    "clipped_corr": 0.9671,
+    "profile_l1": 0.6704
+   }
+  },
+  {
+   "scene": "slide",
+   "group": "ease",
+   "label": "power3.inOut",
+   "true": {
+    "px_mean": 6.02,
+    "px_max": 31.64,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 1.158,
+    "diff_max": 2.847,
+    "ssim_mean": 0.9905,
+    "stills_diff_mean": 1.207,
+    "stills_diff_max": 2.847,
+    "timing_corr": 0.9835,
+    "best_lag": 0,
+    "best_lag_corr": 0.9835,
+    "clipped_corr": 0.9884,
+    "profile_l1": 0.1087
+   },
+   "vs_clean": {
+    "diff_mean": 0.403,
+    "diff_max": 2.12,
+    "ssim_mean": 0.9907,
+    "stills_diff_mean": 0.451,
+    "stills_diff_max": 2.12,
+    "timing_corr": 0.9852,
+    "best_lag": 0,
+    "best_lag_corr": 0.9852,
+    "clipped_corr": 0.9916,
+    "profile_l1": 0.1048
+   },
+   "vs_noisy": {
+    "diff_mean": 3.03,
+    "diff_max": 4.704,
+    "ssim_mean": 0.9473,
+    "stills_diff_mean": 3.077,
+    "stills_diff_max": 4.692,
+    "timing_corr": 0.9842,
+    "best_lag": 0,
+    "best_lag_corr": 0.9842,
+    "clipped_corr": 0.9433,
+    "profile_l1": 0.6704
+   }
+  },
+  {
+   "scene": "slide",
+   "group": "ease",
+   "label": "power4.inOut",
+   "true": {
+    "px_mean": 10.04,
+    "px_max": 55.76,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 1.423,
+    "diff_max": 4.418,
+    "ssim_mean": 0.9871,
+    "stills_diff_mean": 1.487,
+    "stills_diff_max": 4.413,
+    "timing_corr": 0.9543,
+    "best_lag": 0,
+    "best_lag_corr": 0.9543,
+    "clipped_corr": 0.9693,
+    "profile_l1": 0.1874
+   },
+   "vs_clean": {
+    "diff_mean": 0.673,
+    "diff_max": 3.734,
+    "ssim_mean": 0.9873,
+    "stills_diff_mean": 0.736,
+    "stills_diff_max": 3.708,
+    "timing_corr": 0.9569,
+    "best_lag": 0,
+    "best_lag_corr": 0.9569,
+    "clipped_corr": 0.9755,
+    "profile_l1": 0.1836
+   },
+   "vs_noisy": {
+    "diff_mean": 3.292,
+    "diff_max": 6.252,
+    "ssim_mean": 0.944,
+    "stills_diff_mean": 3.354,
+    "stills_diff_max": 6.238,
+    "timing_corr": 0.9554,
+    "best_lag": 0,
+    "best_lag_corr": 0.9554,
+    "clipped_corr": 0.9063,
+    "profile_l1": 0.6711
+   }
+  },
+  {
+   "scene": "slide",
+   "group": "ease",
+   "label": "power2.out",
+   "true": {
+    "px_mean": 60.04,
+    "px_max": 333.33,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 3.795,
+    "diff_max": 13.882,
+    "ssim_mean": 0.9672,
+    "stills_diff_mean": 4.217,
+    "stills_diff_max": 13.859,
+    "timing_corr": 0.3207,
+    "best_lag": -6,
+    "best_lag_corr": 0.9039,
+    "clipped_corr": 0.3592,
+    "profile_l1": 0.5519
+   },
+   "vs_clean": {
+    "diff_mean": 3.083,
+    "diff_max": 13.29,
+    "ssim_mean": 0.9675,
+    "stills_diff_mean": 3.51,
+    "stills_diff_max": 13.29,
+    "timing_corr": 0.3141,
+    "best_lag": -6,
+    "best_lag_corr": 0.9045,
+    "clipped_corr": 0.3478,
+    "profile_l1": 0.5552
+   },
+   "vs_noisy": {
+    "diff_mean": 5.637,
+    "diff_max": 15.621,
+    "ssim_mean": 0.9249,
+    "stills_diff_mean": 6.052,
+    "stills_diff_max": 15.58,
+    "timing_corr": 0.3194,
+    "best_lag": -6,
+    "best_lag_corr": 0.9035,
+    "clipped_corr": 0.3973,
+    "profile_l1": 0.7051
+   }
+  },
+  {
+   "scene": "slide",
+   "group": "ease",
+   "label": "power2.in",
+   "true": {
+    "px_mean": 59.91,
+    "px_max": 331.79,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 3.789,
+    "diff_max": 13.866,
+    "ssim_mean": 0.967,
+    "stills_diff_mean": 3.211,
+    "stills_diff_max": 13.844,
+    "timing_corr": 0.3116,
+    "best_lag": 6,
+    "best_lag_corr": 0.8894,
+    "clipped_corr": 0.329,
+    "profile_l1": 0.5511
+   },
+   "vs_clean": {
+    "diff_mean": 3.076,
+    "diff_max": 13.29,
+    "ssim_mean": 0.9673,
+    "stills_diff_mean": 2.485,
+    "stills_diff_max": 13.29,
+    "timing_corr": 0.3076,
+    "best_lag": 6,
+    "best_lag_corr": 0.888,
+    "clipped_corr": 0.3198,
+    "profile_l1": 0.553
+   },
+   "vs_noisy": {
+    "diff_mean": 5.631,
+    "diff_max": 15.587,
+    "ssim_mean": 0.9246,
+    "stills_diff_mean": 5.061,
+    "stills_diff_max": 15.576,
+    "timing_corr": 0.3069,
+    "best_lag": 6,
+    "best_lag_corr": 0.8897,
+    "clipped_corr": 0.3566,
+    "profile_l1": 0.7093
+   }
+  },
+  {
+   "scene": "slide",
+   "group": "ease",
+   "label": "back.out(1.7)",
+   "true": {
+    "px_mean": 94.06,
+    "px_max": 484.44,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 4.406,
+    "diff_max": 13.882,
+    "ssim_mean": 0.9599,
+    "stills_diff_mean": 4.66,
+    "stills_diff_max": 13.877,
+    "timing_corr": 0.1023,
+    "best_lag": -7,
+    "best_lag_corr": 0.9095,
+    "clipped_corr": 0.1608,
+    "profile_l1": 0.6525
+   },
+   "vs_clean": {
+    "diff_mean": 3.704,
+    "diff_max": 13.29,
+    "ssim_mean": 0.9602,
+    "stills_diff_mean": 3.958,
+    "stills_diff_max": 13.29,
+    "timing_corr": 0.095,
+    "best_lag": -7,
+    "best_lag_corr": 0.9105,
+    "clipped_corr": 0.1474,
+    "profile_l1": 0.6574
+   },
+   "vs_noisy": {
+    "diff_mean": 6.24,
+    "diff_max": 15.62,
+    "ssim_mean": 0.9178,
+    "stills_diff_mean": 6.491,
+    "stills_diff_max": 15.603,
+    "timing_corr": 0.1005,
+    "best_lag": -7,
+    "best_lag_corr": 0.9103,
+    "clipped_corr": 0.2149,
+    "profile_l1": 0.7139
+   }
+  },
+  {
+   "scene": "slide",
+   "group": "ease",
+   "label": "elastic.out(1,0.4)",
+   "true": {
+    "px_mean": 114.39,
+    "px_max": 752.56,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 4.096,
+    "diff_max": 13.867,
+    "ssim_mean": 0.9644,
+    "stills_diff_mean": 4.258,
+    "stills_diff_max": 13.859,
+    "timing_corr": 0.0209,
+    "best_lag": -8,
+    "best_lag_corr": 0.809,
+    "clipped_corr": 0.1562,
+    "profile_l1": 0.7496
+   },
+   "vs_clean": {
+    "diff_mean": 3.389,
+    "diff_max": 13.29,
+    "ssim_mean": 0.9646,
+    "stills_diff_mean": 3.551,
+    "stills_diff_max": 13.29,
+    "timing_corr": 0.0163,
+    "best_lag": -8,
+    "best_lag_corr": 0.8106,
+    "clipped_corr": 0.1487,
+    "profile_l1": 0.7541
+   },
+   "vs_noisy": {
+    "diff_mean": 5.933,
+    "diff_max": 15.602,
+    "ssim_mean": 0.9221,
+    "stills_diff_mean": 6.093,
+    "stills_diff_max": 15.584,
+    "timing_corr": 0.0195,
+    "best_lag": -8,
+    "best_lag_corr": 0.8102,
+    "clipped_corr": 0.1911,
+    "profile_l1": 0.7704
+   }
+  },
+  {
+   "scene": "slide",
+   "group": "duration",
+   "label": "x0.5",
+   "true": {
+    "px_mean": 60.0,
+    "px_max": 435.94,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 3.394,
+    "diff_max": 13.866,
+    "ssim_mean": 0.9717,
+    "stills_diff_mean": 2.978,
+    "stills_diff_max": 13.859,
+    "timing_corr": 0.211,
+    "best_lag": -5,
+    "best_lag_corr": 0.9055,
+    "clipped_corr": 0.237,
+    "profile_l1": 0.7199
+   },
+   "vs_clean": {
+    "diff_mean": 2.675,
+    "diff_max": 13.29,
+    "ssim_mean": 0.972,
+    "stills_diff_mean": 2.25,
+    "stills_diff_max": 13.289,
+    "timing_corr": 0.2047,
+    "best_lag": -5,
+    "best_lag_corr": 0.909,
+    "clipped_corr": 0.2204,
+    "profile_l1": 0.7247
+   },
+   "vs_noisy": {
+    "diff_mean": 5.24,
+    "diff_max": 15.602,
+    "ssim_mean": 0.9292,
+    "stills_diff_mean": 4.83,
+    "stills_diff_max": 15.583,
+    "timing_corr": 0.2094,
+    "best_lag": -5,
+    "best_lag_corr": 0.9071,
+    "clipped_corr": 0.3259,
+    "profile_l1": 0.7704
+   }
+  },
+  {
+   "scene": "slide",
+   "group": "duration",
+   "label": "x0.8",
+   "true": {
+    "px_mean": 24.0,
+    "px_max": 181.16,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 2.343,
+    "diff_max": 12.7,
+    "ssim_mean": 0.9806,
+    "stills_diff_mean": 2.099,
+    "stills_diff_max": 8.736,
+    "timing_corr": 0.8312,
+    "best_lag": -2,
+    "best_lag_corr": 0.9875,
+    "clipped_corr": 0.8449,
+    "profile_l1": 0.2963
+   },
+   "vs_clean": {
+    "diff_mean": 1.607,
+    "diff_max": 12.127,
+    "ssim_mean": 0.9808,
+    "stills_diff_mean": 1.357,
+    "stills_diff_max": 8.08,
+    "timing_corr": 0.8308,
+    "best_lag": -2,
+    "best_lag_corr": 0.9891,
+    "clipped_corr": 0.8444,
+    "profile_l1": 0.2994
+   },
+   "vs_noisy": {
+    "diff_mean": 4.202,
+    "diff_max": 14.439,
+    "ssim_mean": 0.9377,
+    "stills_diff_mean": 3.962,
+    "stills_diff_max": 10.516,
+    "timing_corr": 0.8316,
+    "best_lag": -2,
+    "best_lag_corr": 0.9882,
+    "clipped_corr": 0.8451,
+    "profile_l1": 0.6704
+   }
+  },
+  {
+   "scene": "slide",
+   "group": "duration",
+   "label": "x0.9",
+   "true": {
+    "px_mean": 12.0,
+    "px_max": 90.77,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 1.553,
+    "diff_max": 6.74,
+    "ssim_mean": 0.9875,
+    "stills_diff_mean": 1.384,
+    "stills_diff_max": 3.887,
+    "timing_corr": 0.9569,
+    "best_lag": -1,
+    "best_lag_corr": 0.9967,
+    "clipped_corr": 0.9584,
+    "profile_l1": 0.1492
+   },
+   "vs_clean": {
+    "diff_mean": 0.804,
+    "diff_max": 6.079,
+    "ssim_mean": 0.9877,
+    "stills_diff_mean": 0.629,
+    "stills_diff_max": 3.15,
+    "timing_corr": 0.957,
+    "best_lag": -1,
+    "best_lag_corr": 0.9975,
+    "clipped_corr": 0.961,
+    "profile_l1": 0.1511
+   },
+   "vs_noisy": {
+    "diff_mean": 3.42,
+    "diff_max": 8.541,
+    "ssim_mean": 0.9444,
+    "stills_diff_mean": 3.253,
+    "stills_diff_max": 5.721,
+    "timing_corr": 0.9574,
+    "best_lag": -1,
+    "best_lag_corr": 0.997,
+    "clipped_corr": 0.933,
+    "profile_l1": 0.6704
+   }
+  },
+  {
+   "scene": "slide",
+   "group": "duration",
+   "label": "x1.1",
+   "true": {
+    "px_mean": 12.0,
+    "px_max": 82.46,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 1.552,
+    "diff_max": 6.223,
+    "ssim_mean": 0.9856,
+    "stills_diff_mean": 1.378,
+    "stills_diff_max": 3.4,
+    "timing_corr": 0.9642,
+    "best_lag": 1,
+    "best_lag_corr": 0.9985,
+    "clipped_corr": 0.9704,
+    "profile_l1": 0.137
+   },
+   "vs_clean": {
+    "diff_mean": 0.804,
+    "diff_max": 5.522,
+    "ssim_mean": 0.9859,
+    "stills_diff_mean": 0.622,
+    "stills_diff_max": 2.667,
+    "timing_corr": 0.9634,
+    "best_lag": 1,
+    "best_lag_corr": 0.998,
+    "clipped_corr": 0.9671,
+    "profile_l1": 0.1373
+   },
+   "vs_noisy": {
+    "diff_mean": 3.42,
+    "diff_max": 8.012,
+    "ssim_mean": 0.9427,
+    "stills_diff_mean": 3.246,
+    "stills_diff_max": 5.24,
+    "timing_corr": 0.9633,
+    "best_lag": 1,
+    "best_lag_corr": 0.9982,
+    "clipped_corr": 0.9599,
+    "profile_l1": 0.6704
+   }
+  },
+  {
+   "scene": "slide",
+   "group": "duration",
+   "label": "x1.25",
+   "true": {
+    "px_mean": 29.99,
+    "px_max": 182.48,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 2.737,
+    "diff_max": 12.785,
+    "ssim_mean": 0.9748,
+    "stills_diff_mean": 2.408,
+    "stills_diff_max": 8.429,
+    "timing_corr": 0.8219,
+    "best_lag": 2,
+    "best_lag_corr": 0.9853,
+    "clipped_corr": 0.8429,
+    "profile_l1": 0.3019
+   },
+   "vs_clean": {
+    "diff_mean": 2.009,
+    "diff_max": 12.215,
+    "ssim_mean": 0.975,
+    "stills_diff_mean": 1.669,
+    "stills_diff_max": 7.776,
+    "timing_corr": 0.819,
+    "best_lag": 2,
+    "best_lag_corr": 0.984,
+    "clipped_corr": 0.8337,
+    "profile_l1": 0.3036
+   },
+   "vs_noisy": {
+    "diff_mean": 4.591,
+    "diff_max": 14.529,
+    "ssim_mean": 0.9322,
+    "stills_diff_mean": 4.266,
+    "stills_diff_max": 10.222,
+    "timing_corr": 0.8195,
+    "best_lag": 2,
+    "best_lag_corr": 0.9844,
+    "clipped_corr": 0.86,
+    "profile_l1": 0.6704
+   }
+  },
+  {
+   "scene": "slide",
+   "group": "duration",
+   "label": "x2.0",
+   "true": {
+    "px_mean": 119.99,
+    "px_max": 436.25,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 6.01,
+    "diff_max": 13.866,
+    "ssim_mean": 0.9427,
+    "stills_diff_mean": 5.711,
+    "stills_diff_max": 13.843,
+    "timing_corr": 0.0116,
+    "best_lag": 10,
+    "best_lag_corr": 0.9146,
+    "clipped_corr": 0.0215,
+    "profile_l1": 0.7258
+   },
+   "vs_clean": {
+    "diff_mean": 5.337,
+    "diff_max": 13.29,
+    "ssim_mean": 0.9429,
+    "stills_diff_mean": 5.03,
+    "stills_diff_max": 13.29,
+    "timing_corr": 0.0109,
+    "best_lag": 10,
+    "best_lag_corr": 0.9109,
+    "clipped_corr": 0.0191,
+    "profile_l1": 0.7268
+   },
+   "vs_noisy": {
+    "diff_mean": 7.827,
+    "diff_max": 15.588,
+    "ssim_mean": 0.9012,
+    "stills_diff_mean": 7.534,
+    "stills_diff_max": 15.582,
+    "timing_corr": 0.0103,
+    "best_lag": 10,
+    "best_lag_corr": 0.9131,
+    "clipped_corr": 0.0297,
+    "profile_l1": 0.6704
+   }
+  },
+  {
+   "scene": "slide",
+   "group": "delay",
+   "label": "+40 ms",
+   "true": {
+    "px_mean": 12.0,
+    "px_max": 85.31,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 1.552,
+    "diff_max": 6.409,
+    "ssim_mean": 0.9862,
+    "stills_diff_mean": 1.388,
+    "stills_diff_max": 3.674,
+    "timing_corr": 0.9628,
+    "best_lag": 1,
+    "best_lag_corr": 0.9998,
+    "clipped_corr": 0.9688,
+    "profile_l1": 0.1405
+   },
+   "vs_clean": {
+    "diff_mean": 0.804,
+    "diff_max": 5.713,
+    "ssim_mean": 0.9864,
+    "stills_diff_mean": 0.632,
+    "stills_diff_max": 2.959,
+    "timing_corr": 0.9626,
+    "best_lag": 1,
+    "best_lag_corr": 0.9999,
+    "clipped_corr": 0.9671,
+    "profile_l1": 0.1408
+   },
+   "vs_noisy": {
+    "diff_mean": 3.42,
+    "diff_max": 8.195,
+    "ssim_mean": 0.9432,
+    "stills_diff_mean": 3.256,
+    "stills_diff_max": 5.506,
+    "timing_corr": 0.9622,
+    "best_lag": 1,
+    "best_lag_corr": 0.9999,
+    "clipped_corr": 0.9495,
+    "profile_l1": 0.6704
+   }
+  },
+  {
+   "scene": "slide",
+   "group": "delay",
+   "label": "+80 ms",
+   "true": {
+    "px_mean": 24.0,
+    "px_max": 162.15,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 2.343,
+    "diff_max": 11.435,
+    "ssim_mean": 0.9786,
+    "stills_diff_mean": 1.994,
+    "stills_diff_max": 5.814,
+    "timing_corr": 0.8649,
+    "best_lag": 2,
+    "best_lag_corr": 0.9997,
+    "clipped_corr": 0.8827,
+    "profile_l1": 0.2674
+   },
+   "vs_clean": {
+    "diff_mean": 1.607,
+    "diff_max": 10.86,
+    "ssim_mean": 0.9789,
+    "stills_diff_mean": 1.248,
+    "stills_diff_max": 5.134,
+    "timing_corr": 0.8633,
+    "best_lag": 2,
+    "best_lag_corr": 0.9997,
+    "clipped_corr": 0.8763,
+    "profile_l1": 0.2687
+   },
+   "vs_noisy": {
+    "diff_mean": 4.202,
+    "diff_max": 13.173,
+    "ssim_mean": 0.9358,
+    "stills_diff_mean": 3.856,
+    "stills_diff_max": 7.622,
+    "timing_corr": 0.8634,
+    "best_lag": 2,
+    "best_lag_corr": 0.9997,
+    "clipped_corr": 0.883,
+    "profile_l1": 0.6704
+   }
+  },
+  {
+   "scene": "slide",
+   "group": "delay",
+   "label": "+160 ms",
+   "true": {
+    "px_mean": 48.0,
+    "px_max": 292.58,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 3.494,
+    "diff_max": 13.866,
+    "ssim_mean": 0.9684,
+    "stills_diff_mean": 3.391,
+    "stills_diff_max": 12.712,
+    "timing_corr": 0.5663,
+    "best_lag": 4,
+    "best_lag_corr": 0.9989,
+    "clipped_corr": 0.5942,
+    "profile_l1": 0.4833
+   },
+   "vs_clean": {
+    "diff_mean": 2.778,
+    "diff_max": 13.29,
+    "ssim_mean": 0.9686,
+    "stills_diff_mean": 2.668,
+    "stills_diff_max": 12.128,
+    "timing_corr": 0.5624,
+    "best_lag": 4,
+    "best_lag_corr": 0.9989,
+    "clipped_corr": 0.5819,
+    "profile_l1": 0.4865
+   },
+   "vs_noisy": {
+    "diff_mean": 5.34,
+    "diff_max": 15.585,
+    "ssim_mean": 0.926,
+    "stills_diff_mean": 5.239,
+    "stills_diff_max": 14.462,
+    "timing_corr": 0.5629,
+    "best_lag": 4,
+    "best_lag_corr": 0.9989,
+    "clipped_corr": 0.6343,
+    "profile_l1": 0.6734
+   }
+  },
+  {
+   "scene": "slide",
+   "group": "delay",
+   "label": "+320 ms",
+   "true": {
+    "px_mean": 95.99,
+    "px_max": 470.38,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 4.669,
+    "diff_max": 13.866,
+    "ssim_mean": 0.9575,
+    "stills_diff_mean": 4.746,
+    "stills_diff_max": 13.844,
+    "timing_corr": -0.0202,
+    "best_lag": 8,
+    "best_lag_corr": 0.9955,
+    "clipped_corr": -0.0078,
+    "profile_l1": 0.7806
+   },
+   "vs_clean": {
+    "diff_mean": 3.973,
+    "diff_max": 13.29,
+    "ssim_mean": 0.9578,
+    "stills_diff_mean": 4.046,
+    "stills_diff_max": 13.29,
+    "timing_corr": -0.0233,
+    "best_lag": 8,
+    "best_lag_corr": 0.9955,
+    "clipped_corr": -0.0153,
+    "profile_l1": 0.7834
+   },
+   "vs_noisy": {
+    "diff_mean": 6.502,
+    "diff_max": 15.589,
+    "ssim_mean": 0.9154,
+    "stills_diff_mean": 6.579,
+    "stills_diff_max": 15.582,
+    "timing_corr": -0.0239,
+    "best_lag": 8,
+    "best_lag_corr": 0.9956,
+    "clipped_corr": 0.0209,
+    "profile_l1": 0.7123
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "ease",
+   "label": "none",
+   "true": {
+    "px_mean": 1.13,
+    "px_max": 11.52,
+    "opacity_mean": 0.0188
+   },
+   "vs_video": {
+    "diff_mean": 1.869,
+    "diff_max": 6.977,
+    "ssim_mean": 0.9851,
+    "stills_diff_mean": 1.894,
+    "stills_diff_max": 6.573,
+    "timing_corr": 0.9842,
+    "best_lag": 0,
+    "best_lag_corr": 0.9842,
+    "clipped_corr": 0.9778,
+    "profile_l1": 0.0839
+   },
+   "vs_clean": {
+    "diff_mean": 0.805,
+    "diff_max": 6.262,
+    "ssim_mean": 0.9857,
+    "stills_diff_mean": 0.824,
+    "stills_diff_max": 5.796,
+    "timing_corr": 0.9846,
+    "best_lag": 0,
+    "best_lag_corr": 0.9846,
+    "clipped_corr": 0.9809,
+    "profile_l1": 0.0787
+   },
+   "vs_noisy": {
+    "diff_mean": 3.61,
+    "diff_max": 8.463,
+    "ssim_mean": 0.9484,
+    "stills_diff_mean": 3.637,
+    "stills_diff_max": 8.122,
+    "timing_corr": 0.9839,
+    "best_lag": 0,
+    "best_lag_corr": 0.9839,
+    "clipped_corr": 0.9537,
+    "profile_l1": 0.6452
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "ease",
+   "label": "power1.inOut",
+   "true": {
+    "px_mean": 0.38,
+    "px_max": 4.44,
+    "opacity_mean": 0.0063
+   },
+   "vs_video": {
+    "diff_mean": 1.349,
+    "diff_max": 3.027,
+    "ssim_mean": 0.9954,
+    "stills_diff_mean": 1.36,
+    "stills_diff_max": 2.929,
+    "timing_corr": 0.998,
+    "best_lag": 0,
+    "best_lag_corr": 0.998,
+    "clipped_corr": 0.9924,
+    "profile_l1": 0.0316
+   },
+   "vs_clean": {
+    "diff_mean": 0.274,
+    "diff_max": 2.214,
+    "ssim_mean": 0.996,
+    "stills_diff_mean": 0.285,
+    "stills_diff_max": 2.122,
+    "timing_corr": 0.9982,
+    "best_lag": 0,
+    "best_lag_corr": 0.9982,
+    "clipped_corr": 0.9979,
+    "profile_l1": 0.0261
+   },
+   "vs_noisy": {
+    "diff_mean": 3.1,
+    "diff_max": 4.566,
+    "ssim_mean": 0.9585,
+    "stills_diff_mean": 3.111,
+    "stills_diff_max": 4.51,
+    "timing_corr": 0.9969,
+    "best_lag": 0,
+    "best_lag_corr": 0.9969,
+    "clipped_corr": 0.9665,
+    "profile_l1": 0.6466
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "ease",
+   "label": "sine.inOut",
+   "true": {
+    "px_mean": 0.51,
+    "px_max": 6.11,
+    "opacity_mean": 0.0086
+   },
+   "vs_video": {
+    "diff_mean": 1.444,
+    "diff_max": 3.812,
+    "ssim_mean": 0.9935,
+    "stills_diff_mean": 1.459,
+    "stills_diff_max": 3.67,
+    "timing_corr": 0.9964,
+    "best_lag": 0,
+    "best_lag_corr": 0.9964,
+    "clipped_corr": 0.9902,
+    "profile_l1": 0.0401
+   },
+   "vs_clean": {
+    "diff_mean": 0.373,
+    "diff_max": 3.062,
+    "ssim_mean": 0.9941,
+    "stills_diff_mean": 0.385,
+    "stills_diff_max": 2.873,
+    "timing_corr": 0.9966,
+    "best_lag": 0,
+    "best_lag_corr": 0.9966,
+    "clipped_corr": 0.9961,
+    "profile_l1": 0.0347
+   },
+   "vs_noisy": {
+    "diff_mean": 3.193,
+    "diff_max": 5.337,
+    "ssim_mean": 0.9566,
+    "stills_diff_mean": 3.208,
+    "stills_diff_max": 5.243,
+    "timing_corr": 0.9952,
+    "best_lag": 0,
+    "best_lag_corr": 0.9952,
+    "clipped_corr": 0.9631,
+    "profile_l1": 0.6457
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "ease",
+   "label": "power3.inOut",
+   "true": {
+    "px_mean": 0.23,
+    "px_max": 3.16,
+    "opacity_mean": 0.0038
+   },
+   "vs_video": {
+    "diff_mean": 1.248,
+    "diff_max": 2.346,
+    "ssim_mean": 0.9976,
+    "stills_diff_mean": 1.265,
+    "stills_diff_max": 2.346,
+    "timing_corr": 0.999,
+    "best_lag": 0,
+    "best_lag_corr": 0.999,
+    "clipped_corr": 0.9941,
+    "profile_l1": 0.0197
+   },
+   "vs_clean": {
+    "diff_mean": 0.167,
+    "diff_max": 1.421,
+    "ssim_mean": 0.9978,
+    "stills_diff_mean": 0.179,
+    "stills_diff_max": 1.367,
+    "timing_corr": 0.9992,
+    "best_lag": 0,
+    "best_lag_corr": 0.9992,
+    "clipped_corr": 0.9991,
+    "profile_l1": 0.0156
+   },
+   "vs_noisy": {
+    "diff_mean": 3.007,
+    "diff_max": 3.947,
+    "ssim_mean": 0.9605,
+    "stills_diff_mean": 3.025,
+    "stills_diff_max": 3.947,
+    "timing_corr": 0.9981,
+    "best_lag": 0,
+    "best_lag_corr": 0.9981,
+    "clipped_corr": 0.9721,
+    "profile_l1": 0.6485
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "ease",
+   "label": "power4.inOut",
+   "true": {
+    "px_mean": 0.38,
+    "px_max": 5.58,
+    "opacity_mean": 0.0063
+   },
+   "vs_video": {
+    "diff_mean": 1.354,
+    "diff_max": 3.264,
+    "ssim_mean": 0.9955,
+    "stills_diff_mean": 1.382,
+    "stills_diff_max": 3.264,
+    "timing_corr": 0.9973,
+    "best_lag": 0,
+    "best_lag_corr": 0.9973,
+    "clipped_corr": 0.9919,
+    "profile_l1": 0.0312
+   },
+   "vs_clean": {
+    "diff_mean": 0.274,
+    "diff_max": 2.314,
+    "ssim_mean": 0.9957,
+    "stills_diff_mean": 0.3,
+    "stills_diff_max": 2.314,
+    "timing_corr": 0.9976,
+    "best_lag": 0,
+    "best_lag_corr": 0.9976,
+    "clipped_corr": 0.9972,
+    "profile_l1": 0.026
+   },
+   "vs_noisy": {
+    "diff_mean": 3.108,
+    "diff_max": 4.841,
+    "ssim_mean": 0.9585,
+    "stills_diff_mean": 3.137,
+    "stills_diff_max": 4.841,
+    "timing_corr": 0.9966,
+    "best_lag": 0,
+    "best_lag_corr": 0.9966,
+    "clipped_corr": 0.9708,
+    "profile_l1": 0.6499
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "ease",
+   "label": "power2.out",
+   "true": {
+    "px_mean": 2.25,
+    "px_max": 33.33,
+    "opacity_mean": 0.0376
+   },
+   "vs_video": {
+    "diff_mean": 2.55,
+    "diff_max": 12.943,
+    "ssim_mean": 0.977,
+    "stills_diff_mean": 2.511,
+    "stills_diff_max": 10.057,
+    "timing_corr": 0.9262,
+    "best_lag": 0,
+    "best_lag_corr": 0.9262,
+    "clipped_corr": 0.8961,
+    "profile_l1": 0.1572
+   },
+   "vs_clean": {
+    "diff_mean": 1.448,
+    "diff_max": 12.003,
+    "ssim_mean": 0.9776,
+    "stills_diff_mean": 1.408,
+    "stills_diff_max": 9.006,
+    "timing_corr": 0.9268,
+    "best_lag": 0,
+    "best_lag_corr": 0.9268,
+    "clipped_corr": 0.9078,
+    "profile_l1": 0.1522
+   },
+   "vs_noisy": {
+    "diff_mean": 4.294,
+    "diff_max": 14.477,
+    "ssim_mean": 0.9406,
+    "stills_diff_mean": 4.256,
+    "stills_diff_max": 11.624,
+    "timing_corr": 0.9239,
+    "best_lag": 0,
+    "best_lag_corr": 0.9239,
+    "clipped_corr": 0.8597,
+    "profile_l1": 0.6471
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "ease",
+   "label": "power2.in",
+   "true": {
+    "px_mean": 2.25,
+    "px_max": 33.33,
+    "opacity_mean": 0.0375
+   },
+   "vs_video": {
+    "diff_mean": 2.547,
+    "diff_max": 13.203,
+    "ssim_mean": 0.9784,
+    "stills_diff_mean": 2.61,
+    "stills_diff_max": 13.106,
+    "timing_corr": 0.9135,
+    "best_lag": 0,
+    "best_lag_corr": 0.9135,
+    "clipped_corr": 0.8803,
+    "profile_l1": 0.1667
+   },
+   "vs_clean": {
+    "diff_mean": 1.515,
+    "diff_max": 12.777,
+    "ssim_mean": 0.9785,
+    "stills_diff_mean": 1.569,
+    "stills_diff_max": 12.486,
+    "timing_corr": 0.9136,
+    "best_lag": 0,
+    "best_lag_corr": 0.9136,
+    "clipped_corr": 0.8946,
+    "profile_l1": 0.1621
+   },
+   "vs_noisy": {
+    "diff_mean": 4.29,
+    "diff_max": 14.664,
+    "ssim_mean": 0.9417,
+    "stills_diff_mean": 4.357,
+    "stills_diff_max": 14.606,
+    "timing_corr": 0.9157,
+    "best_lag": 0,
+    "best_lag_corr": 0.9157,
+    "clipped_corr": 0.848,
+    "profile_l1": 0.6471
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "ease",
+   "label": "back.out(1.7)",
+   "true": {
+    "px_mean": 3.53,
+    "px_max": 48.44,
+    "opacity_mean": 0.0535
+   },
+   "vs_video": {
+    "diff_mean": 3.249,
+    "diff_max": 18.75,
+    "ssim_mean": 0.9712,
+    "stills_diff_mean": 3.203,
+    "stills_diff_max": 14.462,
+    "timing_corr": 0.8607,
+    "best_lag": 0,
+    "best_lag_corr": 0.8607,
+    "clipped_corr": 0.8197,
+    "profile_l1": 0.2136
+   },
+   "vs_clean": {
+    "diff_mean": 2.152,
+    "diff_max": 17.869,
+    "ssim_mean": 0.9717,
+    "stills_diff_mean": 2.103,
+    "stills_diff_max": 13.44,
+    "timing_corr": 0.8613,
+    "best_lag": 0,
+    "best_lag_corr": 0.8613,
+    "clipped_corr": 0.8415,
+    "profile_l1": 0.2086
+   },
+   "vs_noisy": {
+    "diff_mean": 4.989,
+    "diff_max": 20.261,
+    "ssim_mean": 0.935,
+    "stills_diff_mean": 4.943,
+    "stills_diff_max": 15.999,
+    "timing_corr": 0.8572,
+    "best_lag": 0,
+    "best_lag_corr": 0.8572,
+    "clipped_corr": 0.7737,
+    "profile_l1": 0.6326
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "ease",
+   "label": "elastic.out(1,0.4)",
+   "true": {
+    "px_mean": 4.3,
+    "px_max": 75.26,
+    "opacity_mean": 0.0664
+   },
+   "vs_video": {
+    "diff_mean": 3.569,
+    "diff_max": 21.672,
+    "ssim_mean": 0.9702,
+    "stills_diff_mean": 3.414,
+    "stills_diff_max": 13.524,
+    "timing_corr": 0.7469,
+    "best_lag": 0,
+    "best_lag_corr": 0.7469,
+    "clipped_corr": 0.7137,
+    "profile_l1": 0.3027
+   },
+   "vs_clean": {
+    "diff_mean": 2.474,
+    "diff_max": 20.807,
+    "ssim_mean": 0.9706,
+    "stills_diff_mean": 2.316,
+    "stills_diff_max": 12.49,
+    "timing_corr": 0.7481,
+    "best_lag": 0,
+    "best_lag_corr": 0.7481,
+    "clipped_corr": 0.7347,
+    "profile_l1": 0.2986
+   },
+   "vs_noisy": {
+    "diff_mean": 5.31,
+    "diff_max": 23.186,
+    "ssim_mean": 0.934,
+    "stills_diff_mean": 5.155,
+    "stills_diff_max": 15.071,
+    "timing_corr": 0.7427,
+    "best_lag": 0,
+    "best_lag_corr": 0.7427,
+    "clipped_corr": 0.6777,
+    "profile_l1": 0.6142
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "duration",
+   "label": "x0.5",
+   "true": {
+    "px_mean": 2.25,
+    "px_max": 43.59,
+    "opacity_mean": 0.0375
+   },
+   "vs_video": {
+    "diff_mean": 2.625,
+    "diff_max": 13.57,
+    "ssim_mean": 0.9789,
+    "stills_diff_mean": 2.65,
+    "stills_diff_max": 12.918,
+    "timing_corr": 0.8992,
+    "best_lag": 0,
+    "best_lag_corr": 0.8992,
+    "clipped_corr": 0.8646,
+    "profile_l1": 0.1688
+   },
+   "vs_clean": {
+    "diff_mean": 1.524,
+    "diff_max": 12.684,
+    "ssim_mean": 0.9795,
+    "stills_diff_mean": 1.547,
+    "stills_diff_max": 11.881,
+    "timing_corr": 0.8996,
+    "best_lag": 0,
+    "best_lag_corr": 0.8996,
+    "clipped_corr": 0.8835,
+    "profile_l1": 0.1646
+   },
+   "vs_noisy": {
+    "diff_mean": 4.371,
+    "diff_max": 15.098,
+    "ssim_mean": 0.9424,
+    "stills_diff_mean": 4.398,
+    "stills_diff_max": 14.469,
+    "timing_corr": 0.895,
+    "best_lag": 0,
+    "best_lag_corr": 0.895,
+    "clipped_corr": 0.8156,
+    "profile_l1": 0.6519
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "duration",
+   "label": "x0.8",
+   "true": {
+    "px_mean": 0.9,
+    "px_max": 18.25,
+    "opacity_mean": 0.015
+   },
+   "vs_video": {
+    "diff_mean": 1.768,
+    "diff_max": 6.64,
+    "ssim_mean": 0.9899,
+    "stills_diff_mean": 1.773,
+    "stills_diff_max": 6.354,
+    "timing_corr": 0.9824,
+    "best_lag": 0,
+    "best_lag_corr": 0.9824,
+    "clipped_corr": 0.9718,
+    "profile_l1": 0.0727
+   },
+   "vs_clean": {
+    "diff_mean": 0.662,
+    "diff_max": 5.66,
+    "ssim_mean": 0.9904,
+    "stills_diff_mean": 0.666,
+    "stills_diff_max": 5.285,
+    "timing_corr": 0.9826,
+    "best_lag": 0,
+    "best_lag_corr": 0.9826,
+    "clipped_corr": 0.9792,
+    "profile_l1": 0.0681
+   },
+   "vs_noisy": {
+    "diff_mean": 3.519,
+    "diff_max": 8.192,
+    "ssim_mean": 0.953,
+    "stills_diff_mean": 3.526,
+    "stills_diff_max": 7.92,
+    "timing_corr": 0.98,
+    "best_lag": 0,
+    "best_lag_corr": 0.98,
+    "clipped_corr": 0.9433,
+    "profile_l1": 0.6486
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "duration",
+   "label": "x0.9",
+   "true": {
+    "px_mean": 0.45,
+    "px_max": 8.96,
+    "opacity_mean": 0.0075
+   },
+   "vs_video": {
+    "diff_mean": 1.448,
+    "diff_max": 3.917,
+    "ssim_mean": 0.9948,
+    "stills_diff_mean": 1.462,
+    "stills_diff_max": 3.871,
+    "timing_corr": 0.9955,
+    "best_lag": 0,
+    "best_lag_corr": 0.9955,
+    "clipped_corr": 0.9885,
+    "profile_l1": 0.0391
+   },
+   "vs_clean": {
+    "diff_mean": 0.339,
+    "diff_max": 2.916,
+    "ssim_mean": 0.9952,
+    "stills_diff_mean": 0.351,
+    "stills_diff_max": 2.778,
+    "timing_corr": 0.9957,
+    "best_lag": 0,
+    "best_lag_corr": 0.9957,
+    "clipped_corr": 0.9948,
+    "profile_l1": 0.0343
+   },
+   "vs_noisy": {
+    "diff_mean": 3.201,
+    "diff_max": 5.487,
+    "ssim_mean": 0.9578,
+    "stills_diff_mean": 3.216,
+    "stills_diff_max": 5.45,
+    "timing_corr": 0.9938,
+    "best_lag": 0,
+    "best_lag_corr": 0.9938,
+    "clipped_corr": 0.9628,
+    "profile_l1": 0.6479
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "duration",
+   "label": "x1.1",
+   "true": {
+    "px_mean": 0.45,
+    "px_max": 8.26,
+    "opacity_mean": 0.0075
+   },
+   "vs_video": {
+    "diff_mean": 1.386,
+    "diff_max": 3.513,
+    "ssim_mean": 0.9953,
+    "stills_diff_mean": 1.393,
+    "stills_diff_max": 3.373,
+    "timing_corr": 0.9959,
+    "best_lag": 0,
+    "best_lag_corr": 0.9959,
+    "clipped_corr": 0.9897,
+    "profile_l1": 0.0396
+   },
+   "vs_clean": {
+    "diff_mean": 0.342,
+    "diff_max": 2.993,
+    "ssim_mean": 0.9955,
+    "stills_diff_mean": 0.347,
+    "stills_diff_max": 2.758,
+    "timing_corr": 0.996,
+    "best_lag": 0,
+    "best_lag_corr": 0.996,
+    "clipped_corr": 0.9951,
+    "profile_l1": 0.0342
+   },
+   "vs_noisy": {
+    "diff_mean": 3.142,
+    "diff_max": 5.105,
+    "ssim_mean": 0.9582,
+    "stills_diff_mean": 3.148,
+    "stills_diff_max": 4.934,
+    "timing_corr": 0.9953,
+    "best_lag": 0,
+    "best_lag_corr": 0.9953,
+    "clipped_corr": 0.9657,
+    "profile_l1": 0.6472
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "duration",
+   "label": "x1.25",
+   "true": {
+    "px_mean": 1.13,
+    "px_max": 18.25,
+    "opacity_mean": 0.0188
+   },
+   "vs_video": {
+    "diff_mean": 1.853,
+    "diff_max": 7.369,
+    "ssim_mean": 0.9878,
+    "stills_diff_mean": 1.893,
+    "stills_diff_max": 7.369,
+    "timing_corr": 0.9778,
+    "best_lag": 0,
+    "best_lag_corr": 0.9778,
+    "clipped_corr": 0.9661,
+    "profile_l1": 0.0875
+   },
+   "vs_clean": {
+    "diff_mean": 0.831,
+    "diff_max": 6.866,
+    "ssim_mean": 0.9879,
+    "stills_diff_mean": 0.864,
+    "stills_diff_max": 6.864,
+    "timing_corr": 0.9781,
+    "best_lag": 0,
+    "best_lag_corr": 0.9781,
+    "clipped_corr": 0.9726,
+    "profile_l1": 0.0822
+   },
+   "vs_noisy": {
+    "diff_mean": 3.601,
+    "diff_max": 8.884,
+    "ssim_mean": 0.9509,
+    "stills_diff_mean": 3.642,
+    "stills_diff_max": 8.884,
+    "timing_corr": 0.9783,
+    "best_lag": 0,
+    "best_lag_corr": 0.9783,
+    "clipped_corr": 0.9413,
+    "profile_l1": 0.6465
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "duration",
+   "label": "x2.0",
+   "true": {
+    "px_mean": 4.5,
+    "px_max": 43.63,
+    "opacity_mean": 0.075
+   },
+   "vs_video": {
+    "diff_mean": 3.988,
+    "diff_max": 21.825,
+    "ssim_mean": 0.9594,
+    "stills_diff_mean": 4.007,
+    "stills_diff_max": 19.183,
+    "timing_corr": 0.8072,
+    "best_lag": 0,
+    "best_lag_corr": 0.8072,
+    "clipped_corr": 0.7127,
+    "profile_l1": 0.2884
+   },
+   "vs_clean": {
+    "diff_mean": 3.052,
+    "diff_max": 21.392,
+    "ssim_mean": 0.9593,
+    "stills_diff_mean": 3.07,
+    "stills_diff_max": 18.739,
+    "timing_corr": 0.8087,
+    "best_lag": 0,
+    "best_lag_corr": 0.8087,
+    "clipped_corr": 0.7358,
+    "profile_l1": 0.2827
+   },
+   "vs_noisy": {
+    "diff_mean": 5.708,
+    "diff_max": 23.282,
+    "ssim_mean": 0.9229,
+    "stills_diff_mean": 5.734,
+    "stills_diff_max": 20.629,
+    "timing_corr": 0.815,
+    "best_lag": 0,
+    "best_lag_corr": 0.815,
+    "clipped_corr": 0.6749,
+    "profile_l1": 0.6455
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "delay",
+   "label": "+40 ms",
+   "true": {
+    "px_mean": 0.6,
+    "px_max": 11.21,
+    "opacity_mean": 0.01
+   },
+   "vs_video": {
+    "diff_mean": 1.471,
+    "diff_max": 4.25,
+    "ssim_mean": 0.9935,
+    "stills_diff_mean": 1.479,
+    "stills_diff_max": 4.062,
+    "timing_corr": 0.9935,
+    "best_lag": 0,
+    "best_lag_corr": 0.9935,
+    "clipped_corr": 0.9856,
+    "profile_l1": 0.0484
+   },
+   "vs_clean": {
+    "diff_mean": 0.43,
+    "diff_max": 3.731,
+    "ssim_mean": 0.9936,
+    "stills_diff_mean": 0.436,
+    "stills_diff_max": 3.423,
+    "timing_corr": 0.9936,
+    "best_lag": 0,
+    "best_lag_corr": 0.9936,
+    "clipped_corr": 0.9923,
+    "profile_l1": 0.0435
+   },
+   "vs_noisy": {
+    "diff_mean": 3.224,
+    "diff_max": 5.803,
+    "ssim_mean": 0.9565,
+    "stills_diff_mean": 3.233,
+    "stills_diff_max": 5.618,
+    "timing_corr": 0.9931,
+    "best_lag": 0,
+    "best_lag_corr": 0.9931,
+    "clipped_corr": 0.9607,
+    "profile_l1": 0.6476
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "delay",
+   "label": "+80 ms",
+   "true": {
+    "px_mean": 1.2,
+    "px_max": 20.77,
+    "opacity_mean": 0.02
+   },
+   "vs_video": {
+    "diff_mean": 1.865,
+    "diff_max": 7.487,
+    "ssim_mean": 0.9867,
+    "stills_diff_mean": 1.91,
+    "stills_diff_max": 7.487,
+    "timing_corr": 0.9764,
+    "best_lag": 0,
+    "best_lag_corr": 0.9764,
+    "clipped_corr": 0.963,
+    "profile_l1": 0.0886
+   },
+   "vs_clean": {
+    "diff_mean": 0.835,
+    "diff_max": 6.976,
+    "ssim_mean": 0.9867,
+    "stills_diff_mean": 0.878,
+    "stills_diff_max": 6.937,
+    "timing_corr": 0.9767,
+    "best_lag": 0,
+    "best_lag_corr": 0.9767,
+    "clipped_corr": 0.9719,
+    "profile_l1": 0.0837
+   },
+   "vs_noisy": {
+    "diff_mean": 3.612,
+    "diff_max": 9.009,
+    "ssim_mean": 0.9497,
+    "stills_diff_mean": 3.658,
+    "stills_diff_max": 9.009,
+    "timing_corr": 0.9768,
+    "best_lag": 0,
+    "best_lag_corr": 0.9768,
+    "clipped_corr": 0.9362,
+    "profile_l1": 0.6476
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "delay",
+   "label": "+160 ms",
+   "true": {
+    "px_mean": 2.4,
+    "px_max": 36.14,
+    "opacity_mean": 0.04
+   },
+   "vs_video": {
+    "diff_mean": 2.593,
+    "diff_max": 13.383,
+    "ssim_mean": 0.9761,
+    "stills_diff_mean": 2.646,
+    "stills_diff_max": 13.383,
+    "timing_corr": 0.9154,
+    "best_lag": 0,
+    "best_lag_corr": 0.9154,
+    "clipped_corr": 0.8833,
+    "profile_l1": 0.1692
+   },
+   "vs_clean": {
+    "diff_mean": 1.581,
+    "diff_max": 12.919,
+    "ssim_mean": 0.9762,
+    "stills_diff_mean": 1.632,
+    "stills_diff_max": 12.919,
+    "timing_corr": 0.9161,
+    "best_lag": 0,
+    "best_lag_corr": 0.9161,
+    "clipped_corr": 0.8984,
+    "profile_l1": 0.1643
+   },
+   "vs_noisy": {
+    "diff_mean": 4.333,
+    "diff_max": 14.864,
+    "ssim_mean": 0.9394,
+    "stills_diff_mean": 4.391,
+    "stills_diff_max": 14.864,
+    "timing_corr": 0.918,
+    "best_lag": 0,
+    "best_lag_corr": 0.918,
+    "clipped_corr": 0.8513,
+    "profile_l1": 0.6476
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "delay",
+   "label": "+320 ms",
+   "true": {
+    "px_mean": 4.8,
+    "px_max": 53.81,
+    "opacity_mean": 0.08
+   },
+   "vs_video": {
+    "diff_mean": 3.899,
+    "diff_max": 23.125,
+    "ssim_mean": 0.9622,
+    "stills_diff_mean": 3.908,
+    "stills_diff_max": 21.179,
+    "timing_corr": 0.7446,
+    "best_lag": 0,
+    "best_lag_corr": 0.7446,
+    "clipped_corr": 0.6582,
+    "profile_l1": 0.3198
+   },
+   "vs_clean": {
+    "diff_mean": 2.923,
+    "diff_max": 22.61,
+    "ssim_mean": 0.9622,
+    "stills_diff_mean": 2.929,
+    "stills_diff_max": 20.741,
+    "timing_corr": 0.7461,
+    "best_lag": 0,
+    "best_lag_corr": 0.7461,
+    "clipped_corr": 0.6921,
+    "profile_l1": 0.314
+   },
+   "vs_noisy": {
+    "diff_mean": 5.629,
+    "diff_max": 24.557,
+    "ssim_mean": 0.9256,
+    "stills_diff_mean": 5.645,
+    "stills_diff_max": 22.638,
+    "timing_corr": 0.7527,
+    "best_lag": 0,
+    "best_lag_corr": 0.7527,
+    "clipped_corr": 0.6133,
+    "profile_l1": 0.6475
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "ease",
+   "label": "none",
+   "true": {
+    "px_mean": 30.03,
+    "px_max": 115.36,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 2.922,
+    "diff_max": 8.374,
+    "ssim_mean": 0.978,
+    "stills_diff_mean": 3.24,
+    "stills_diff_max": 8.192,
+    "timing_corr": 0.9994,
+    "best_lag": 0,
+    "best_lag_corr": 0.9994,
+    "clipped_corr": 0.7243,
+    "profile_l1": 0.0579
+   },
+   "vs_clean": {
+    "diff_mean": 1.77,
+    "diff_max": 7.725,
+    "ssim_mean": 0.9782,
+    "stills_diff_mean": 2.158,
+    "stills_diff_max": 7.535,
+    "timing_corr": 0.9994,
+    "best_lag": 0,
+    "best_lag_corr": 0.9994,
+    "clipped_corr": 0.719,
+    "profile_l1": 0.056
+   },
+   "vs_noisy": {
+    "diff_mean": 4.49,
+    "diff_max": 10.161,
+    "ssim_mean": 0.9364,
+    "stills_diff_mean": 4.854,
+    "stills_diff_max": 9.993,
+    "timing_corr": 0.9994,
+    "best_lag": 0,
+    "best_lag_corr": 0.9994,
+    "clipped_corr": 0.7411,
+    "profile_l1": 0.2479
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "ease",
+   "label": "power1.inOut",
+   "true": {
+    "px_mean": 10.02,
+    "px_max": 44.44,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 1.762,
+    "diff_max": 3.909,
+    "ssim_mean": 0.9879,
+    "stills_diff_mean": 1.807,
+    "stills_diff_max": 3.811,
+    "timing_corr": 0.9999,
+    "best_lag": 0,
+    "best_lag_corr": 0.9999,
+    "clipped_corr": 0.9742,
+    "profile_l1": 0.0231
+   },
+   "vs_clean": {
+    "diff_mean": 0.591,
+    "diff_max": 2.976,
+    "ssim_mean": 0.988,
+    "stills_diff_mean": 0.7,
+    "stills_diff_max": 2.512,
+    "timing_corr": 0.9999,
+    "best_lag": 0,
+    "best_lag_corr": 0.9999,
+    "clipped_corr": 0.9725,
+    "profile_l1": 0.0215
+   },
+   "vs_noisy": {
+    "diff_mean": 3.345,
+    "diff_max": 5.542,
+    "ssim_mean": 0.946,
+    "stills_diff_mean": 3.437,
+    "stills_diff_max": 5.098,
+    "timing_corr": 0.9999,
+    "best_lag": 0,
+    "best_lag_corr": 0.9999,
+    "clipped_corr": 0.9753,
+    "profile_l1": 0.2479
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "ease",
+   "label": "sine.inOut",
+   "true": {
+    "px_mean": 13.64,
+    "px_max": 61.11,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 1.971,
+    "diff_max": 4.789,
+    "ssim_mean": 0.9855,
+    "stills_diff_mean": 2.049,
+    "stills_diff_max": 4.633,
+    "timing_corr": 0.9998,
+    "best_lag": 0,
+    "best_lag_corr": 0.9998,
+    "clipped_corr": 0.9393,
+    "profile_l1": 0.0312
+   },
+   "vs_clean": {
+    "diff_mean": 0.804,
+    "diff_max": 4.093,
+    "ssim_mean": 0.9857,
+    "stills_diff_mean": 0.947,
+    "stills_diff_max": 3.374,
+    "timing_corr": 0.9998,
+    "best_lag": 0,
+    "best_lag_corr": 0.9998,
+    "clipped_corr": 0.9352,
+    "profile_l1": 0.0296
+   },
+   "vs_noisy": {
+    "diff_mean": 3.552,
+    "diff_max": 6.632,
+    "ssim_mean": 0.9437,
+    "stills_diff_mean": 3.677,
+    "stills_diff_max": 5.936,
+    "timing_corr": 0.9998,
+    "best_lag": 0,
+    "best_lag_corr": 0.9998,
+    "clipped_corr": 0.9546,
+    "profile_l1": 0.2479
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "ease",
+   "label": "power3.inOut",
+   "true": {
+    "px_mean": 6.02,
+    "px_max": 31.64,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 1.531,
+    "diff_max": 3.295,
+    "ssim_mean": 0.9911,
+    "stills_diff_mean": 1.499,
+    "stills_diff_max": 3.295,
+    "timing_corr": 0.9999,
+    "best_lag": 0,
+    "best_lag_corr": 0.9999,
+    "clipped_corr": 0.9897,
+    "profile_l1": 0.0179
+   },
+   "vs_clean": {
+    "diff_mean": 0.355,
+    "diff_max": 2.109,
+    "ssim_mean": 0.9913,
+    "stills_diff_mean": 0.388,
+    "stills_diff_max": 1.612,
+    "timing_corr": 0.9999,
+    "best_lag": 0,
+    "best_lag_corr": 0.9999,
+    "clipped_corr": 0.9912,
+    "profile_l1": 0.0153
+   },
+   "vs_noisy": {
+    "diff_mean": 3.117,
+    "diff_max": 4.67,
+    "ssim_mean": 0.9491,
+    "stills_diff_mean": 3.131,
+    "stills_diff_max": 4.494,
+    "timing_corr": 0.9999,
+    "best_lag": 0,
+    "best_lag_corr": 0.9999,
+    "clipped_corr": 0.9631,
+    "profile_l1": 0.2479
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "ease",
+   "label": "power4.inOut",
+   "true": {
+    "px_mean": 10.04,
+    "px_max": 55.76,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 1.763,
+    "diff_max": 4.484,
+    "ssim_mean": 0.9882,
+    "stills_diff_mean": 1.732,
+    "stills_diff_max": 4.484,
+    "timing_corr": 0.9998,
+    "best_lag": 0,
+    "best_lag_corr": 0.9998,
+    "clipped_corr": 0.9723,
+    "profile_l1": 0.0295
+   },
+   "vs_clean": {
+    "diff_mean": 0.592,
+    "diff_max": 3.734,
+    "ssim_mean": 0.9883,
+    "stills_diff_mean": 0.625,
+    "stills_diff_max": 2.82,
+    "timing_corr": 0.9998,
+    "best_lag": 0,
+    "best_lag_corr": 0.9998,
+    "clipped_corr": 0.975,
+    "profile_l1": 0.0268
+   },
+   "vs_noisy": {
+    "diff_mean": 3.346,
+    "diff_max": 6.252,
+    "ssim_mean": 0.9463,
+    "stills_diff_mean": 3.361,
+    "stills_diff_max": 5.667,
+    "timing_corr": 0.9998,
+    "best_lag": 0,
+    "best_lag_corr": 0.9998,
+    "clipped_corr": 0.9363,
+    "profile_l1": 0.2479
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "ease",
+   "label": "power2.out",
+   "true": {
+    "px_mean": 60.04,
+    "px_max": 333.33,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 3.849,
+    "diff_max": 13.857,
+    "ssim_mean": 0.9737,
+    "stills_diff_mean": 4.175,
+    "stills_diff_max": 13.482,
+    "timing_corr": 0.9985,
+    "best_lag": 0,
+    "best_lag_corr": 0.9985,
+    "clipped_corr": 0.4455,
+    "profile_l1": 0.0836
+   },
+   "vs_clean": {
+    "diff_mean": 2.715,
+    "diff_max": 13.29,
+    "ssim_mean": 0.9738,
+    "stills_diff_mean": 3.112,
+    "stills_diff_max": 12.903,
+    "timing_corr": 0.9985,
+    "best_lag": 0,
+    "best_lag_corr": 0.9985,
+    "clipped_corr": 0.4442,
+    "profile_l1": 0.0812
+   },
+   "vs_noisy": {
+    "diff_mean": 5.405,
+    "diff_max": 15.582,
+    "ssim_mean": 0.9322,
+    "stills_diff_mean": 5.774,
+    "stills_diff_max": 15.219,
+    "timing_corr": 0.9986,
+    "best_lag": 0,
+    "best_lag_corr": 0.9986,
+    "clipped_corr": 0.4478,
+    "profile_l1": 0.2563
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "ease",
+   "label": "power2.in",
+   "true": {
+    "px_mean": 59.91,
+    "px_max": 331.79,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 3.845,
+    "diff_max": 13.865,
+    "ssim_mean": 0.9738,
+    "stills_diff_mean": 3.377,
+    "stills_diff_max": 13.841,
+    "timing_corr": 0.9985,
+    "best_lag": 0,
+    "best_lag_corr": 0.9985,
+    "clipped_corr": 0.4307,
+    "profile_l1": 0.0834
+   },
+   "vs_clean": {
+    "diff_mean": 2.709,
+    "diff_max": 13.29,
+    "ssim_mean": 0.9739,
+    "stills_diff_mean": 2.295,
+    "stills_diff_max": 13.29,
+    "timing_corr": 0.9985,
+    "best_lag": 0,
+    "best_lag_corr": 0.9985,
+    "clipped_corr": 0.4322,
+    "profile_l1": 0.0808
+   },
+   "vs_noisy": {
+    "diff_mean": 5.404,
+    "diff_max": 15.594,
+    "ssim_mean": 0.9323,
+    "stills_diff_mean": 4.99,
+    "stills_diff_max": 15.578,
+    "timing_corr": 0.9985,
+    "best_lag": 0,
+    "best_lag_corr": 0.9985,
+    "clipped_corr": 0.4242,
+    "profile_l1": 0.2574
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "ease",
+   "label": "back.out(1.7)",
+   "true": {
+    "px_mean": 94.06,
+    "px_max": 484.44,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 4.387,
+    "diff_max": 13.877,
+    "ssim_mean": 0.968,
+    "stills_diff_mean": 4.618,
+    "stills_diff_max": 13.877,
+    "timing_corr": 0.9973,
+    "best_lag": 0,
+    "best_lag_corr": 0.9973,
+    "clipped_corr": 0.2706,
+    "profile_l1": 0.1064
+   },
+   "vs_clean": {
+    "diff_mean": 3.262,
+    "diff_max": 13.29,
+    "ssim_mean": 0.9682,
+    "stills_diff_mean": 3.561,
+    "stills_diff_max": 13.29,
+    "timing_corr": 0.9973,
+    "best_lag": 0,
+    "best_lag_corr": 0.9973,
+    "clipped_corr": 0.2701,
+    "profile_l1": 0.1042
+   },
+   "vs_noisy": {
+    "diff_mean": 5.935,
+    "diff_max": 15.603,
+    "ssim_mean": 0.9268,
+    "stills_diff_mean": 6.209,
+    "stills_diff_max": 15.603,
+    "timing_corr": 0.9973,
+    "best_lag": 0,
+    "best_lag_corr": 0.9973,
+    "clipped_corr": 0.2733,
+    "profile_l1": 0.2627
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "ease",
+   "label": "elastic.out(1,0.4)",
+   "true": {
+    "px_mean": 114.39,
+    "px_max": 752.56,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 4.116,
+    "diff_max": 13.855,
+    "ssim_mean": 0.972,
+    "stills_diff_mean": 4.216,
+    "stills_diff_max": 13.349,
+    "timing_corr": 0.9953,
+    "best_lag": 0,
+    "best_lag_corr": 0.9953,
+    "clipped_corr": 0.2808,
+    "profile_l1": 0.1243
+   },
+   "vs_clean": {
+    "diff_mean": 2.985,
+    "diff_max": 13.29,
+    "ssim_mean": 0.9722,
+    "stills_diff_mean": 3.153,
+    "stills_diff_max": 12.762,
+    "timing_corr": 0.9953,
+    "best_lag": 0,
+    "best_lag_corr": 0.9953,
+    "clipped_corr": 0.2828,
+    "profile_l1": 0.1219
+   },
+   "vs_noisy": {
+    "diff_mean": 5.666,
+    "diff_max": 15.572,
+    "ssim_mean": 0.9306,
+    "stills_diff_mean": 5.812,
+    "stills_diff_max": 15.081,
+    "timing_corr": 0.9954,
+    "best_lag": 0,
+    "best_lag_corr": 0.9954,
+    "clipped_corr": 0.2731,
+    "profile_l1": 0.2859
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "duration",
+   "label": "x0.5",
+   "true": {
+    "px_mean": 60.0,
+    "px_max": 435.94,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 3.497,
+    "diff_max": 13.855,
+    "ssim_mean": 0.9777,
+    "stills_diff_mean": 2.936,
+    "stills_diff_max": 11.636,
+    "timing_corr": 0.9971,
+    "best_lag": 0,
+    "best_lag_corr": 0.9971,
+    "clipped_corr": 0.3867,
+    "profile_l1": 0.1082
+   },
+   "vs_clean": {
+    "diff_mean": 2.356,
+    "diff_max": 13.29,
+    "ssim_mean": 0.9779,
+    "stills_diff_mean": 1.853,
+    "stills_diff_max": 10.111,
+    "timing_corr": 0.9971,
+    "best_lag": 0,
+    "best_lag_corr": 0.9971,
+    "clipped_corr": 0.3886,
+    "profile_l1": 0.1059
+   },
+   "vs_noisy": {
+    "diff_mean": 5.057,
+    "diff_max": 15.58,
+    "ssim_mean": 0.9361,
+    "stills_diff_mean": 4.549,
+    "stills_diff_max": 12.71,
+    "timing_corr": 0.9971,
+    "best_lag": 0,
+    "best_lag_corr": 0.9971,
+    "clipped_corr": 0.4001,
+    "profile_l1": 0.2778
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "duration",
+   "label": "x0.8",
+   "true": {
+    "px_mean": 24.0,
+    "px_max": 181.16,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 2.571,
+    "diff_max": 12.483,
+    "ssim_mean": 0.9836,
+    "stills_diff_mean": 2.21,
+    "stills_diff_max": 7.737,
+    "timing_corr": 0.9995,
+    "best_lag": 0,
+    "best_lag_corr": 0.9995,
+    "clipped_corr": 0.863,
+    "profile_l1": 0.0457
+   },
+   "vs_clean": {
+    "diff_mean": 1.415,
+    "diff_max": 11.929,
+    "ssim_mean": 0.9837,
+    "stills_diff_mean": 1.115,
+    "stills_diff_max": 6.147,
+    "timing_corr": 0.9995,
+    "best_lag": 0,
+    "best_lag_corr": 0.9995,
+    "clipped_corr": 0.8663,
+    "profile_l1": 0.0437
+   },
+   "vs_noisy": {
+    "diff_mean": 4.144,
+    "diff_max": 14.214,
+    "ssim_mean": 0.9418,
+    "stills_diff_mean": 3.834,
+    "stills_diff_max": 8.873,
+    "timing_corr": 0.9995,
+    "best_lag": 0,
+    "best_lag_corr": 0.9995,
+    "clipped_corr": 0.8538,
+    "profile_l1": 0.2479
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "duration",
+   "label": "x0.9",
+   "true": {
+    "px_mean": 12.0,
+    "px_max": 90.77,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 1.877,
+    "diff_max": 6.724,
+    "ssim_mean": 0.9887,
+    "stills_diff_mean": 1.641,
+    "stills_diff_max": 4.054,
+    "timing_corr": 0.9999,
+    "best_lag": 0,
+    "best_lag_corr": 0.9999,
+    "clipped_corr": 0.9628,
+    "profile_l1": 0.024
+   },
+   "vs_clean": {
+    "diff_mean": 0.708,
+    "diff_max": 6.079,
+    "ssim_mean": 0.9888,
+    "stills_diff_mean": 0.535,
+    "stills_diff_max": 2.397,
+    "timing_corr": 0.9999,
+    "best_lag": 0,
+    "best_lag_corr": 0.9999,
+    "clipped_corr": 0.9655,
+    "profile_l1": 0.0221
+   },
+   "vs_noisy": {
+    "diff_mean": 3.458,
+    "diff_max": 8.523,
+    "ssim_mean": 0.9467,
+    "stills_diff_mean": 3.272,
+    "stills_diff_max": 5.242,
+    "timing_corr": 0.9999,
+    "best_lag": 0,
+    "best_lag_corr": 0.9999,
+    "clipped_corr": 0.9439,
+    "profile_l1": 0.2479
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "duration",
+   "label": "x1.1",
+   "true": {
+    "px_mean": 12.0,
+    "px_max": 82.46,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 1.879,
+    "diff_max": 6.176,
+    "ssim_mean": 0.9871,
+    "stills_diff_mean": 1.666,
+    "stills_diff_max": 3.4,
+    "timing_corr": 0.9999,
+    "best_lag": 0,
+    "best_lag_corr": 0.9999,
+    "clipped_corr": 0.9725,
+    "profile_l1": 0.0222
+   },
+   "vs_clean": {
+    "diff_mean": 0.708,
+    "diff_max": 5.515,
+    "ssim_mean": 0.9872,
+    "stills_diff_mean": 0.555,
+    "stills_diff_max": 2.667,
+    "timing_corr": 0.9999,
+    "best_lag": 0,
+    "best_lag_corr": 0.9999,
+    "clipped_corr": 0.9715,
+    "profile_l1": 0.0201
+   },
+   "vs_noisy": {
+    "diff_mean": 3.461,
+    "diff_max": 7.98,
+    "ssim_mean": 0.9452,
+    "stills_diff_mean": 3.297,
+    "stills_diff_max": 5.244,
+    "timing_corr": 0.9999,
+    "best_lag": 0,
+    "best_lag_corr": 0.9999,
+    "clipped_corr": 0.9669,
+    "profile_l1": 0.2479
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "duration",
+   "label": "x1.25",
+   "true": {
+    "px_mean": 29.99,
+    "px_max": 182.48,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 2.921,
+    "diff_max": 12.725,
+    "ssim_mean": 0.9788,
+    "stills_diff_mean": 2.602,
+    "stills_diff_max": 8.429,
+    "timing_corr": 0.9996,
+    "best_lag": 0,
+    "best_lag_corr": 0.9996,
+    "clipped_corr": 0.859,
+    "profile_l1": 0.0466
+   },
+   "vs_clean": {
+    "diff_mean": 1.768,
+    "diff_max": 12.173,
+    "ssim_mean": 0.9789,
+    "stills_diff_mean": 1.507,
+    "stills_diff_max": 7.776,
+    "timing_corr": 0.9996,
+    "best_lag": 0,
+    "best_lag_corr": 0.9996,
+    "clipped_corr": 0.8564,
+    "profile_l1": 0.0444
+   },
+   "vs_noisy": {
+    "diff_mean": 4.491,
+    "diff_max": 14.444,
+    "ssim_mean": 0.9372,
+    "stills_diff_mean": 4.222,
+    "stills_diff_max": 10.225,
+    "timing_corr": 0.9996,
+    "best_lag": 0,
+    "best_lag_corr": 0.9996,
+    "clipped_corr": 0.866,
+    "profile_l1": 0.2479
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "duration",
+   "label": "x2.0",
+   "true": {
+    "px_mean": 119.99,
+    "px_max": 436.25,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 5.799,
+    "diff_max": 13.865,
+    "ssim_mean": 0.9544,
+    "stills_diff_mean": 5.451,
+    "stills_diff_max": 13.841,
+    "timing_corr": 0.9985,
+    "best_lag": 0,
+    "best_lag_corr": 0.9985,
+    "clipped_corr": 0.1404,
+    "profile_l1": 0.108
+   },
+   "vs_clean": {
+    "diff_mean": 4.7,
+    "diff_max": 13.29,
+    "ssim_mean": 0.9546,
+    "stills_diff_mean": 4.41,
+    "stills_diff_max": 13.289,
+    "timing_corr": 0.9985,
+    "best_lag": 0,
+    "best_lag_corr": 0.9985,
+    "clipped_corr": 0.1452,
+    "profile_l1": 0.105
+   },
+   "vs_noisy": {
+    "diff_mean": 7.335,
+    "diff_max": 15.59,
+    "ssim_mean": 0.9136,
+    "stills_diff_mean": 7.039,
+    "stills_diff_max": 15.584,
+    "timing_corr": 0.9985,
+    "best_lag": 0,
+    "best_lag_corr": 0.9985,
+    "clipped_corr": 0.1257,
+    "profile_l1": 0.2492
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "delay",
+   "label": "+40 ms",
+   "true": {
+    "px_mean": 12.0,
+    "px_max": 85.31,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 1.879,
+    "diff_max": 6.264,
+    "ssim_mean": 0.9875,
+    "stills_diff_mean": 1.654,
+    "stills_diff_max": 3.922,
+    "timing_corr": 0.9999,
+    "best_lag": 0,
+    "best_lag_corr": 0.9999,
+    "clipped_corr": 0.9715,
+    "profile_l1": 0.0226
+   },
+   "vs_clean": {
+    "diff_mean": 0.708,
+    "diff_max": 5.604,
+    "ssim_mean": 0.9877,
+    "stills_diff_mean": 0.542,
+    "stills_diff_max": 2.25,
+    "timing_corr": 0.9999,
+    "best_lag": 0,
+    "best_lag_corr": 0.9999,
+    "clipped_corr": 0.9718,
+    "profile_l1": 0.0206
+   },
+   "vs_noisy": {
+    "diff_mean": 3.461,
+    "diff_max": 8.068,
+    "ssim_mean": 0.9457,
+    "stills_diff_mean": 3.285,
+    "stills_diff_max": 5.112,
+    "timing_corr": 0.9999,
+    "best_lag": 0,
+    "best_lag_corr": 0.9999,
+    "clipped_corr": 0.9596,
+    "profile_l1": 0.2479
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "delay",
+   "label": "+80 ms",
+   "true": {
+    "px_mean": 24.0,
+    "px_max": 162.15,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 2.574,
+    "diff_max": 11.435,
+    "ssim_mean": 0.9817,
+    "stills_diff_mean": 2.191,
+    "stills_diff_max": 5.547,
+    "timing_corr": 0.9997,
+    "best_lag": 0,
+    "best_lag_corr": 0.9997,
+    "clipped_corr": 0.8958,
+    "profile_l1": 0.0414
+   },
+   "vs_clean": {
+    "diff_mean": 1.415,
+    "diff_max": 10.86,
+    "ssim_mean": 0.9819,
+    "stills_diff_mean": 1.09,
+    "stills_diff_max": 4.38,
+    "timing_corr": 0.9997,
+    "best_lag": 0,
+    "best_lag_corr": 0.9997,
+    "clipped_corr": 0.8952,
+    "profile_l1": 0.0393
+   },
+   "vs_noisy": {
+    "diff_mean": 4.148,
+    "diff_max": 13.173,
+    "ssim_mean": 0.94,
+    "stills_diff_mean": 3.817,
+    "stills_diff_max": 6.915,
+    "timing_corr": 0.9997,
+    "best_lag": 0,
+    "best_lag_corr": 0.9997,
+    "clipped_corr": 0.8927,
+    "profile_l1": 0.2479
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "delay",
+   "label": "+160 ms",
+   "true": {
+    "px_mean": 48.0,
+    "px_max": 292.58,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 3.586,
+    "diff_max": 13.865,
+    "ssim_mean": 0.9742,
+    "stills_diff_mean": 3.482,
+    "stills_diff_max": 12.711,
+    "timing_corr": 0.999,
+    "best_lag": 0,
+    "best_lag_corr": 0.999,
+    "clipped_corr": 0.651,
+    "profile_l1": 0.0734
+   },
+   "vs_clean": {
+    "diff_mean": 2.445,
+    "diff_max": 13.29,
+    "ssim_mean": 0.9743,
+    "stills_diff_mean": 2.402,
+    "stills_diff_max": 12.128,
+    "timing_corr": 0.999,
+    "best_lag": 0,
+    "best_lag_corr": 0.999,
+    "clipped_corr": 0.6496,
+    "profile_l1": 0.0711
+   },
+   "vs_noisy": {
+    "diff_mean": 5.148,
+    "diff_max": 15.584,
+    "ssim_mean": 0.9327,
+    "stills_diff_mean": 5.094,
+    "stills_diff_max": 14.465,
+    "timing_corr": 0.999,
+    "best_lag": 0,
+    "best_lag_corr": 0.999,
+    "clipped_corr": 0.6594,
+    "profile_l1": 0.2485
+   }
+  },
+  {
+   "scene": "cut",
+   "group": "delay",
+   "label": "+320 ms",
+   "true": {
+    "px_mean": 95.99,
+    "px_max": 470.38,
+    "opacity_mean": 0.0
+   },
+   "vs_video": {
+    "diff_mean": 4.62,
+    "diff_max": 13.865,
+    "ssim_mean": 0.9663,
+    "stills_diff_mean": 4.544,
+    "stills_diff_max": 13.841,
+    "timing_corr": 0.9977,
+    "best_lag": 0,
+    "best_lag_corr": 0.9977,
+    "clipped_corr": 0.1477,
+    "profile_l1": 0.1173
+   },
+   "vs_clean": {
+    "diff_mean": 3.498,
+    "diff_max": 13.29,
+    "ssim_mean": 0.9665,
+    "stills_diff_mean": 3.485,
+    "stills_diff_max": 13.29,
+    "timing_corr": 0.9977,
+    "best_lag": 0,
+    "best_lag_corr": 0.9977,
+    "clipped_corr": 0.1523,
+    "profile_l1": 0.1145
+   },
+   "vs_noisy": {
+    "diff_mean": 6.171,
+    "diff_max": 15.591,
+    "ssim_mean": 0.9251,
+    "stills_diff_mean": 6.142,
+    "stills_diff_max": 15.584,
+    "timing_corr": 0.9978,
+    "best_lag": 0,
+    "best_lag_corr": 0.9978,
+    "clipped_corr": 0.1336,
+    "profile_l1": 0.2583
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "gap",
+   "label": "0 ms",
+   "true": {
+    "px_mean": 3.0,
+    "px_max": 57.59,
+    "opacity_mean": 0.05
+   },
+   "vs_video": {
+    "diff_mean": 3.064,
+    "diff_max": 21.297,
+    "ssim_mean": 0.9744,
+    "stills_diff_mean": 2.805,
+    "stills_diff_max": 14.068,
+    "timing_corr": 0.7544,
+    "best_lag": 0,
+    "best_lag_corr": 0.7544,
+    "clipped_corr": 0.7141,
+    "profile_l1": 0.2942
+   },
+   "vs_clean": {
+    "diff_mean": 1.961,
+    "diff_max": 20.474,
+    "ssim_mean": 0.9749,
+    "stills_diff_mean": 1.702,
+    "stills_diff_max": 13.036,
+    "timing_corr": 0.7555,
+    "best_lag": 0,
+    "best_lag_corr": 0.7555,
+    "clipped_corr": 0.7387,
+    "profile_l1": 0.2905
+   },
+   "vs_noisy": {
+    "diff_mean": 4.802,
+    "diff_max": 22.865,
+    "ssim_mean": 0.9381,
+    "stills_diff_mean": 4.532,
+    "stills_diff_max": 15.616,
+    "timing_corr": 0.7516,
+    "best_lag": 0,
+    "best_lag_corr": 0.7516,
+    "clipped_corr": 0.6832,
+    "profile_l1": 0.6711
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "gap",
+   "label": "40 ms",
+   "true": {
+    "px_mean": 1.5,
+    "px_max": 42.22,
+    "opacity_mean": 0.025
+   },
+   "vs_video": {
+    "diff_mean": 2.156,
+    "diff_max": 13.082,
+    "ssim_mean": 0.9844,
+    "stills_diff_mean": 2.487,
+    "stills_diff_max": 12.071,
+    "timing_corr": 0.9207,
+    "best_lag": 0,
+    "best_lag_corr": 0.9207,
+    "clipped_corr": 0.9003,
+    "profile_l1": 0.1611
+   },
+   "vs_clean": {
+    "diff_mean": 1.05,
+    "diff_max": 12.133,
+    "ssim_mean": 0.985,
+    "stills_diff_mean": 1.383,
+    "stills_diff_max": 11.029,
+    "timing_corr": 0.9211,
+    "best_lag": 0,
+    "best_lag_corr": 0.9211,
+    "clipped_corr": 0.9147,
+    "profile_l1": 0.1567
+   },
+   "vs_noisy": {
+    "diff_mean": 3.902,
+    "diff_max": 14.645,
+    "ssim_mean": 0.9478,
+    "stills_diff_mean": 4.237,
+    "stills_diff_max": 13.625,
+    "timing_corr": 0.9169,
+    "best_lag": 0,
+    "best_lag_corr": 0.9169,
+    "clipped_corr": 0.8632,
+    "profile_l1": 0.6476
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "gap",
+   "label": "120 ms",
+   "true": {
+    "px_mean": 1.5,
+    "px_max": 42.13,
+    "opacity_mean": 0.025
+   },
+   "vs_video": {
+    "diff_mean": 2.091,
+    "diff_max": 10.121,
+    "ssim_mean": 0.9848,
+    "stills_diff_mean": 2.051,
+    "stills_diff_max": 8.493,
+    "timing_corr": 0.9536,
+    "best_lag": 0,
+    "best_lag_corr": 0.9536,
+    "clipped_corr": 0.9324,
+    "profile_l1": 0.1281
+   },
+   "vs_clean": {
+    "diff_mean": 1.052,
+    "diff_max": 9.351,
+    "ssim_mean": 0.9849,
+    "stills_diff_mean": 1.014,
+    "stills_diff_max": 7.878,
+    "timing_corr": 0.9543,
+    "best_lag": 0,
+    "best_lag_corr": 0.9543,
+    "clipped_corr": 0.9321,
+    "profile_l1": 0.1218
+   },
+   "vs_noisy": {
+    "diff_mean": 3.841,
+    "diff_max": 11.733,
+    "ssim_mean": 0.9479,
+    "stills_diff_mean": 3.799,
+    "stills_diff_max": 10.023,
+    "timing_corr": 0.9555,
+    "best_lag": 0,
+    "best_lag_corr": 0.9555,
+    "clipped_corr": 0.9185,
+    "profile_l1": 0.6476
+   }
+  },
+  {
+   "scene": "stagger",
+   "group": "gap",
+   "label": "160 ms",
+   "true": {
+    "px_mean": 3.0,
+    "px_max": 57.73,
+    "opacity_mean": 0.05
+   },
+   "vs_video": {
+    "diff_mean": 2.978,
+    "diff_max": 15.197,
+    "ssim_mean": 0.9748,
+    "stills_diff_mean": 3.041,
+    "stills_diff_max": 11.649,
+    "timing_corr": 0.9018,
+    "best_lag": 0,
+    "best_lag_corr": 0.9018,
+    "clipped_corr": 0.8381,
+    "profile_l1": 0.2078
+   },
+   "vs_clean": {
+    "diff_mean": 1.961,
+    "diff_max": 14.417,
+    "ssim_mean": 0.9749,
+    "stills_diff_mean": 2.022,
+    "stills_diff_max": 11.035,
+    "timing_corr": 0.9032,
+    "best_lag": 0,
+    "best_lag_corr": 0.9032,
+    "clipped_corr": 0.8392,
+    "profile_l1": 0.2013
+   },
+   "vs_noisy": {
+    "diff_mean": 4.721,
+    "diff_max": 16.773,
+    "ssim_mean": 0.9381,
+    "stills_diff_mean": 4.782,
+    "stills_diff_max": 13.158,
+    "timing_corr": 0.9069,
+    "best_lag": 0,
+    "best_lag_corr": 0.9069,
+    "clipped_corr": 0.8233,
+    "profile_l1": 0.6474
+   }
+  }
+ ]
+}

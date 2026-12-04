@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metric ceiling fixture</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #101418; overflow: hidden }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+</style>
+</head>
+<body>
+<!--
+  One page, three scenes, chosen and perturbed through the query string, so the reference and
+  every variant come from the same code and differ in exactly one known parameter.
+
+    scene  slide | stagger | cut      (default slide)
+    ease   any GSAP ease name         (default power2.inOut)
+    k      duration scale             (default 1)
+    delay  seconds added to starts    (default 0)
+    gap    stagger gap in seconds     (default 0.08, stagger scene only)
+
+  Elements with class "trk" are the ones whose positions the experiment reads back.
+  Follows the page contract in templates/index.html.
+-->
+<svg id="stage" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+  <rect id="bg" width="960" height="540" fill="#101418"/>
+  <g id="things"></g>
+</svg>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+const qs = new URLSearchParams(location.search);
+const scene = qs.get('scene') || 'slide';
+const ease = qs.get('ease') || 'power2.inOut';
+const k = parseFloat(qs.get('k') || '1');
+const delay = parseFloat(qs.get('delay') || '0');
+const gap = parseFloat(qs.get('gap') || '0.08');
+const DUR = 4;
+const NS = 'http://www.w3.org/2000/svg';
+const things = document.getElementById('things');
+const tl = gsap.timeline({ paused: true, repeat: -1 });
+
+function card(w, h, fill) {
+  const g = document.createElementNS(NS, 'g');
+  g.setAttribute('class', 'trk');
+  const r = document.createElementNS(NS, 'rect');
+  for (const [a, v] of Object.entries({ x: -w / 2, y: -h / 2, width: w, height: h, rx: 16, fill })) r.setAttribute(a, v);
+  g.appendChild(r);
+  things.appendChild(g);
+  return g;
+}
+
+function build() {
+  if (scene === 'stagger') {
+    // six cards rise and fade in one after another, then leave together
+    const cards = [0, 1, 2, 3, 4, 5].map(i => {
+      const c = card(110, 150, i % 2 ? '#F5F0E6' : '#3DDC97');
+      gsap.set(c, { x: 130 + i * 140, y: 330, opacity: 0 });
+      return c;
+    });
+    tl.to(cards, { y: 270, opacity: 1, duration: 0.6 * k, ease, stagger: gap }, 0.4 + delay)
+      .to(cards, { y: 330, opacity: 0, duration: 0.5, ease: 'power2.in' }, 3.2);
+  } else {
+    // one card slides across and back; the "cut" scene adds two hard cuts of the background
+    const c = card(200, 140, '#3DDC97');
+    gsap.set(c, { x: 180, y: 270 });
+    tl.to(c, { x: 780, duration: 0.8 * k, ease }, 0.4 + delay)
+      .to(c, { x: 180, duration: 0.8 * k, ease }, 2.2 + delay);
+    if (scene === 'cut') {
+      tl.set('#bg', { attr: { fill: '#F5F0E6' } }, 1.6)
+        .set('#bg', { attr: { fill: '#101418' } }, 3.4);
+    }
+  }
+  tl.set({}, {}, DUR);
+}
+
+window.anim = {
+  tl, duration: DUR,
+  seek(t) { tl.pause(); tl.time(Math.min(DUR, Math.max(0, t)), false); },
+  play(from = 0) { tl.time(from); tl.play(); },
+  pause() { tl.pause(); },
+  // centre and opacity of every tracked element, in stage pixels
+  tracks() {
+    return [...document.querySelectorAll('.trk')].map(el => {
+      const b = el.getBoundingClientRect();
+      return [b.x + b.width / 2, b.y + b.height / 2, parseFloat(getComputedStyle(el).opacity)];
+    });
+  }
+};
+
+document.fonts.ready.then(() => {
+  build();
+  anim.seek(0);
+  if (qs.has('t')) anim.seek(parseFloat(qs.get('t')));
+  else if (!qs.has('external')) tl.play(0);
+  document.documentElement.dataset.ready = '1';
+});
+})();
+</script>
+</body>
+</html>
