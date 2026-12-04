@@ -12,8 +12,9 @@
 | [补充调研：核实与修订](docs/research/补充调研_核实与修订.md) | 对照原文核实第一轮的数字，列出更正；新增 fal 托管端点、oil-motion 等竞品；修订后的定位与下一步 |
 | [ReFrameVideo 借鉴思路](docs/research/ReFrameVideo借鉴思路.md) | 生成与修改环节可借鉴的三条思路，只借鉴方法，不搬运代码 |
 | [H3 接入与 LoRA 路线](docs/research/H3接入与LoRA路线.md) | MiniMax H3 的接口、价格、开放权重与许可，界面动效 LoRA 的训练途径 |
+| [中文社区调研](docs/research/notes/10_中文社区调研.md) | 中文圈的相关产品、仓库、教程与痛点。只查成了掘金、必应中文和 GitHub；B 站、公众号、小红书、知乎没有查成 |
 
-两轮调研结论冲突时，以补充调研为准。各轮的原始笔记在 [`docs/research/notes/`](docs/research/notes/)，01–05 属于第一轮，06–08 属于补充调研，09 是 H3 的接口与权重。
+两轮调研结论冲突时，以补充调研为准。各轮的原始笔记在 [`docs/research/notes/`](docs/research/notes/)，01–05 属于第一轮，06–08 属于补充调研，09 是 H3 的接口与权重，10 是中文社区调研。
 
 ## 实验
 
