@@ -2,7 +2,7 @@
 
 扩散模型驱动的 AI 辅助高级前端动效制作：用参考素材和提示词让视频模型生成一段动效演示，把它量化成显式的“动效规格”，再实现为前端代码，并逐帧与视频比对验收。
 
-第一阶段（复现开源基线 [motion2code](https://github.com/lovisdotio/motion2code)、搭好评测工具）已完成。正在准备第二阶段的前提实验：现成的视频模型能否画出可用的界面动效。
+第一阶段（复现开源基线 [motion2code](https://github.com/lovisdotio/motion2code)、搭好评测工具）已完成。第二阶段的前提实验（现成的视频模型能否画出可用的界面动效）做完了第一轮。
 
 ## 调研
 
@@ -21,12 +21,12 @@
 | 实验 | 状态 |
 |---|---|
 | [实验一：分数的上限和灵敏度](docs/experiments/metric_ceiling.md) | 完成，并据此修了时序分数 |
-| [实验二：现成视频模型能否画出可用的界面动效](docs/experiments/ui_motion.md) | 用例和脚本就绪，尚未生成视频 |
+| [实验二：现成视频模型能否画出可用的界面动效](docs/experiments/ui_motion.md) | 第一轮完成（八个用例各一条）：过渡的类型都对、没有硬切，但时序不准，结论是初步的 |
 
 ## 已定事项
 
 - **架构**：一个编排者按状态机推进，三个角色作为工具被调用（见下文“架构”）。不采用多个智能体自由对话的方式。
-- **视频模型**：先用 MiniMax H3，通过官方接口调用。
+- **视频模型**：先用即梦上的 Seedance 2.5，通过即梦的命令行工具调用。MiniMax H3 的接口客户端保留，暂不使用。
 - **界面动效 LoRA**：要做。先跑实验二，再按 [H3 接入与 LoRA 路线](docs/research/H3接入与LoRA路线.md)的顺序推进。
 - **外部项目**：只借鉴思路和方法，不搬运代码。
 - **许可证**：今后会开源，具体许可证暂未选定。
@@ -38,6 +38,7 @@
 | 视频分析、渲染、逐帧比对、页面契约检查（`v2ui` 命令行） | 可用，有测试 |
 | motion2code 基线复现 | 完成，结果见 [`docs/baselines/motion2code.md`](docs/baselines/motion2code.md) |
 | 动效规格 `MotionSpec`、运行工作区、流程状态机 | 数据结构和校验可用，尚未接入模型 |
+| 视频生成后端：即梦（`src/v2ui/jimeng.py`） | 已用真实账号跑通一条，有不联网的测试 |
 | 视频生成后端：MiniMax H3（`v2ui generate`） | 按接口文档写成，有不联网的测试，**尚未对真实接口调用过** |
 | 三个智能体（意图、生成、完善） | 只有接口，未实现 |
 
@@ -159,7 +160,7 @@ intent → generate → study → spec → code → verify → deliver
 | `src/v2ui/check.py`、`diff.py`、`render.py`、`metrics.py` | 契约检查、比对、渲染、指标 |
 | `src/v2ui/spec.py` | `MotionSpec`：元素、镜头、关键帧轨道 |
 | `src/v2ui/workspace.py` | 一次运行的全部产物，带版本和来源 |
-| `src/v2ui/minimax.py` | MiniMax H3 视频生成后端 |
+| `src/v2ui/jimeng.py`、`minimax.py` | 视频生成后端：即梦命令行、MiniMax H3 接口 |
 | `src/v2ui/pipeline.py`、`agents.py` | 状态机、编排者、角色接口 |
 
 ## 测试

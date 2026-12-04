@@ -5,11 +5,11 @@
 <title>UI motion cases</title>
 <link rel="icon" href="data:,">
 <style>
-  /* One fixed 1344x768 stage: 16:9 at the 768P tier of the video model. System fonts only. */
+  /* One fixed 1280x720 stage, exactly 16:9: video models take the ratio as a parameter. System fonts only. */
   * { box-sizing: border-box }
   html, body { margin: 0; background: #0E1116; overflow: hidden }
   body { font: 16px/1.4 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; color: #E8ECF1 }
-  #stage { position: relative; width: 1344px; height: 768px; overflow: hidden; background: #0E1116 }
+  #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; background: #0E1116 }
   .nav { height: 64px; display: flex; align-items: center; gap: 32px; padding: 0 40px; border-bottom: 1px solid #222A35 }
   .nav b { font-size: 20px; color: #3DDC97; margin-right: 24px }
   .nav span { color: #9AA7B5 }
@@ -30,7 +30,7 @@
   .item i { width: 36px; height: 36px; border-radius: 10px; background: #2B6CF6; flex: none }
   .item em { margin-left: auto; font-style: normal; color: #9AA7B5 }
   .backdrop { position: absolute; inset: 0; background: #000; opacity: 0 }
-  .dialog { position: absolute; left: 432px; top: 244px; width: 480px; padding: 28px; background: #1B222C; border: 1px solid #2C3644; border-radius: 16px }
+  .dialog { position: absolute; left: 400px; top: 220px; width: 480px; padding: 28px; background: #1B222C; border: 1px solid #2C3644; border-radius: 16px }
   .dialog .actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 28px }
   .drawer { position: absolute; left: 0; top: 0; bottom: 0; width: 340px; padding: 28px; background: #171C24; border-right: 1px solid #2C3644 }
   .drawer div { padding: 14px 0; border-bottom: 1px solid #222A35; font-size: 18px }

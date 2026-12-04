@@ -23,11 +23,16 @@ def probe(path: str | Path) -> dict:
     need("ffprobe")
     out = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
-         "stream=width,height,r_frame_rate,nb_frames:format=duration", "-of", "json", str(path)],
+         "stream=width,height,r_frame_rate,avg_frame_rate,nb_frames:format=duration", "-of", "json", str(path)],
         capture_output=True, text=True, check=True).stdout
     data = json.loads(out)
     stream = data["streams"][0]
-    num, den = (stream.get("r_frame_rate") or "24/1").split("/")
+    # avg_frame_rate is frames over duration. r_frame_rate is only the smallest frame interval, and
+    # is wrong for variable-rate clips: a generated clip can say 60 while holding 24 pictures a second.
+    rate = stream.get("avg_frame_rate")
+    if not rate or rate.startswith("0/"):
+        rate = stream.get("r_frame_rate") or "24/1"
+    num, den = rate.split("/")
     fps = float(num) / float(den or 1)
     duration = float(data["format"]["duration"])
     frames = stream.get("nb_frames")
@@ -73,7 +78,9 @@ def all_frames(video: str | Path, size: tuple[int, int]) -> np.ndarray:
     """Every frame of `video`, scaled to size (w, h), as a uint8 array of shape (n, h, w, 3)."""
     need("ffmpeg")
     w, h = size
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vf", f"scale={w}:{h}:flags=area",
-                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    # passthrough: the frames that are stored, not resampled to the nominal rate (which repeats frames)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-fps_mode", "passthrough",
+                          "-vf", f"scale={w}:{h}:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                         capture_output=True).stdout
     n = len(raw) // (w * h * 3)
     return np.frombuffer(raw[: n * w * h * 3], dtype=np.uint8).reshape(n, h, w, 3)
