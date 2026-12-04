@@ -107,8 +107,9 @@ def color_track(video: str | Path, color: str, tolerance: int = 90, stage_width:
     """Bounding box of one flat color in every frame, in stage pixels.
 
     This is how positions, sizes and timing are measured instead of estimated by eye: one row per
-    frame with the time and the box [x0, y0, x1, y1] of all pixels within `tolerance` (sum of
-    absolute channel differences) of `color`, or box None when the color covers under 30 pixels.
+    frame with the time, the box [x0, y0, x1, y1] and the centroid [x, y] of all pixels within
+    `tolerance` (sum of absolute channel differences) of `color`. Both are None when the color
+    covers under 30 pixels.
     """
     from .video import all_frames
     info = probe(video)
@@ -118,9 +119,11 @@ def color_track(video: str | Path, color: str, tolerance: int = 90, stage_width:
     rows = []
     for i, frame in enumerate(all_frames(video, size).astype(np.int16)):
         ys, xs = np.where(np.abs(frame - rgb).sum(2) < tolerance)
-        box = None
+        box = center = None
         if len(xs) >= 30:
-            box = [round(float(v) * scale) for v in (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)]
-        rows.append({"frame": i, "t": round(i / info["fps"], 3), "box": box,
+            box = [round(float(v) * scale, 2) for v in (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)]
+            # the centroid is steadier than the box: it moves by fractions of a pixel
+            center = [round((float(xs.mean()) + 0.5) * scale, 3), round((float(ys.mean()) + 0.5) * scale, 3)]
+        rows.append({"frame": i, "t": round(i / info["fps"], 4), "box": box, "center": center,
                      "share": round(len(xs) / (size[0] * size[1]), 4)})
     return rows

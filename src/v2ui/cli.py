@@ -1,4 +1,4 @@
-"""Command line: v2ui study | track | diff | check | render."""
+"""Command line: v2ui study | track | fit | gen | diff | check | render."""
 from __future__ import annotations
 
 import argparse
@@ -31,7 +31,34 @@ def cmd_study(a) -> int:
 def cmd_track(a) -> int:
     from .study import color_track
     for r in color_track(a.video, a.color, tolerance=a.tolerance, stage_width=a.stage_width):
-        print(f"{r['frame']:4d} {r['t']:7.3f}  share {r['share']:.3f}  box {r['box']}")
+        print(f"{r['frame']:4d} {r['t']:7.3f}  share {r['share']:.3f}  center {r['center']}  box {r['box']}")
+    return 0
+
+
+def cmd_fit(a) -> int:
+    from .extract import Target, extract
+    spec, report = extract(a.video, [Target.parse(e) for e in a.element], stage_width=a.stage_width)
+    spec.save(a.out)
+    if a.report:
+        with open(a.report, "w") as f:
+            json.dump(report, f, indent=1)
+    for tr in report["tracks"]:
+        print(f"{tr['element']}.{tr['property']}: {tr['keyframes']} keyframes for {tr['frames']} frames, "
+              f"rmse {tr['rmse']}, max error {tr['max_error']} (range {tr['range']})")
+        for s in tr["segments"]:
+            if s["ease"] == "polyline":
+                print(f"    {s['t0']:6.3f}-{s['t1']:6.3f} s  no ease fits: kept as {len(s['points'])} straight-line points")
+            else:
+                print(f"    {s['t0']:6.3f}-{s['t1']:6.3f} s  {s['v0']:g} -> {s['v1']:g}  {s['ease']}  "
+                      f"(error {s['nrmse'] * 100:.2f}% of the move)")
+    print(f"spec: {a.out}")
+    return 0
+
+
+def cmd_gen(a) -> int:
+    from .codegen import write
+    from .spec import MotionSpec
+    print(write(MotionSpec.load(a.spec), a.out))
     return 0
 
 
@@ -97,6 +124,20 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--tolerance", type=int, default=90)
     p.add_argument("--stage-width", type=int, help="report boxes in a stage of this width (default: the video's)")
     p.set_defaults(fn=cmd_track)
+
+    p = sub.add_parser("fit", help="track shapes by color and fit their motion to named eases")
+    p.add_argument("video")
+    p.add_argument("--element", action="append", required=True, metavar="ID:#RRGGBB[:rect|circle]",
+                   help="a shape to follow; repeat for several")
+    p.add_argument("-o", "--out", default="out/spec.json")
+    p.add_argument("--report", help="write the fit report (segments and errors) to this file")
+    p.add_argument("--stage-width", type=int, help="stage width of the spec (default: the video's)")
+    p.set_defaults(fn=cmd_fit)
+
+    p = sub.add_parser("gen", help="write an animation page from a motion spec")
+    p.add_argument("spec")
+    p.add_argument("-o", "--out", default="out/index.html")
+    p.set_defaults(fn=cmd_gen)
 
     p = sub.add_parser("diff", help="compare a page with the source video, stills and timing")
     p.add_argument("source")
