@@ -2,7 +2,7 @@
 
 扩散模型驱动的 AI 辅助高级前端动效制作：用参考素材和提示词让视频模型生成一段动效演示，把它量化成显式的“动效规格”，再实现为前端代码，并逐帧与视频比对验收。
 
-目前处于第一阶段：复现开源基线 [motion2code](https://github.com/lovisdotio/motion2code)，并搭好项目骨架。
+第一阶段（复现开源基线 [motion2code](https://github.com/lovisdotio/motion2code)、搭好评测工具）已完成。正在准备第二阶段的前提实验：现成的视频模型能否画出可用的界面动效。
 
 ## 调研
 
@@ -11,8 +11,24 @@
 | [背景调研](docs/research/扩散模型驱动前端动效调研.md) | 第一轮调研：假设检验、竞品、可行性、架构与评测方案 |
 | [补充调研：核实与修订](docs/research/补充调研_核实与修订.md) | 对照原文核实第一轮的数字，列出更正；新增 fal 托管端点、oil-motion 等竞品；修订后的定位与下一步 |
 | [ReFrameVideo 借鉴思路](docs/research/ReFrameVideo借鉴思路.md) | 生成与修改环节可借鉴的三条思路，只借鉴方法，不搬运代码 |
+| [H3 接入与 LoRA 路线](docs/research/H3接入与LoRA路线.md) | MiniMax H3 的接口、价格、开放权重与许可，界面动效 LoRA 的训练途径 |
 
-两轮调研结论冲突时，以补充调研为准。各轮的原始笔记在 [`docs/research/notes/`](docs/research/notes/)，01–05 属于第一轮，06–08 属于补充调研。
+两轮调研结论冲突时，以补充调研为准。各轮的原始笔记在 [`docs/research/notes/`](docs/research/notes/)，01–05 属于第一轮，06–08 属于补充调研，09 是 H3 的接口与权重。
+
+## 实验
+
+| 实验 | 状态 |
+|---|---|
+| [实验一：分数的上限和灵敏度](docs/experiments/metric_ceiling.md) | 完成，并据此修了时序分数 |
+| [实验二：现成视频模型能否画出可用的界面动效](docs/experiments/ui_motion.md) | 用例和脚本就绪，尚未生成视频 |
+
+## 已定事项
+
+- **架构**：一个编排者按状态机推进，三个角色作为工具被调用（见下文“架构”）。不采用多个智能体自由对话的方式。
+- **视频模型**：先用 MiniMax H3，通过官方接口调用。
+- **界面动效 LoRA**：要做。先跑实验二，再按 [H3 接入与 LoRA 路线](docs/research/H3接入与LoRA路线.md)的顺序推进。
+- **外部项目**：只借鉴思路和方法，不搬运代码。
+- **许可证**：今后会开源，具体许可证暂未选定。
 
 ## 现状
 
@@ -21,7 +37,8 @@
 | 视频分析、渲染、逐帧比对、页面契约检查（`v2ui` 命令行） | 可用，有测试 |
 | motion2code 基线复现 | 完成，结果见 [`docs/baselines/motion2code.md`](docs/baselines/motion2code.md) |
 | 动效规格 `MotionSpec`、运行工作区、流程状态机 | 数据结构和校验可用，尚未接入模型 |
-| 三个智能体（意图、生成、完善）、视频生成后端 | 只有接口，未实现 |
+| 视频生成后端：MiniMax H3（`v2ui generate`） | 按接口文档写成，有不联网的测试，**尚未对真实接口调用过** |
+| 三个智能体（意图、生成、完善） | 只有接口，未实现 |
 
 ## 安装
 
@@ -74,6 +91,18 @@ v2ui render index.html -o out/render.mp4
 ```
 
 通过 `seek` 逐帧渲染成视频，不丢帧。
+
+```bash
+v2ui frame index.html --at 0 4 -o out/frames
+```
+
+导出页面在指定时刻的静帧，用来做视频模型的首帧和末帧。
+
+```bash
+v2ui generate --first out/frames/frame_t000.000.png --last out/frames/frame_t004.000.png --prompt "..." --duration 4 --dry-run
+```
+
+用 MiniMax H3 从首末帧生成一段视频。**这一步按秒计费。** 带 `--dry-run` 只打印请求，不发送。需要环境变量 `MINIMAX_API_KEY`；默认用中国站，用国际站时设 `MINIMAX_API_BASE=https://api.minimax.io`。时长只能是 4 到 15 的整数秒。
 
 ## 页面契约
 
@@ -129,6 +158,7 @@ intent → generate → study → spec → code → verify → deliver
 | `src/v2ui/check.py`、`diff.py`、`render.py`、`metrics.py` | 契约检查、比对、渲染、指标 |
 | `src/v2ui/spec.py` | `MotionSpec`：元素、镜头、关键帧轨道 |
 | `src/v2ui/workspace.py` | 一次运行的全部产物，带版本和来源 |
+| `src/v2ui/minimax.py` | MiniMax H3 视频生成后端 |
 | `src/v2ui/pipeline.py`、`agents.py` | 状态机、编排者、角色接口 |
 
 ## 测试
@@ -141,4 +171,4 @@ pytest
 
 ## 许可
 
-本仓库尚未选定许可证。移植自 motion2code（MIT）的部分见 [`NOTICE`](NOTICE)。
+本仓库今后会开源，许可证尚未选定。移植自 motion2code（MIT）的部分见 [`NOTICE`](NOTICE)。

@@ -1,4 +1,4 @@
-"""Command line: v2ui study | track | diff | check | render."""
+"""Command line: v2ui study | track | diff | check | render | frame | generate."""
 from __future__ import annotations
 
 import argparse
@@ -82,6 +82,41 @@ def cmd_render(a) -> int:
     return 0
 
 
+def cmd_frame(a) -> int:
+    from pathlib import Path
+
+    from .browser import browser, open_anim, serve, stage_size
+    html, out = Path(a.html).resolve(), Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    size = _size(a.size) or stage_size(html)
+    with serve(html.parent) as base, browser() as b:
+        anim = open_anim(b, html, base, html.parent, size, query="external=1" + (f"&{a.query}" if a.query else ""))
+        for t in a.at:
+            path = out / f"{a.name}_t{t:07.3f}.png"
+            anim.shot_png(t, path)
+            print(path)
+        anim.close()
+    return 0
+
+
+def cmd_generate(a) -> int:
+    import json
+
+    from .minimax import MiniMaxH3
+    provider = MiniMaxH3(model=a.model, resolution=a.resolution)
+    references = [a.first] + ([a.last] if a.last else [])
+    if a.dry_run:
+        body = provider.request_body(a.prompt, references, a.duration)
+        for item in body["content"]:
+            if item["type"] == "image_url":
+                item["image_url"]["url"] = item["image_url"]["url"][:40] + "..."
+        print(f"POST {provider.base}/v2/video_generation")
+        print(json.dumps(body, indent=1, ensure_ascii=False))
+        return 0
+    print(provider.generate(a.prompt, references, a.duration, a.out))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="v2ui", description=__doc__)
     ap.add_argument("--version", action="version", version=__version__)
@@ -126,6 +161,26 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--fps", type=float, default=24)
     p.add_argument("--size", help="viewport WxH (default: the svg viewBox)")
     p.set_defaults(fn=cmd_render)
+
+    p = sub.add_parser("frame", help="save stills of a page at given times, for example a first and a last frame")
+    p.add_argument("html")
+    p.add_argument("--at", type=float, nargs="+", required=True, help="times in seconds")
+    p.add_argument("-o", "--out", default="out/frames")
+    p.add_argument("--name", default="frame", help="file name prefix")
+    p.add_argument("--size", help="viewport WxH (default: the svg viewBox)")
+    p.add_argument("--query", help="extra query string for the page, for example scene=slide")
+    p.set_defaults(fn=cmd_frame)
+
+    p = sub.add_parser("generate", help="generate a clip with MiniMax H3 from a first (and last) frame; costs money")
+    p.add_argument("--first", required=True, help="first frame image")
+    p.add_argument("--last", help="last frame image")
+    p.add_argument("--prompt", required=True)
+    p.add_argument("--duration", type=int, default=4, help="whole seconds, 4 to 15")
+    p.add_argument("--model", default="MiniMax-H3")
+    p.add_argument("--resolution", default="768P", choices=["480P", "768P", "2K"])
+    p.add_argument("-o", "--out", default="out/generated")
+    p.add_argument("--dry-run", action="store_true", help="print the request and send nothing")
+    p.set_defaults(fn=cmd_generate)
 
     a = ap.parse_args(argv)
     return a.fn(a)

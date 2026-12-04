@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UI motion cases</title>
+<link rel="icon" href="data:,">
+<style>
+  /* One fixed 1344x768 stage: 16:9 at the 768P tier of the video model. System fonts only. */
+  * { box-sizing: border-box }
+  html, body { margin: 0; background: #0E1116; overflow: hidden }
+  body { font: 16px/1.4 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; color: #E8ECF1 }
+  #stage { position: relative; width: 1344px; height: 768px; overflow: hidden; background: #0E1116 }
+  .nav { height: 64px; display: flex; align-items: center; gap: 32px; padding: 0 40px; border-bottom: 1px solid #222A35 }
+  .nav b { font-size: 20px; color: #3DDC97; margin-right: 24px }
+  .nav span { color: #9AA7B5 }
+  .nav button { margin-left: auto }
+  button { font: inherit; color: #0E1116; background: #3DDC97; border: 0; border-radius: 8px; padding: 9px 18px; font-weight: 600 }
+  button.ghost { background: #222A35; color: #E8ECF1 }
+  #main { position: absolute; inset: 64px 0 0 0; padding: 40px }
+  h1 { font-size: 52px; line-height: 1.1; margin: 24px 0 12px; letter-spacing: -1px }
+  h2 { font-size: 24px; margin: 0 0 8px }
+  p { color: #9AA7B5; margin: 0 }
+  .lead { font-size: 20px; max-width: 640px }
+  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px }
+  .card { background: #171C24; border: 1px solid #222A35; border-radius: 14px; padding: 22px }
+  .card h3 { margin: 0 0 6px; font-size: 18px }
+  .list { border: 1px solid #222A35; border-radius: 14px; overflow: hidden }
+  .item { display: flex; align-items: center; gap: 16px; height: 68px; padding: 0 22px; background: #171C24; border-bottom: 1px solid #222A35 }
+  .item:last-child { border-bottom: 0 }
+  .item i { width: 36px; height: 36px; border-radius: 10px; background: #2B6CF6; flex: none }
+  .item em { margin-left: auto; font-style: normal; color: #9AA7B5 }
+  .backdrop { position: absolute; inset: 0; background: #000; opacity: 0 }
+  .dialog { position: absolute; left: 432px; top: 244px; width: 480px; padding: 28px; background: #1B222C; border: 1px solid #2C3644; border-radius: 16px }
+  .dialog .actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 28px }
+  .drawer { position: absolute; left: 0; top: 0; bottom: 0; width: 340px; padding: 28px; background: #171C24; border-right: 1px solid #2C3644 }
+  .drawer div { padding: 14px 0; border-bottom: 1px solid #222A35; font-size: 18px }
+  .tabs { position: relative; display: flex; gap: 40px; border-bottom: 1px solid #222A35; font-size: 18px }
+  .tabs span { padding: 12px 0; color: #9AA7B5 }
+  .tabs .ink { position: absolute; left: 0; bottom: -1px; height: 3px; width: 80px; background: #3DDC97; border-radius: 2px }
+  .panel { position: absolute; left: 40px; right: 40px; top: 120px }
+  .toast { position: absolute; right: 32px; top: 0; width: 360px; padding: 16px 20px; background: #1B222C; border: 1px solid #3DDC97; border-radius: 12px }
+  .faq .q { display: flex; justify-content: space-between; padding: 20px 22px; background: #171C24; border: 1px solid #222A35; border-radius: 12px; margin-top: 12px; font-size: 18px }
+  .faq .a { overflow: hidden; height: 0; padding: 0 22px }
+  .faq .a p { padding: 14px 0 6px }
+  .chev { display: inline-block; color: #9AA7B5 }
+  .bar { height: 12px; border-radius: 6px; background: #222A35; overflow: hidden; margin: 22px 0 14px }
+  .bar div { height: 100%; width: 12%; background: #3DDC97; border-radius: 6px }
+  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #3DDC97; color: #0E1116; font-weight: 600 }
+</style>
+</head>
+<body>
+<!--
+  Ground-truth pages for the "can a video model draw UI motion" experiment.
+
+    ?case=hero | modal | drawer | tabs | toast | accordion | swap | progress
+
+  Every case is 4 s: still for the first second, one UI transition, then still to the end.
+  seek(0) is the first frame given to the video model and seek(4) the last; rendered frame by
+  frame, the same page is the reference the generated clip is compared with.
+
+  Uses the page contract of templates/index.html, except that it does not loop: the last frame
+  is the end state of the transition, not the opening frame.
+-->
+<div id="stage">
+  <header class="nav"><b>Northwind</b><span>Products</span><span>Pricing</span><span>Docs</span><button>Sign in</button></header>
+  <main id="main"></main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+const qs = new URLSearchParams(location.search);
+const name = qs.get('case') || 'hero';
+const DUR = 4, T0 = 1;                       // every transition starts at 1 s
+const main = document.getElementById('main');
+const tl = gsap.timeline({ paused: true });
+const rows = ['Quarterly report', 'Brand guidelines', 'Launch checklist', 'Customer interviews', 'Roadmap 2027'];
+const list = () => `<div class="list">${rows.map((r, i) =>
+  `<div class="item"><i></i><span>${r}</span><em>${['2 MB', '14 MB', '48 KB', '6 MB', '310 KB'][i]}</em></div>`).join('')}</div>`;
+
+const CASES = {
+  hero() {       // headline, lead and three cards rise and fade in, one after another
+    main.innerHTML = `<h1 class="in">Ship motion that<br>feels right</h1>
+      <p class="lead in">Design the transition once, hand off code that matches it frame for frame.</p>
+      <div class="row3">${['Measure', 'Specify', 'Verify'].map(t =>
+        `<div class="card in"><h3>${t}</h3><p>Every track has a start, a duration and an easing.</p></div>`).join('')}</div>`;
+    tl.from('.in', { y: 40, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.09 }, T0);
+  },
+  modal() {      // the page dims, a dialog scales up and fades in
+    main.innerHTML = `<h2>Projects</h2>${list()}<div class="backdrop"></div>
+      <div class="dialog"><h2>Delete project?</h2><p>This removes 5 files for everyone on the team.</p>
+      <div class="actions"><button class="ghost">Cancel</button><button>Delete</button></div></div>`;
+    tl.to('.backdrop', { opacity: 0.55, duration: 0.25, ease: 'power1.out' }, T0)
+      .from('.dialog', { scale: 0.92, opacity: 0, duration: 0.35, ease: 'back.out(1.4)' }, T0 + 0.05);
+  },
+  drawer() {     // a navigation drawer slides in from the left over a dimmed page
+    main.innerHTML = `<h2>Projects</h2>${list()}<div class="backdrop"></div>
+      <aside class="drawer"><h2>Workspace</h2>${['Overview', 'Members', 'Billing', 'Integrations', 'Audit log']
+        .map(t => `<div>${t}</div>`).join('')}</aside>`;
+    tl.to('.backdrop', { opacity: 0.5, duration: 0.3, ease: 'power1.out' }, T0)
+      .from('.drawer', { x: -340, duration: 0.45, ease: 'power3.out' }, T0);
+  },
+  tabs() {       // the underline slides from the first tab to the third, the panels cross-fade
+    main.innerHTML = `<div class="tabs"><span>Overview</span><span>Activity</span><span>Settings</span><div class="ink"></div></div>
+      <div class="panel p1"><h2>Overview</h2><p class="lead">12 projects, 4 members, last deploy 3 hours ago.</p></div>
+      <div class="panel p3"><h2>Settings</h2><p class="lead">Workspace name, region and billing contact.</p></div>`;
+    const [a, , c] = main.querySelectorAll('.tabs span');
+    gsap.set('.ink', { x: a.offsetLeft, width: a.offsetWidth });
+    gsap.set('.p3', { opacity: 0, y: 12 });
+    tl.to('.ink', { x: c.offsetLeft, width: c.offsetWidth, duration: 0.4, ease: 'power2.inOut' }, T0)
+      .to('.p1', { opacity: 0, duration: 0.15, ease: 'none' }, T0)
+      .to('.p3', { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }, T0 + 0.15);
+  },
+  toast() {      // a notification drops in from the top right with a small overshoot
+    main.innerHTML = `<h2>Projects</h2>${list()}
+      <div class="toast"><b>Changes saved</b><p>Brand guidelines was updated.</p></div>`;
+    gsap.set('.toast', { y: -200 });
+    tl.to('.toast', { y: 24, duration: 0.5, ease: 'back.out(1.6)' }, T0);
+  },
+  accordion() {  // the second question opens, pushing the ones below it down
+    main.innerHTML = `<h2>Questions</h2><div class="faq">${[
+      'How is timing measured?', 'Can I edit the easing?', 'Which browsers are supported?', 'Is there a free plan?']
+      .map(q => `<div class="q"><span>${q}</span><span class="chev">&#9662;</span></div>
+        <div class="a"><p>Yes. Every track keeps its duration, delay and easing as plain numbers you can change.</p></div>`).join('')}</div>`;
+    const body = main.querySelectorAll('.a')[1], chev = main.querySelectorAll('.chev')[1];
+    tl.to(body, { height: 64, duration: 0.4, ease: 'power2.inOut' }, T0)
+      .to(chev, { rotation: 180, duration: 0.4, ease: 'power2.inOut' }, T0);
+  },
+  swap() {       // the second and fourth rows trade places
+    main.innerHTML = `<h2>Projects</h2>${list()}`;
+    const items = main.querySelectorAll('.item');
+    gsap.set([items[1], items[3]], { position: 'relative', zIndex: 2 });
+    tl.to(items[1], { y: 136, duration: 0.6, ease: 'power2.inOut' }, T0)
+      .to(items[3], { y: -136, duration: 0.6, ease: 'power2.inOut' }, T0);
+  },
+  progress() {   // an upload bar fills at a steady rate, then a "Done" badge pops in
+    main.innerHTML = `<div class="card" style="width:560px;margin:80px auto 0"><h2>Uploading report.pdf</h2>
+      <p>Keep this tab open until the upload finishes.</p><div class="bar"><div></div></div>
+      <span class="badge">Done</span></div>`;
+    gsap.set('.badge', { scale: 0, transformOrigin: '0% 50%' });
+    tl.to('.bar div', { width: '100%', duration: 1.4, ease: 'none' }, T0)
+      .to('.badge', { scale: 1, duration: 0.3, ease: 'back.out(2)' }, T0 + 1.4);
+  }
+};
+
+window.anim = {
+  tl, duration: DUR, cases: Object.keys(CASES),
+  seek(t) { tl.pause(); tl.time(Math.min(DUR, Math.max(0, t)), false); },
+  play(from = 0) { tl.time(from); tl.play(); },
+  pause() { tl.pause(); }
+};
+
+document.fonts.ready.then(() => {
+  (CASES[name] || CASES.hero)();
+  tl.set({}, {}, DUR);
+  anim.seek(0);
+  if (qs.has('t')) anim.seek(parseFloat(qs.get('t')));
+  else if (!qs.has('external')) tl.play(0);
+  document.documentElement.dataset.ready = '1';
+});
+})();
+</script>
+</body>
+</html>

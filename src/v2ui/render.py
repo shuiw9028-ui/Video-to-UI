@@ -8,14 +8,18 @@ from .browser import browser, open_anim, serve, stage_size
 from .video import need
 
 
-def render(html: str | Path, out: str | Path, fps: float = 24, size: tuple[int, int] | None = None) -> dict:
-    """Write the whole animation as an H.264 mp4 at `fps`. Returns size, fps and frame count."""
+def render(html: str | Path, out: str | Path, fps: float = 24, size: tuple[int, int] | None = None,
+           query: str = "") -> dict:
+    """Write the whole animation as an H.264 mp4 at `fps`. Returns size, fps and frame count.
+
+    `query` is added to the page URL, for pages that pick a scene from the query string.
+    """
     need("ffmpeg")
     html, out = Path(html).resolve(), Path(out)
     size = size or stage_size(html)
     out.parent.mkdir(parents=True, exist_ok=True)
     with serve(html.parent) as base, browser() as b:
-        anim = open_anim(b, html, base, html.parent, size)
+        anim = open_anim(b, html, base, html.parent, size, query="external=1" + (f"&{query}" if query else ""))
         n = round(anim.duration * fps)
         ff = subprocess.Popen(
             ["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(fps), "-i", "-",

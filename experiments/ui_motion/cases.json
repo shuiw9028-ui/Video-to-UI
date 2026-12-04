@@ -1,0 +1,50 @@
+{
+ "stage": [
+  1344,
+  768
+ ],
+ "seconds": 4,
+ "page": "cases.html",
+ "cases": [
+  {
+   "name": "hero",
+   "about": "入场：标题、导语和三张卡片依次上移并淡入",
+   "prompt": "Screen recording of a web app interface on a dark theme, static camera, flat UI design. The headline, the paragraph below it and the three cards fade in while rising a short distance, one after another from top to bottom with a small delay between them, decelerating smoothly. The interface holds perfectly still for the first second, the transition takes about one second, then everything holds still until the end. All text stays sharp, legible and unchanged. No camera movement, no zoom, no cuts, no new elements, nothing else moves."
+  },
+  {
+   "name": "modal",
+   "about": "弹窗：页面变暗，对话框放大并淡入",
+   "prompt": "Screen recording of a web app interface on a dark theme, static camera, flat UI design. The page behind dims, and a dialog box in the centre fades in while scaling up slightly, with a very small overshoot. The interface holds perfectly still for the first second, the transition takes about half a second, then everything holds still until the end. All text stays sharp, legible and unchanged. No camera movement, no zoom, no cuts, no new elements, nothing else moves."
+  },
+  {
+   "name": "drawer",
+   "about": "抽屉：侧边栏从左侧滑入，页面变暗",
+   "prompt": "Screen recording of a web app interface on a dark theme, static camera, flat UI design. A navigation drawer slides in from the left edge and decelerates to a stop, while the page behind it dims. The interface holds perfectly still for the first second, the transition takes about half a second, then everything holds still until the end. All text stays sharp, legible and unchanged. No camera movement, no zoom, no cuts, no new elements, nothing else moves."
+  },
+  {
+   "name": "tabs",
+   "about": "标签切换：下划线从第一个标签滑到第三个，内容交叉淡入",
+   "prompt": "Screen recording of a web app interface on a dark theme, static camera, flat UI design. The green underline slides from the first tab to the third tab, easing in and out, while the content below cross-fades from the Overview panel to the Settings panel. The interface holds perfectly still for the first second, the transition takes about half a second, then everything holds still until the end. All text stays sharp, legible and unchanged. No camera movement, no zoom, no cuts, no new elements, nothing else moves."
+  },
+  {
+   "name": "toast",
+   "about": "通知：从右上角落下，带轻微回弹",
+   "prompt": "Screen recording of a web app interface on a dark theme, static camera, flat UI design. A notification card drops in from above the top right corner and settles with a small overshoot. The interface holds perfectly still for the first second, the transition takes about half a second, then everything holds still until the end. All text stays sharp, legible and unchanged. No camera movement, no zoom, no cuts, no new elements, nothing else moves."
+  },
+  {
+   "name": "accordion",
+   "about": "折叠面板：第二个问题展开，下方条目被推下去",
+   "prompt": "Screen recording of a web app interface on a dark theme, static camera, flat UI design. The second question expands to reveal its answer, the questions below it are pushed down smoothly, and its arrow rotates half a turn. The interface holds perfectly still for the first second, the transition takes about half a second, then everything holds still until the end. All text stays sharp, legible and unchanged. No camera movement, no zoom, no cuts, no new elements, nothing else moves."
+  },
+  {
+   "name": "swap",
+   "about": "列表重排：第二行和第四行交换位置",
+   "prompt": "Screen recording of a web app interface on a dark theme, static camera, flat UI design. The second row and the fourth row of the list trade places, sliding vertically past each other with ease in and out, while the other rows stay where they are. The interface holds perfectly still for the first second, the transition takes about half a second, then everything holds still until the end. All text stays sharp, legible and unchanged. No camera movement, no zoom, no cuts, no new elements, nothing else moves."
+  },
+  {
+   "name": "progress",
+   "about": "进度条：匀速填满，然后弹出完成标记",
+   "prompt": "Screen recording of a web app interface on a dark theme, static camera, flat UI design. The green progress bar fills from left to right at a constant speed, and when it is full a small green Done badge pops in below it. The interface holds perfectly still for the first second, the transition takes about a second and a half, then everything holds still until the end. All text stays sharp, legible and unchanged. No camera movement, no zoom, no cuts, no new elements, nothing else moves."
+  }
+ ]
+}
