@@ -68,6 +68,17 @@ def test_m2v_names_the_frames_in_the_prompt_and_pads_with_the_video(tmp_path):
     assert json.loads(record)["quoted_credits"] == 24 and "secret-token" not in record
 
 
+def test_key_states_are_named_in_the_prompt(tmp_path):
+    first, last, white = _frames(tmp_path)
+    cli = FakeCli()
+    _jimeng(cli).generate("starts as {ref1}, passes {ref2}, ends as {ref3}", [first, last, white], 10, str(tmp_path / "out"))
+    create = cli.ran("node create")[0]
+    assert create[create.index("--prompt") + 1] == "starts as {{res:res-1}}, passes {{res:res-2}}, ends as {{res:res-3}}"
+    assert len([a for a in create if a == "--ref"]) == 3 and create[create.index("--duration") + 1] == "10"
+    with pytest.raises(JimengError, match="image 3 is not named"):
+        _jimeng(FakeCli()).generate("starts as {ref1}, ends as {ref2}", [first, last, white], 10, str(tmp_path / "out"))
+
+
 def test_first_last_frame_sends_the_prompt_as_it_is(tmp_path):
     first, last, _ = _frames(tmp_path)
     cli = FakeCli()

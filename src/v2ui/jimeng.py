@@ -41,7 +41,12 @@ def _cli(args: list[str]) -> tuple[int, str]:
 
 
 class Jimeng:
-    """A VideoProvider (see agents.py). `references` is [first frame, last frame]."""
+    """A VideoProvider (see agents.py). `references` is [first frame, last frame].
+
+    In m2v mode `references` may instead be any number of images, each named in the prompt as
+    {ref1}, {ref2}, ...: the placeholders become references to the uploaded images, and the prompt
+    is otherwise sent as written. This is how a clip is given the key states of a longer flow.
+    """
 
     def __init__(self, project_id: str, model: str = "seedance_2.5_flash", resolution: str = "720p",
                  ratio: str = "16:9", mode: str = "m2v", pad_video: str | None = None, credit_ceiling: int = 0,
@@ -91,16 +96,29 @@ class Jimeng:
 
     def save_node(self, prompt: str, references: list[str], duration: float, title: str) -> tuple[str, int]:
         """Upload the frames and save a video node without running it. Returns (node id, quoted credits)."""
-        if len(references) != 2:
-            raise JimengError("give the first and the last frame")
         if duration != int(duration):
             raise JimengError("the duration is a whole number of seconds")
-        first, last = (self.upload(r) for r in references)
+        named = "{ref1}" in prompt
+        if named and self.mode != "m2v":
+            raise JimengError("{refN} placeholders need mode m2v")
+        if not named and len(references) != 2:
+            raise JimengError("give the first and the last frame, or name every image in the prompt as {ref1}, {ref2}, ...")
+        ids = [self.upload(r) for r in references]
         pad = self.upload(self.pad_video) if self.pad_video else None
-        refs = [first, last] + ([pad] if pad else [])
+        if named:
+            text = prompt
+            for i, rid in enumerate(ids, 1):
+                if f"{{ref{i}}}" not in text:
+                    raise JimengError(f"image {i} is not named in the prompt as {{ref{i}}}")
+                text = text.replace(f"{{ref{i}}}", f"{{{{res:{rid}}}}}")
+            if pad:
+                text += f" Ignore the blank white reference video {{{{res:{pad}}}}} completely; it carries no content."
+        else:
+            text = self.full_prompt(prompt, ids[0], ids[1], pad)
+        refs = ids + ([pad] if pad else [])
         args = ["node", "create", "video", "--mode", self.mode, "--model", self.model, "--ratio", self.ratio,
                 "--resolution", self.resolution, "--duration", str(int(duration)), "--title", title,
-                "--prompt", self.full_prompt(prompt, first, last, pad)]
+                "--prompt", text]
         for r in refs:
             args += ["--ref", f"res:{r}"]
         node = self._run(*args)["node"]["nodeId"]
