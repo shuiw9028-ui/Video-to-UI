@@ -1,0 +1,124 @@
+# Video-to-UI
+
+扩散模型驱动的 AI 辅助高级前端动效制作：用参考素材和提示词让视频模型生成一段动效演示，把它量化成显式的“动效规格”，再实现为前端代码，并逐帧与视频比对验收。
+
+目前处于第一阶段：复现开源基线 [motion2code](https://github.com/lovisdotio/motion2code)，并搭好项目骨架。背景调研见 [`docs/research/`](docs/research/扩散模型驱动前端动效调研.md)。
+
+## 现状
+
+| 部分 | 状态 |
+|---|---|
+| 视频分析、渲染、逐帧比对、页面契约检查（`v2ui` 命令行） | 可用，有测试 |
+| motion2code 基线复现 | 完成，结果见 [`docs/baselines/motion2code.md`](docs/baselines/motion2code.md) |
+| 动效规格 `MotionSpec`、运行工作区、流程状态机 | 数据结构和校验可用，尚未接入模型 |
+| 三个智能体（意图、生成、完善）、视频生成后端 | 只有接口，未实现 |
+
+## 安装
+
+需要 Python 3.10+、Node.js（只用于下载 GSAP）、ffmpeg。
+
+```bash
+pip install -e ".[dev]"
+```
+
+```bash
+python -m playwright install chromium
+```
+
+```bash
+./scripts/setup_vendor.sh
+```
+
+最后一步把 GSAP 和 flubber 从 npm 下载到 `vendor/`。生成的页面按约定从公共 CDN 加载这两个库，渲染时 `v2ui` 用本地副本顶替，所以不依赖网络，结果可复现。
+
+如果 Playwright 找不到浏览器，用环境变量 `V2UI_CHROMIUM` 指向 Chromium 可执行文件。
+
+## 用法
+
+```bash
+v2ui study clip.mp4 -o out/study
+```
+
+把视频变成可以看的材料：每 0.25 秒一帧、硬切前后的帧、总览图、调色板、首尾帧是否衔接。
+
+```bash
+v2ui track clip.mp4 --color '#F3DE00' --stage-width 1920
+```
+
+逐帧输出某个纯色的包围盒。位置、尺寸和时间点靠它量出来，不靠目测。
+
+```bash
+v2ui check index.html --runtime
+```
+
+检查页面是否满足契约：`window.anim` 接口、脚本白名单、没有嵌入视频或位图、循环接缝、`seek` 是否确定、能否自动播放。
+
+```bash
+v2ui diff clip.mp4 index.html -o out/diff
+```
+
+逐帧比对源视频和代码。输出左右对照图、每个时间点的外观分数，以及整段的时序分数。
+
+```bash
+v2ui render index.html -o out/render.mp4
+```
+
+通过 `seek` 逐帧渲染成视频，不丢帧。
+
+## 页面契约
+
+所有生成的动效页面都遵守同一个契约（沿用 motion2code），这样任何时刻都能确定地渲染、比对和测试：
+
+```js
+window.anim = { tl, duration, seek(t), play(from), pause() }   // seek(t) 是 t 的纯函数
+```
+
+- `index.html?t=6.5` 停在 6.5 秒，`?external=1` 不自动播放，不带参数则自动循环播放。
+- 字体加载完并画出第 0 帧后，设置 `<html data-ready="1">`。
+- `frame(duration)` 等于 `frame(0)`。
+- 只加载 cdnjs 上的 GSAP 3、jsdelivr 上的 flubber 和 Google Fonts。
+
+模板见 [`templates/index.html`](templates/index.html)。
+
+## 两个分数
+
+`v2ui diff` 把外观和时序分开打分，因为每一帧看起来都对的代码，仍然可能在错误的时刻运动。
+
+- **外观**：在 192 像素宽的缩略图上算平均绝对差（0 到 255，越低越好，和 motion2code 的 `frame_diff.py` 口径一致）和分块 SSIM。
+- **时序**：按源视频帧率，分别算源视频和代码“相邻两帧变化多少”的曲线，取两条曲线的皮尔逊相关系数，并报告对齐得最好的帧偏移。
+
+时序分数目前是粗指标：它被硬切这类大变化主导，对缓动曲线的细微差别不敏感。调研报告指出缓动的恢复和度量是现有工作的空白，这是后续要做的。
+
+## 架构
+
+一个编排者按状态机逐阶段推进，三个角色作为工具被调用，结果都写进共享的、带版本的工作区，而不是在消息里互相传递。“非线性”体现为状态机里明确的回退边。只有 code 阶段写代码。
+
+```text
+intent → generate → study → spec → code → verify → deliver
+                      │                      │
+                      └→ asset → deliver     ├→ code      代码和规格不符
+                                             ├→ spec      规格和视频不符
+                                             ├→ generate  视频要求的效果代码做不到
+                                             └→ intent    用户在检查点改了主意
+```
+
+| 模块 | 内容 |
+|---|---|
+| `src/v2ui/video.py`、`study.py` | 读视频、抽帧、检测硬切、调色板、颜色追踪 |
+| `src/v2ui/browser.py` | 无头浏览器、CDN 本地替换、按契约驱动页面 |
+| `src/v2ui/check.py`、`diff.py`、`render.py`、`metrics.py` | 契约检查、比对、渲染、指标 |
+| `src/v2ui/spec.py` | `MotionSpec`：元素、镜头、关键帧轨道 |
+| `src/v2ui/workspace.py` | 一次运行的全部产物，带版本和来源 |
+| `src/v2ui/pipeline.py`、`agents.py` | 状态机、编排者、角色接口 |
+
+## 测试
+
+```bash
+pytest
+```
+
+需要浏览器的测试在缺少 ffmpeg 或 `vendor/` 时自动跳过。
+
+## 许可
+
+本仓库尚未选定许可证。移植自 motion2code（MIT）的部分见 [`NOTICE`](NOTICE)。

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #101418; overflow: hidden }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+</style>
+</head>
+<body>
+<!--
+  Page contract:
+  - one stage at the source resolution (the svg viewBox)
+  - window.anim = { tl, duration, seek(t), play(from), pause() }, seek(t) a pure function of t
+  - ?t=6.5 freezes at 6.5 s, ?external=1 does not autoplay, no parameter plays and loops
+  - <html data-ready="1"> once fonts are loaded and frame 0 is drawn
+  - frame(duration) equals frame(0)
+-->
+<svg id="stage" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+  <rect id="bg" width="1280" height="720" fill="#101418"/>
+  <!-- shapes are drawn around their own origin, then placed with GSAP -->
+  <g id="card"><rect x="-140" y="-90" width="280" height="180" rx="24" fill="#3DDC97"/></g>
+  <g id="dot"><circle r="36" fill="#F5F0E6"/></g>
+</svg>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+const DUR = 4;
+// The opening frame, defined once. The last shot returns to exactly these values: that is the loop.
+const OPEN = {
+  card: { x: 400, y: 360, scale: 1, rotation: 0, transformOrigin: '50% 50%' },
+  dot: { x: 900, y: 360 }
+};
+const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'power2.inOut' } });
+
+function build() {
+  gsap.set('#card', OPEN.card);
+  gsap.set('#dot', OPEN.dot);
+  // shot 1 (0.3-1.5 s): the card slides right and turns, the dot drops with a bounce
+  tl.to('#card', { x: 640, rotation: 90, duration: 1.2, ease: 'power3.inOut' }, 0.3)
+    .to('#dot', { y: 560, duration: 0.8, ease: 'bounce.out' }, 0.5)
+  // shot 2 (1.6-2.4 s): the card overshoots as it grows
+    .to('#card', { scale: 1.4, duration: 0.8, ease: 'back.out(2.5)' }, 1.6)
+  // shot 3 (2.6-3.8 s): everything returns to OPEN
+    .to('#card', { ...OPEN.card, duration: 1.2, ease: 'power3.inOut' }, 2.6)
+    .to('#dot', { ...OPEN.dot, duration: 0.9, ease: 'power2.out' }, 2.8)
+    .set({}, {}, DUR);   // pad the timeline to exactly DUR
+}
+
+window.anim = {
+  tl, duration: DUR,
+  seek(t) { tl.pause(); tl.time(Math.min(DUR, Math.max(0, t)), false); },
+  play(from = 0) { tl.time(from); tl.play(); },
+  pause() { tl.pause(); }
+};
+
+const qs = new URLSearchParams(location.search);
+document.fonts.ready.then(() => {
+  build();
+  anim.seek(0);
+  if (qs.has('t')) anim.seek(parseFloat(qs.get('t')));
+  else if (!qs.has('external')) tl.play(0);
+  document.documentElement.dataset.ready = '1';
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Think big, start small</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=League+Gothic&display=block&text=THINKBGSARML" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #007BE1; overflow: hidden }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+</style>
+</head>
+<body>
+<!--
+  Rebuilt from motion2code's gallery/think-big/source.mp4 (854x480, 24 fps, 10.125 s), following the
+  motion2code method: study the frames, measure, build, compare. Positions and sizes come from
+  per-frame bounding boxes of the three flat colors, scaled to a 1920x1080 stage.
+
+  Shots
+   0.00-1.00  blue. A small yellow square waits, swells, snaps large.
+   1.00-1.80  cut to white. The square shrinks and hops up to dot the I of THINK, which pops in.
+   1.80-3.08  push into the I: the dot stretches into a tilted yellow bar that slides off right.
+   3.08-5.10  cut to blue. BIG slides in, drifts, leaves left. Its period floats to the center.
+   5.10-6.20  the period swells into a sun, a white iris opens behind it, a horizon line rises.
+   6.20-7.60  the sun settles above the line. START SMALL grows out of the line, letter by letter.
+   8.00-8.80  the letters collapse to the center, a yellow square wipes over them.
+   8.90-10.0  a blue iris closes, the square shrinks to the opening frame.
+-->
+<svg id="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="frame"><rect width="1920" height="1080"/></clipPath>
+    <clipPath id="aboveLine"><rect x="0" y="0" width="1920" height="737"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect id="bg" width="1920" height="1080" fill="#007BE1"/>
+    <circle id="iris" cx="960" cy="540" r="0" fill="#FBFBF7"/>
+    <g id="think" fill="#007BE1" stroke="#007BE1" stroke-width="3" stroke-linejoin="miter"></g>
+    <g id="big" fill="#FBFBF7"></g>
+    <rect id="line" x="150" y="730" width="1622" height="7" fill="#007BE1"/>
+    <g clip-path="url(#aboveLine)"><g id="start" fill="#007BE1" stroke="#007BE1" stroke-width="2.4"></g></g>
+    <rect id="yellow" fill="#F3DE00"/>
+  </g>
+</svg>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+const DUR = 10;
+const C = { blue: '#007BE1', yellow: '#F3DE00', white: '#FBFBF7' };
+const $ = id => document.getElementById(id);
+
+// A track is a list of [time, value] keys, read with linear interpolation. Keys are measured from the source.
+function K(keys, t) {
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) {
+    if (t <= keys[i][0]) {
+      const [t0, v0] = keys[i - 1], [t1, v1] = keys[i];
+      return v0 + (v1 - v0) * (t - t0) / (t1 - t0);
+    }
+  }
+  return keys[keys.length - 1][1];
+}
+
+// ---------- the yellow shape: square, dot of the I, bar, period, sun, square ----------
+const Y = {
+  cx: [[0, 960], [1.0, 960], [1.08, 953], [1.6, 951], [1.96, 948], [2.04, 945], [2.33, 942], [2.38, 944], [2.42, 951],
+       [2.46, 964], [2.5, 978], [2.54, 1005], [2.58, 1032], [2.62, 1068], [2.67, 1117], [2.71, 1185], [2.75, 1275],
+       [2.79, 1396], [2.83, 1587], [2.88, 1810], [2.92, 1967], [2.96, 2053], [3.0, 2111], [3.04, 2147], [3.08, 2300]],
+  cy: [[0, 540], [1.0, 540], [1.04, 520], [1.08, 475], [1.12, 414], [1.17, 362], [1.21, 344], [1.25, 330], [1.29, 319],
+       [1.33, 312], [1.38, 308], [1.42, 303], [1.46, 299], [1.58, 295], [1.79, 293], [1.88, 290], [1.96, 299],
+       [2.0, 330], [2.042, 411], [2.083, 577], [2.125, 686], [2.167, 712], [2.208, 685], [2.25, 625]],
+  w: [[0, 88], [0.12, 88], [0.17, 94], [0.25, 96], [0.29, 104], [0.33, 112], [0.38, 121], [0.42, 131], [0.46, 150],
+      [0.5, 196], [0.54, 274], [0.58, 304], [0.62, 318], [0.67, 330], [0.71, 340], [0.75, 348], [0.83, 350],
+      [0.92, 342], [0.96, 322], [1.0, 240], [1.04, 137], [1.08, 108], [1.12, 90], [1.21, 94], [1.79, 94], [1.88, 104],
+      [1.92, 112], [1.96, 128], [2.0, 175], [2.042, 240], [2.083, 340], [2.125, 380], [2.167, 420], [2.21, 455],
+      [2.25, 480], [2.33, 507]],
+  h: [[0, 88], [0.12, 88], [0.17, 94], [0.25, 96], [0.29, 104], [0.33, 112], [0.38, 121], [0.42, 131], [0.46, 150],
+      [0.5, 196], [0.54, 274], [0.58, 304], [0.62, 318], [0.67, 330], [0.71, 340], [0.75, 348], [0.83, 350],
+      [0.92, 342], [0.96, 322], [1.0, 240], [1.04, 149], [1.08, 131], [1.12, 99], [1.21, 94], [1.79, 97], [1.88, 104],
+      [1.92, 112], [1.96, 158], [2.0, 293], [2.042, 670], [2.083, 1046], [2.125, 1228], [2.167, 1376], [2.25, 1550]],
+  rot: [[0, 0], [2.0, 0], [2.25, -3.9]],
+  // the period of BIG, then the sun: a circle
+  pcx: [[4.12, 0], [4.17, 1425], [4.21, 1308], [4.25, 1225], [4.29, 1171], [4.33, 1126], [4.38, 1090], [4.42, 1059],
+        [4.5, 1016], [4.58, 987], [4.67, 971], [4.75, 966], [5.0, 960]],
+  pcy: [[4.12, 937], [4.17, 933], [4.21, 903], [4.25, 805], [4.29, 750], [4.33, 715], [4.38, 685], [4.42, 659],
+        [4.5, 625], [4.58, 596], [4.67, 580], [4.75, 564], [5.0, 540], [5.92, 544], [6.0, 551], [6.04, 560],
+        [6.08, 571], [6.12, 578], [6.17, 470], [6.21, 445], [6.25, 430], [6.33, 405], [6.42, 387], [6.5, 376],
+        [6.67, 362], [6.83, 358]],
+  pd: [[3.8, 211], [4.67, 205], [4.75, 218], [4.83, 243], [4.92, 279], [5.0, 346], [5.04, 410], [5.08, 504],
+       [5.12, 670], [5.17, 858], [5.21, 908], [5.25, 942], [5.33, 994], [5.42, 1020], [5.5, 1038], [5.58, 1046],
+       [5.67, 1038], [5.75, 1020], [5.83, 984], [5.92, 917], [6.0, 814], [6.04, 737], [6.08, 623], [6.12, 477],
+       [6.17, 356], [6.21, 338], [6.25, 328], [6.33, 310], [6.42, 304], [6.5, 302], [6.67, 294], [6.75, 292],
+       [7.1, 292], [7.16, 0]],
+  // the wipe over START SMALL, then the closing square
+  wr: [[8.5, 769], [8.54, 816], [8.58, 926], [8.62, 1025], [8.67, 1093], [8.71, 1124], [8.75, 1142], [8.79, 1151]],
+  ws: [[8.96, 382], [9.0, 374], [9.04, 364], [9.08, 356], [9.12, 338], [9.17, 278], [9.21, 220], [9.25, 176],
+       [9.29, 148], [9.33, 130], [9.38, 114], [9.42, 104], [9.5, 94], [9.58, 90], [9.62, 88]]
+};
+
+// BIG: offset of the word from its rest position, then (as it leaves) the right edge of the G while the word swells
+const BIG_DX = [[3.083, 573], [3.125, 409], [3.167, 227], [3.208, 173], [3.25, 132], [3.292, 101], [3.333, 74],
+                [3.375, 54], [3.417, 38], [3.458, 24], [3.5, 15], [3.542, 9], [3.583, 4], [3.625, 2], [3.667, 0],
+                [3.75, 0], [3.792, -2], [3.833, -9], [3.875, -20], [3.917, -38], [3.958, -63], [4.0, -97],
+                [4.042, -142], [4.083, -196], [4.125, -276], [4.167, -697], [4.208, -877], [4.25, -976],
+                [4.292, -1039], [4.333, -1084], [4.375, -1122], [4.417, -1147], [4.458, -1169]];
+const BIG_GR = [[4.458, 688], [4.5, 668], [4.542, 652], [4.583, 641], [4.625, 627], [4.667, 616], [4.708, 600],
+                [4.75, 582], [4.792, 558], [4.833, 528], [4.875, 490], [4.917, 443], [4.958, 378], [5.0, 286],
+                [5.042, 151], [5.083, -60]];
+const BIG_Z = [[4.458, 1], [4.5, 1.004], [4.542, 1.012], [4.583, 1.028], [4.625, 1.056], [4.667, 1.09],
+               [4.708, 1.13], [4.75, 1.18], [4.792, 1.24], [4.833, 1.32], [4.875, 1.42], [4.917, 1.55],
+               [4.958, 1.72], [5.0, 1.95], [5.042, 2.3], [5.083, 2.8]];
+// THINK pops in: its letters grow (height) faster than the word spreads (width), so they start overlapped
+const THINK_H = [[1.05, 0], [1.08, 0.6], [1.12, 0.755], [1.17, 0.857], [1.21, 0.903], [1.25, 0.92], [1.29, 0.949],
+                 [1.33, 0.954], [1.38, 0.97], [1.5, 0.986], [1.58, 1]];
+const THINK_SCALE = [[1.05, 0], [1.08, 0.14], [1.12, 0.384], [1.17, 0.6], [1.21, 0.71], [1.25, 0.79], [1.29, 0.85],
+                     [1.33, 0.895], [1.38, 0.927], [1.42, 0.954], [1.46, 0.971], [1.5, 0.985], [1.58, 1],
+                     [1.75, 1.015], [1.83, 1.06], [1.88, 1.107], [1.92, 1.194], [1.96, 1.364], [2.0, 1.78],
+                     [2.042, 2.7], [2.083, 4.94], [2.125, 8.16], [2.167, 11.2], [2.2, 13]];
+const IRIS_OPEN = [[5.125, 335], [5.17, 659], [5.21, 768], [5.25, 860], [5.29, 940], [5.33, 1010], [5.42, 1080],
+                   [5.5, 1110]];
+const IRIS_CLOSE = [[8.9, 1110], [8.96, 1075], [9.0, 1040], [9.04, 960], [9.08, 870], [9.12, 740], [9.17, 243],
+                    [9.21, 0]];
+const LINE_Y = [[5.84, 1084], [5.88, 1074], [5.92, 1059], [5.96, 1037], [6.0, 1008], [6.04, 972], [6.08, 920],
+                [6.12, 852], [6.17, 800], [6.21, 784], [6.25, 773], [6.29, 765], [6.33, 758], [6.38, 752],
+                [6.42, 747], [6.5, 741], [6.58, 736], [6.67, 733]];
+const LINE_X0 = [[6.17, 0], [6.21, 31], [6.25, 49], [6.33, 85], [6.42, 108], [6.5, 126], [6.67, 144], [6.83, 150],
+                 [6.95, 150], [7.3, 1772]];
+const LINE_X1 = [[6.17, 1920], [6.21, 1898], [6.25, 1875], [6.33, 1839], [6.42, 1817], [6.5, 1799], [6.67, 1776],
+                 [6.83, 1772]];
+// how far below its place a letter of START SMALL is, by time since that letter started
+const RISE = [[0, 400], [0.04, 364], [0.08, 355], [0.12, 333], [0.16, 270], [0.2, 196], [0.24, 140], [0.29, 77],
+              [0.33, 59], [0.37, 45], [0.45, 23], [0.54, 14], [0.62, 5], [0.7, 0]];
+const RISE_START = 6.88, RISE_STAGGER = 0.03;
+const COLLAPSE = [[8.0, 1], [8.08, 0.985], [8.12, 0.97], [8.17, 0.92], [8.21, 0.88], [8.25, 0.82], [8.29, 0.72],
+                  [8.33, 0.5], [8.38, 0.36], [8.42, 0.3], [8.46, 0.26], [8.5, 0.235], [8.58, 0.21], [8.67, 0.2]];
+
+// ---------- text fitted to the measured boxes ----------
+const ctx = document.createElement('canvas').getContext('2d');
+function ink(family, str) {            // ink bounds of str at font-size 100, baseline at y = 0
+  ctx.font = `100px "${family}"`;
+  const m = ctx.measureText(str);
+  return { l: -m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, top: -m.actualBoundingBoxAscent,
+           bottom: m.actualBoundingBoxDescent, adv: m.width };
+}
+// transform that puts the ink of `str` exactly on the box [L, T, R, B]
+// (pad = half the stroke width, in font units, when the text is fattened with a stroke)
+function fit(family, str, L, T, R, B, pad = 0) {
+  const k = ink(family, str);
+  const l = k.l - pad, r = k.r + pad, top = k.top - pad, bottom = k.bottom + pad;
+  const sx = (R - L) / (r - l), sy = (B - T) / (bottom - top);
+  return { sx, sy, x: L - l * sx, y: B - bottom * sy };
+}
+// one <text> per letter of `word` in group g, with its place in the fitted word
+function splitLetters(g, family, word, f) {
+  const out = [];
+  [...word].forEach((ch, i) => {
+    if (ch === ' ') return;
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    el.setAttribute('font-family', family);
+    el.setAttribute('font-size', '100');
+    el.textContent = ch;
+    g.appendChild(el);
+    const before = ink(family, word.slice(0, i)).adv, own = ink(family, ch).adv;
+    out.push({ el, x: f.x + before * f.sx, mid: f.x + (before + own / 2) * f.sx, n: out.length });
+  });
+  return out;
+}
+let fThink, fStart, letters = [], thinkLetters = [];
+const THINK_BOX = [373, 373, 1556, 724], THINK_O = [944, 545], THINK_MID_Y = 548;
+// each letter of BIG at rest: the source letterforms are wider and tighter than the font, so fit them one by one
+const BIG_LETTERS = [['B', 61, 52, 726, 1027], ['I', 800, 52, 1061, 1027], ['G', 1133, 36, 1857, 1043]];
+const BIG_RIGHT = 1857;
+const START_BOX = [144, 346, 1776, 737], START_C = 960;
+
+function build() {
+  fThink = fit('Archivo Black', 'THINK', ...THINK_BOX, 1.5);
+  for (const [ch, ...box] of BIG_LETTERS) {
+    const f = fit('Anton', ch, ...box), el = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    el.setAttribute('font-family', 'Anton');
+    el.setAttribute('font-size', '100');
+    el.setAttribute('transform', `translate(${f.x} ${f.y}) scale(${f.sx} ${f.sy})`);
+    el.textContent = ch;
+    $('big').appendChild(el);
+  }
+  fStart = fit('League Gothic', 'START SMALL', ...START_BOX, 1.2);
+  thinkLetters = splitLetters($('think'), 'Archivo Black', 'THINK', fThink);
+  letters = splitLetters($('start'), 'League Gothic', 'START SMALL', fStart);
+}
+
+function draw(t) {
+  // background and iris
+  const white = (t >= 0.98 && t < 3.07) || (t >= 5.5 && t < 8.9);
+  let irisR = 0;
+  if (t >= 5.125 && t < 5.5) irisR = K(IRIS_OPEN, t);
+  if (t >= 8.9 && t < 9.21) irisR = K(IRIS_CLOSE, t);
+  $('bg').setAttribute('fill', white ? C.white : C.blue);
+  $('iris').setAttribute('r', irisR);
+
+  // THINK: pop in (letters scale about their own middle and spread from the center), then the push into the I
+  const thinkOn = t >= 1.05 && t < 2.2;
+  $('think').setAttribute('visibility', thinkOn ? 'visible' : 'hidden');
+  if (thinkOn) {
+    const popping = t < 1.58, wide = K(THINK_SCALE, t);
+    const ls = popping ? K(THINK_H, t) : 1, zoom = popping ? 1 : wide;
+    const spread = popping ? Math.max(0, (wide / Math.max(ls, 0.01) - 0.22) / 0.78) : 1;
+    $('think').setAttribute('transform',
+      `translate(${THINK_O[0]} ${THINK_O[1]}) scale(${zoom}) translate(${-THINK_O[0]} ${-THINK_O[1]})`);
+    for (const L of thinkLetters) {
+      // the yellow bar takes the place of the I once the push is under way
+      L.el.setAttribute('visibility', L.n === 2 && t >= 2.06 ? 'hidden' : 'inherit');
+      const mid = 960 + (L.mid - 960) * spread * ls;
+      L.el.setAttribute('transform',
+        `translate(${mid} ${THINK_MID_Y}) scale(${ls}) translate(${L.x - L.mid} ${fThink.y - THINK_MID_Y}) ` +
+        `scale(${fThink.sx} ${fThink.sy})`);
+    }
+  }
+
+  // BIG
+  const bigOn = t >= 3.07 && t < 5.09;
+  const z = K(BIG_Z, t);
+  const dx = t < 4.458 ? K(BIG_DX, t) : (K(BIG_GR, t) - 960) / z + 960 - BIG_RIGHT;
+  $('big').setAttribute('visibility', bigOn ? 'visible' : 'hidden');
+  $('big').setAttribute('transform',
+    `translate(960 540) scale(${z}) translate(${dx - 960} -540)`);
+
+  // horizon line
+  const lineOn = t >= 5.84 && t < 7.3;
+  const x0 = K(LINE_X0, t), x1 = K(LINE_X1, t), ly = K(LINE_Y, t);
+  $('line').setAttribute('visibility', lineOn ? 'visible' : 'hidden');
+  $('line').setAttribute('x', x0);
+  $('line').setAttribute('width', Math.max(0, x1 - x0));
+  $('line').setAttribute('y', ly - 3.5);
+
+  // START SMALL
+  const startOn = t >= RISE_START && t < 8.8, f = K(COLLAPSE, t);
+  $('start').setAttribute('visibility', startOn ? 'visible' : 'hidden');
+  for (const L of letters) {
+    const dy = K(RISE, t - RISE_START - L.n * RISE_STAGGER);
+    const shift = (START_C + (L.mid - START_C) * f) - L.mid;
+    L.el.setAttribute('transform', `translate(${L.x + shift} ${fStart.y + dy}) scale(${fStart.sx} ${fStart.sy})`);
+  }
+
+  // yellow
+  let cx = 960, cy = 540, w = 0, h = 0, rx = 0, rot = 0;
+  if (t < 3.07) {                               // square, dot, bar
+    cx = K(Y.cx, t); cy = K(Y.cy, t); w = K(Y.w, t); h = K(Y.h, t); rot = K(Y.rot, t);
+  } else if (t >= 3.8 && t < 7.16) {            // period, sun
+    w = h = K(Y.pd, t); rx = w / 2;
+    cx = t < 4.12 ? 2027 + K(BIG_DX, t) : K(Y.pcx, t);
+    cy = K(Y.pcy, t);
+  } else if (t >= 8.5 && t < 8.96) {            // wipe from the left
+    const right = K(Y.wr, t);
+    w = right - 769; h = 382; cx = 769 + w / 2; cy = 542;
+  } else if (t >= 8.96) {                       // closing square
+    w = h = K(Y.ws, t); cy = K([[8.96, 542], [9.3, 540]], t);
+  }
+  const y = $('yellow');
+  y.setAttribute('x', cx - w / 2); y.setAttribute('y', cy - h / 2);
+  y.setAttribute('width', w); y.setAttribute('height', h); y.setAttribute('rx', rx);
+  y.setAttribute('transform', `rotate(${rot} ${cx} ${cy})`);
+}
+
+// ---------- one timeline = the only clock; it drives draw(t) ----------
+const tl = gsap.timeline({ paused: true, repeat: -1 });
+tl.to({}, { duration: DUR, ease: 'none' }, 0);
+tl.eventCallback('onUpdate', () => draw(tl.time()));
+
+window.anim = {
+  tl, duration: DUR,
+  seek(t) { t = Math.min(DUR, Math.max(0, t)); tl.pause(); tl.time(t, false); draw(t % DUR); },
+  play(from = 0) { tl.time(from); tl.play(); },
+  pause() { tl.pause(); }
+};
+
+const qs = new URLSearchParams(location.search);
+const fonts = Promise.race([
+  Promise.all([document.fonts.load('100px "Anton"', 'BIG'), document.fonts.load('100px "League Gothic"', 'STARML'), document.fonts.load('100px "Archivo Black"', 'THINK')]),
+  new Promise(r => setTimeout(r, 4000))
+]);
+fonts.then(() => {
+  build();
+  anim.seek(0);
+  if (qs.has('t')) anim.seek(parseFloat(qs.get('t')));
+  else if (!qs.has('external')) tl.play(0);
+  document.documentElement.dataset.ready = '1';
+});
+})();
+</script>
+</body>
+</html>

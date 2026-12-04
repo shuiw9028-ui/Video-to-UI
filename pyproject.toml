@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "video-to-ui"
+version = "0.1.0"
+description = "Diffusion-video-driven authoring of advanced front-end motion: study, spec, code, verify."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "pillow>=10", "playwright>=1.45"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+v2ui = "v2ui.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/v2ui"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["browser: needs ffmpeg, Chromium and the vendored GSAP (scripts/setup_vendor.sh)"]
