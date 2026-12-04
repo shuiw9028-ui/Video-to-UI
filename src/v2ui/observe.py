@@ -72,11 +72,27 @@ def aligned_frames(clip: str | Path, first_image: str | Path) -> tuple[np.ndarra
     return halve(apply_alignment(frames, scale, dx, dy)), {"scale": round(scale, 3), "dx": round(dx * k), "dy": round(dy * k)}
 
 
-def state_distances(frames: np.ndarray, states: list[np.ndarray]) -> np.ndarray:
-    """Mean absolute difference of every frame to every state image: shape (frames, states)."""
+def changing(states: list[np.ndarray], threshold: int = 12) -> np.ndarray | None:
+    """The pixels (inside the border) where the state images differ from one another, or None if hardly any do."""
+    b = BORDER
+    stack = np.stack([s[b:-b, b:-b] for s in states]).astype(np.int16)
+    mask = (stack.max(axis=0) - stack.min(axis=0)).max(axis=-1) > threshold
+    return mask if mask.mean() > 0.001 else None
+
+
+def state_distances(frames: np.ndarray, states: list[np.ndarray], focus: bool = False) -> np.ndarray:
+    """Mean absolute difference of every frame to every state image: shape (frames, states).
+
+    With focus=True only the pixels where the states differ from one another are compared. Two
+    states that differ in a small part of the picture are then told apart by that part alone,
+    instead of being lost in the noise of everything that stays the same.
+    """
     b = BORDER
     inner = frames[:, b:-b, b:-b]
-    return np.stack([np.abs(inner - s[b:-b, b:-b]).mean(axis=(1, 2, 3)) for s in states], axis=1)
+    mask = changing(states) if focus else None
+    if mask is None:
+        return np.stack([np.abs(inner - s[b:-b, b:-b]).mean(axis=(1, 2, 3)) for s in states], axis=1)
+    return np.stack([np.abs(inner[:, mask] - s[b:-b, b:-b][mask]).mean(axis=(1, 2)) for s in states], axis=1)
 
 
 def state_runs(distances: np.ndarray, fps: float, shortest: float = 0.15) -> list[dict]:
@@ -101,11 +117,41 @@ def state_runs(distances: np.ndarray, fps: float, shortest: float = 0.15) -> lis
     return [{"state": s, "start": round(a / fps, 3), "end": round(b / fps, 3)} for s, a, b in kept]
 
 
-def observe(clip: str | Path, state_images: list[str | Path]) -> dict:
+def progress_curves(distances: np.ndarray, runs: list[dict], fps: float) -> list[dict | None]:
+    """For each step between runs, how far the picture is from one state to the next, frame by frame.
+
+    {"t": seconds, "q": 0 at the first state to 1 at the next}, over the two runs the step joins.
+    The way is measured on the picture (distance to the two state images), not on any property.
+    None where the two states differ too little on screen to tell.
+    """
+    out: list[dict | None] = []
+    for a, b in zip(runs, runs[1:]):
+        i0, i1 = round(a["start"] * fps), round(b["end"] * fps)
+        da, db = distances[i0:i1, a["state"]], distances[i0:i1, b["state"]]
+        p = da / (da + db + 1e-9)
+        na = max(1, round((a["end"] - a["start"]) * fps))
+        if na >= len(p):
+            out.append(None)
+            continue
+        lo, hi = float(np.median(p[:na])), float(np.median(p[na:]))
+        if hi - lo < 0.05:
+            out.append(None)
+            continue
+        out.append({"t": (i0 + np.arange(len(p))) / fps, "q": (p - lo) / (hi - lo)})
+    return out
+
+
+def observe_frames(frames: np.ndarray, states: list[np.ndarray], fps: float, focus: bool = False) -> dict:
+    """Runs and spans of frames already at SIZE and already laid over the page."""
+    distances = state_distances(frames, states, focus)
+    runs = state_runs(distances, fps)
+    return {"fps": fps, "closest": [round(float(v), 2) for v in distances.min(axis=0)],
+            "runs": runs, "curves": progress_curves(distances, runs, fps)}
+
+
+def observe(clip: str | Path, state_images: list[str | Path], focus: bool = False) -> dict:
     """Order and timing of the key states in a clip. The first image is the state the clip starts in."""
     info = probe(clip)
     frames, alignment = aligned_frames(clip, state_images[0])
-    distances = state_distances(frames, [still(p) for p in state_images])
-    return {"fps": info["fps"], "seconds": info["duration"], "alignment": alignment,
-            "closest": [round(float(v), 2) for v in distances.min(axis=0)],
-            "runs": state_runs(distances, info["fps"])}
+    seen = observe_frames(frames, [still(p) for p in state_images], info["fps"], focus)
+    return {**seen, "seconds": info["duration"], "alignment": alignment}

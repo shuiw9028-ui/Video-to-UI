@@ -143,3 +143,81 @@ def test_a_page_rebuilt_from_two_snapshots_ends_where_the_original_does(tmp_path
         rebuilt.seek(0)
         assert read_state(rebuilt.page)[box] == start[box]          # seeking back restores the first state
         rebuilt.close()
+
+
+# --- fitting start, duration and ease to a clip (fit.py) ---------------------------------------
+
+def _response():
+    """A step whose picture changes fast at first: half the change in the first fifth of the motion."""
+    import numpy as np
+    u = np.linspace(0, 1, 41)
+    return {"u": u, "q": u ** 0.43}
+
+
+def _curve(ease, start, seconds, noise=0.0, fps=24.0, length=4.0):
+    import numpy as np
+    from v2ui.fit import EASES
+    t = np.arange(round(length * fps)) / fps
+    r = _response()
+    q = np.interp(EASES[ease](np.clip((t - start) / seconds, 0, 1)), r["u"], r["q"])
+    return {"t": t, "q": q + np.random.default_rng(3).normal(0, noise, len(t))}
+
+
+@pytest.mark.parametrize("ease,start,seconds", [("none", 1.0, 1.7), ("power2.inOut", 1.0, 0.6), ("power3.out", 0.5, 0.9)])
+def test_the_start_duration_and_ease_of_a_step_are_recovered_together(ease, start, seconds):
+    from v2ui.fit import fit_step
+    got = fit_step(_curve(ease, start, seconds), _response())
+    assert got["ease"] == ease
+    assert got["start"] == pytest.approx(start, abs=0.05) and got["seconds"] == pytest.approx(seconds, rel=0.1)
+    # With noise the start and the direction of the ease survive. The duration survives for a linear
+    # or symmetric ease; for an ease-out its long, nearly still tail is lost in the noise, so a
+    # shorter, gentler ease-out fits as well and the duration is not pinned down.
+    noisy = fit_step(_curve(ease, start, seconds, noise=0.03), _response())
+    assert noisy["start"] == pytest.approx(start, abs=0.15) and noisy["ease"].split(".")[-1] == ease.split(".")[-1]
+    if not ease.endswith(".out"):
+        assert noisy["seconds"] == pytest.approx(seconds, rel=0.35)
+
+
+def test_a_step_that_cannot_be_measured_is_left_to_the_defaults():
+    from v2ui.fit import fit_steps
+    assert fit_steps([None, _curve("none", 1.0, 1.0)], [_response(), None]) == [None, None]
+
+
+def test_the_response_is_read_from_a_constant_speed_render():
+    from v2ui.fit import calibration_timing, responses
+    timing = calibration_timing(2, 8.0)
+    assert timing == [{"start": 0.8, "seconds": 2.4, "ease": "none"}, {"start": 4.8, "seconds": 2.4, "ease": "none"}]
+    fps, n = 24.0, 192
+    t = np.arange(n) / fps
+    d = np.zeros((n, 2))
+    for k, (near, far) in enumerate([(0, 1), (1, 0)]):                # step 1 goes 0 -> 1, step 2 back
+        i = slice(k * 96, (k + 1) * 96)
+        u = np.clip((t[i] - timing[k]["start"]) / 2.4, 0, 1) ** 2     # the picture lags the motion
+        d[i, near], d[i, far] = 10 * u + 0.5, 10 * (1 - u) + 0.5
+    runs = [{"state": 0}, {"state": 1}, {"state": 0}]
+    first, second = responses(d, runs, timing, fps)
+    for found in (first, second):
+        assert found["q"][0] == 0 and found["q"][-1] == 1
+        assert np.interp(0.5, found["u"], found["q"]) == pytest.approx(0.25, abs=0.06)   # 0.5 squared
+    assert responses(np.full((n, 2), 3.0), runs, timing, fps) == [None, None]            # nothing changes on screen
+
+
+def test_a_step_can_be_given_its_start_duration_and_ease_outright():
+    runs = [{"state": 0, "start": 0.0, "end": 1.2}, {"state": 1, "start": 1.2, "end": 3.0}]
+    spec = spec_from_states(_states(), runs, (1280, 720), 4.0, timing=[{"start": 0.5, "seconds": 1.7, "ease": "none"}])
+    assert [(s.start, s.end) for s in spec.shots] == [(0.5, 2.2)]
+    for track in spec.tracks:                                         # every track of the step shares it
+        assert [(k.t, k.ease) for k in track.keyframes[1:]] == [(0.5, "none"), (2.2, "none")]
+
+
+def test_the_progress_between_two_states_is_read_frame_by_frame():
+    from v2ui.observe import progress_curves
+    n = 96
+    d = np.zeros((n, 2))
+    move = np.clip((np.arange(n) - 24) / 24, 0, 1)                    # frames 24..48
+    d[:, 0], d[:, 1] = 8 * move + 1, 8 * (1 - move) + 1
+    runs = [{"state": 0, "start": 0.0, "end": 1.5}, {"state": 1, "start": 1.5, "end": 4.0}]
+    curve = progress_curves(d, runs, 24.0)[0]
+    assert curve["q"][10] == pytest.approx(0) and curve["q"][60] == pytest.approx(1)
+    assert 0.2 < curve["q"][36] < 0.8 and curve["t"][36] == 1.5
+    assert progress_curves(np.ones((n, 2)), runs, 24.0) == [None]

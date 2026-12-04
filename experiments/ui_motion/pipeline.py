@@ -73,7 +73,7 @@ def rebuild(states, html, clip, tag: str) -> dict:
     seen = observe(clip, images)
     d = WORK / tag
     d.mkdir(parents=True, exist_ok=True)
-    (d / "observed.json").write_text(json.dumps(seen, indent=1), encoding="utf-8")
+    (d / "observed.json").write_text(json.dumps({k: v for k, v in seen.items() if k != "curves"}, indent=1), encoding="utf-8")
     shifts, rounds = None, []
     for i in range(ROUNDS):
         spec = spec_from_states(states, seen["runs"], SIZE, SECONDS, shifts=shifts)

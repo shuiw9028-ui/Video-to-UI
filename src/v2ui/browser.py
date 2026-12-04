@@ -123,11 +123,11 @@ class AnimPage:
 
 
 def open_page(b, url: str, size: tuple[int, int], errors: list[str] | None = None,
-              requests: list[str] | None = None):
+              requests: list[str] | None = None, *, scale: float = 1):
     """New page at `url` with CDN mirroring and error/request capture. Does not wait for readiness."""
     errors = [] if errors is None else errors
     requests = [] if requests is None else requests
-    page = b.new_page(viewport={"width": size[0], "height": size[1]}, device_scale_factor=1)
+    page = b.new_page(viewport={"width": size[0], "height": size[1]}, device_scale_factor=scale)
     page.on("console", lambda m: m.type == "error" and errors.append(m.text))
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("request", lambda r: requests.append(r.url))
@@ -145,10 +145,10 @@ def open_page(b, url: str, size: tuple[int, int], errors: list[str] | None = Non
 
 
 def open_anim(b, html: Path, base_url: str, root: Path, size: tuple[int, int],
-              query: str = "external=1", timeout_ms: int = 20000) -> AnimPage:
+              query: str = "external=1", timeout_ms: int = 20000, scale: float = 1) -> AnimPage:
     """Open an animation page served from `root` and wait until it reports ready."""
     rel = html.resolve().relative_to(root.resolve()).as_posix()
-    page, errors, requests = open_page(b, f"{base_url}/{rel}" + (f"?{query}" if query else ""), size)
+    page, errors, requests = open_page(b, f"{base_url}/{rel}" + (f"?{query}" if query else ""), size, scale=scale)
     try:
         page.wait_for_function(READY, timeout=timeout_ms)
     except Exception as e:  # noqa: BLE001

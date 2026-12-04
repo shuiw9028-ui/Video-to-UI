@@ -36,14 +36,18 @@ def kind_of(diff: dict) -> str:
 
 
 def spec_from_states(states: list[dict], runs: list[dict], size: tuple[int, int], duration: float,
-                     defaults: dict | None = None, shifts: list[float] | None = None) -> MotionSpec:
+                     defaults: dict | None = None, shifts: list[float] | None = None,
+                     timing: list[dict | None] | None = None) -> MotionSpec:
     """A motion spec that goes through `runs` in order, changing what differs between the states.
 
-    `shifts` moves the start of each transition (one value per step between runs, in seconds).
-    It is how `retimed` corrects the first guess of when a transition starts.
+    Both lists have one entry per step between runs. `shifts` moves the start of a step (seconds);
+    it is how `retimed` corrects the first guess of when a step starts. `timing` replaces the
+    guess and the defaults for a step altogether: {"start", "seconds", "ease"}, shared by every
+    track of the step. It is what fit.py fills in from a clip.
     """
     defaults = defaults or DEFAULTS
     shifts = shifts or [0.0] * (len(runs) - 1)
+    timing = timing or [None] * (len(runs) - 1)
     first = states[runs[0]["state"]]
     points: dict[tuple[str, str], list[Keyframe]] = {}
     shots, cursor = [], 0.0
@@ -52,11 +56,16 @@ def spec_from_states(states: list[dict], runs: list[dict], size: tuple[int, int]
         if not diff:
             continue
         kinds = {key: kind_of(d) for key, d in diff.items()}
-        longest = max(defaults[k][0] for k in kinds.values())
-        # first guess: the moment the closest state changes is the middle of the transition
-        start = round(min(max(cursor, after["start"] - longest / 2 + shifts[step]), duration - longest), 3)
+        fixed = timing[step]
+        if fixed:
+            longest = round(min(fixed["seconds"], duration), 3)
+            start = round(max(0.0, min(fixed["start"], duration - longest)), 3)
+        else:
+            longest = max(defaults[k][0] for k in kinds.values())
+            # first guess: the moment the closest state changes is the middle of the transition
+            start = round(max(0.0, min(max(cursor, after["start"] - longest / 2 + shifts[step]), duration - longest)), 3)
         for key, d in diff.items():
-            seconds, ease = defaults[kinds[key]]
+            seconds, ease = (longest, fixed["ease"]) if fixed else defaults[kinds[key]]
             for prop, (a, b) in d.items():
                 track = points.setdefault((key, prop), [Keyframe(0.0, first[key][prop])])
                 if track[-1].t < start:
