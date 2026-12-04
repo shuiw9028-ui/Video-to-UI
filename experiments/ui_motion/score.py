@@ -42,6 +42,7 @@ import numpy as np
 from PIL import Image
 
 from v2ui import metrics
+from v2ui.observe import apply_alignment, find_alignment, halve
 from v2ui.video import all_frames, probe
 
 HERE = Path(__file__).resolve().parent
@@ -76,46 +77,6 @@ def transition(frames: np.ndarray, first: np.ndarray, last: np.ndarray, fps: flo
     return {"start": None if start is None else round(start, 2),
             "seconds": None if seconds is None else round(seconds, 2),
             "overshoot": round(max(0.0, float(p.max()) - 1.0), 2)}
-
-
-def _gray(x: np.ndarray) -> np.ndarray:
-    g = x.astype(np.float64).mean(axis=-1)
-    return g - g.mean()
-
-
-def _scaled(frame: np.ndarray, scale: float) -> np.ndarray:
-    """`frame` (h, w, 3 uint8) resized by `scale` about its centre, on a canvas of the same size."""
-    h, w = frame.shape[:2]
-    nw, nh = max(8, round(w * scale)), max(8, round(h * scale))
-    img = Image.fromarray(frame).resize((nw, nh), Image.BICUBIC)
-    canvas = Image.new("RGB", (w, h))
-    canvas.paste(img, ((w - nw) // 2, (h - nh) // 2))
-    return np.asarray(canvas)
-
-
-def find_alignment(frame: np.ndarray, target: np.ndarray) -> tuple[float, int, int]:
-    """Scale and whole-pixel shift (dx, dy) that best lay `frame` over `target`, by cross-correlation."""
-    ft = np.fft.rfft2(_gray(target))
-    best = (-1.0, 1.0, 0, 0)
-    for scale in np.arange(0.96, 1.0401, 0.004):
-        g = _gray(_scaled(frame, float(scale)))
-        corr = np.fft.irfft2(ft * np.conj(np.fft.rfft2(g)), s=g.shape)
-        dy, dx = np.unravel_index(int(corr.argmax()), corr.shape)
-        value = float(corr.max() / (np.linalg.norm(g) * np.linalg.norm(_gray(target)) + 1e-9))
-        if value > best[0]:
-            h, w = g.shape
-            best = (value, float(scale), int(dx - w if dx > w // 2 else dx), int(dy - h if dy > h // 2 else dy))
-    return best[1], best[2], best[3]
-
-
-def apply_alignment(frames: np.ndarray, scale: float, dx: int, dy: int) -> np.ndarray:
-    return np.stack([np.roll(_scaled(f, scale), (dy, dx), axis=(0, 1)) for f in frames])
-
-
-def halve(frames: np.ndarray) -> np.ndarray:
-    """Frames at 640x360 down to SIZE by averaging 2x2 blocks."""
-    n, h, w, c = frames.shape
-    return frames.reshape(n, h // 2, 2, w // 2, 2, c).mean(axis=(2, 4)).astype(np.int16)
 
 
 def aligned_scores(clip: Path, case_dir: Path, ref: np.ndarray, fps: float) -> tuple[dict, dict]:
@@ -180,8 +141,8 @@ def main() -> int:
     results = []
     for clip in sorted(OUT.glob("*/*/*.mp4")):
         case_dir = clip.parent.parent
-        if not (case_dir / "reference.mp4").exists():
-            continue
+        if not all((case_dir / f).exists() for f in ("reference.mp4", "first.png", "last.png")):
+            continue                               # not a single-transition case (the flow has its own script)
         row = {"case": case_dir.name, "settings": clip.parent.name, "clip": clip.name, **score_clip(clip, case_dir)}
         results.append(row)
         print(f"{row['case']:10s} {row['settings']:34s} first {row['anchor_first']:5.2f} last {row['anchor_last']:5.2f}  "

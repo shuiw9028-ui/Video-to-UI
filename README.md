@@ -2,7 +2,7 @@
 
 扩散模型驱动的 AI 辅助高级前端动效制作：用参考素材和提示词让视频模型生成一段动效演示，把它量化成显式的“动效规格”，再实现为前端代码，并逐帧与视频比对验收。
 
-第一阶段（复现开源基线 [motion2code](https://github.com/lovisdotio/motion2code)、搭好评测工具）已完成。第二阶段的前提实验（现成的视频模型能否画出可用的界面动效）做完了两轮。
+第一阶段（复现开源基线 [motion2code](https://github.com/lovisdotio/motion2code)、搭好评测工具）已完成。第二阶段的前提实验（现成的视频模型能否画出可用的界面动效）已完成，“关键状态加视频 → 规格 → 代码”的主链路有了能跑通的第一版。
 
 ## 调研
 
@@ -22,6 +22,7 @@
 |---|---|
 | [实验一：分数的上限和灵敏度](docs/experiments/metric_ceiling.md) | 完成，并据此修了时序分数 |
 | [实验二：现成视频模型能否画出可用的界面动效](docs/experiments/ui_motion.md) | 两轮单步过渡（十六条）加一条五步流程的长视频：过渡的类型和顺序都对、没有硬切；首尾帧模式下画面贴得住；时长和缓动不可信。结论是初步的 |
+| [主链路第一版](docs/experiments/chain.md) | 在一个五步流程上跑通：内容与真实页面一致，各步开始时刻的误差来自视频本身（0.07 到 0.54 秒） |
 
 ## 已定事项
 
@@ -39,7 +40,8 @@
 |---|---|
 | 视频分析、渲染、逐帧比对、页面契约检查（`v2ui` 命令行） | 可用，有测试 |
 | motion2code 基线复现 | 完成，结果见 [`docs/baselines/motion2code.md`](docs/baselines/motion2code.md) |
-| 动效规格 `MotionSpec`、运行工作区、流程状态机 | 数据结构和校验可用，尚未接入模型 |
+| 主链路：页面快照、观察视频、生成规格、编译成页面、对照修正时刻 | 第一版可用，有测试；只在一个流程上跑过，时长和缓动用默认值 |
+| 运行工作区、流程状态机 | 数据结构和校验可用，尚未接入主链路，也没有接入模型 |
 | 视频生成后端：即梦（`src/v2ui/jimeng.py`） | 已用真实账号跑通一条，有不联网的测试 |
 | 视频生成后端：MiniMax H3（`v2ui generate`） | 按接口文档写成，有不联网的测试，**尚未对真实接口调用过** |
 | 三个智能体（意图、生成、完善） | 只有接口，未实现 |
@@ -161,6 +163,9 @@ intent → generate → study → spec → code → verify → deliver
 | `src/v2ui/browser.py` | 无头浏览器、CDN 本地替换、按契约驱动页面 |
 | `src/v2ui/check.py`、`diff.py`、`render.py`、`metrics.py` | 契约检查、比对、渲染、指标 |
 | `src/v2ui/spec.py` | `MotionSpec`：元素、镜头、关键帧轨道 |
+| `src/v2ui/snapshot.py` | 页面在各关键状态下的快照：每个元素的位置、缩放、透明度、尺寸 |
+| `src/v2ui/observe.py` | 把视频对齐到页面，读出它依次经过哪些状态、何时切换 |
+| `src/v2ui/build.py` | 由快照和状态顺序生成规格，把规格编译成页面，按渲染结果修正时刻 |
 | `src/v2ui/workspace.py` | 一次运行的全部产物，带版本和来源 |
 | `src/v2ui/jimeng.py`、`minimax.py` | 视频生成后端：即梦命令行、MiniMax H3 接口 |
 | `src/v2ui/pipeline.py`、`agents.py` | 状态机、编排者、角色接口 |

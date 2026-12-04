@@ -11,7 +11,8 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 SPEC_VERSION = 1
-PROPERTIES = {"x", "y", "scaleX", "scaleY", "rotation", "opacity", "fill", "stroke", "d", "attr", "clip"}
+PROPERTIES = {"x", "y", "scaleX", "scaleY", "rotation", "opacity", "height", "width",
+              "fill", "stroke", "d", "attr", "clip"}
 
 
 class SpecError(ValueError):
@@ -35,7 +36,7 @@ class Track:
 @dataclass
 class Element:
     id: str
-    kind: str                   # rect, circle, path, text, group
+    kind: str                   # rect, circle, path, text, group; dom for an element of an HTML page
     description: str = ""
     attrs: dict = field(default_factory=dict)
 
