@@ -2,7 +2,17 @@
 
 扩散模型驱动的 AI 辅助高级前端动效制作：用参考素材和提示词让视频模型生成一段动效演示，把它量化成显式的“动效规格”，再实现为前端代码，并逐帧与视频比对验收。
 
-目前处于第一阶段：复现开源基线 [motion2code](https://github.com/lovisdotio/motion2code)，并搭好项目骨架。背景调研见 [`docs/research/`](docs/research/扩散模型驱动前端动效调研.md)。
+目前处于第一阶段：复现开源基线 [motion2code](https://github.com/lovisdotio/motion2code)，并搭好项目骨架。
+
+## 调研
+
+| 文档 | 内容 |
+|---|---|
+| [背景调研](docs/research/扩散模型驱动前端动效调研.md) | 第一轮调研：假设检验、竞品、可行性、架构与评测方案 |
+| [补充调研：核实与修订](docs/research/补充调研_核实与修订.md) | 对照原文核实第一轮的数字，列出更正；新增 fal 托管端点、oil-motion 等竞品；修订后的定位与下一步 |
+| [ReFrameVideo 借鉴思路](docs/research/ReFrameVideo借鉴思路.md) | 生成与修改环节可借鉴的三条思路，只借鉴方法，不搬运代码 |
+
+两轮调研结论冲突时，以补充调研为准。各轮的原始笔记在 [`docs/research/notes/`](docs/research/notes/)，01–05 属于第一轮，06–08 属于补充调研。
 
 ## 现状
 
