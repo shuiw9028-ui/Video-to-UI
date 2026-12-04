@@ -11,8 +11,8 @@ What goes in, and what does not:
     in    the generated clip (only its order of states and the moments they change)
     out   the real page's timeline. It is used at the end, to check the result, and nowhere else.
 
-For comparison the same chain is also run with the real page's own recording in place of the
-generated clip: what the chain gives when the clip is perfect.
+Every generated clip under out/flow/ is run. For comparison the same chain is also run with the
+real page's own recording in place of a generated clip: what the chain gives when the clip is perfect.
 """
 from __future__ import annotations
 
@@ -105,14 +105,16 @@ def main() -> int:
     (WORK / "base.html").write_text(html, encoding="utf-8")
 
     report = {"truth": [{"what": w, "start": s, "seconds": d} for w, s, d in TRUTH],
-              "from_generated_clip": rebuild(states, html, clips[0], "generated"),
-              "from_real_recording": rebuild(states, html, FLOW / "reference.mp4", "real")}
+              "from_real_recording": rebuild(states, html, FLOW / "reference.mp4", "real"),
+              "from_generated_clips": [rebuild(states, html, clip, f"generated_{i + 1}") for i, clip in enumerate(clips)]}
     (WORK / "report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
 
     print("real page:      " + ", ".join(f"{w} {s}+{d}" for w, s, d in TRUTH))
-    for key in ("from_generated_clip", "from_real_recording"):
-        r = report[key]
-        print(f"\n{key} ({r['clip']}, alignment {r['alignment']})")
+    results = [("real recording", report["from_real_recording"])]
+    results += [(f"generated clip {i + 1}", r) for i, r in enumerate(report["from_generated_clips"])]
+    for name, r in results:
+        print()
+        print(f"{name} ({r['clip']}, alignment {r['alignment']})")
         print(f"  states in order {r['states_in_order']}, switches at {r['switches']}")
         print(f"  spec: {r['elements']} elements, {r['tracks']} tracks")
         for rnd in r["rounds"]:
