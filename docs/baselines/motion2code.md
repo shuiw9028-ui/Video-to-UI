@@ -81,6 +81,8 @@ v2ui diff third_party/motion2code/gallery/think-big/source.mp4 examples/think-bi
 
 ## 局限
 
+- 本文的“时序相关”是用旧算法算的，现在在 `v2ui diff` 的报告里叫 `raw_correlation`。[实验一](../experiments/metric_ceiling.md)表明旧算法在有硬切时没有区分能力，此后时序分数改成了先削平硬切再算相关。本文的数字没有用新算法重算。
+
 - 只从零重建了一个示例，而且是六个里最简单的一类。界面录屏类没有重建。
 - 时序分数被硬切主导。think-big 有四处硬切，所以 0.996 更多说明切换时刻对了，不能说明缓动对了。
 - 外观分数在 192×108 的缩略图上计算，几个像素的偏移几乎不影响分数。

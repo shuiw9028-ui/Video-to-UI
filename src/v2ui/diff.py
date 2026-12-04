@@ -93,14 +93,11 @@ def _sheet(pairs: list[Path], out: Path, width: int = 800, columns: int = 2, pad
 
 
 def _timing(source: Path, anim, info: dict, size: tuple[int, int], offset: float) -> dict:
-    """Correlate when the source moves with when the code moves, at the source frame rate."""
+    """Correlate when the source moves with when the code moves (see metrics.timing)."""
     fps = info["fps"]
     src = all_frames(source, size)
     skip = round(offset * fps)
     src = src[skip:] if skip > 0 else src
     n = min(len(src), int(anim.duration * fps) + 1)
     code = np.stack([anim.shot(i / fps, size) for i in range(n)])
-    a, b = metrics.motion_profile(src[:n]), metrics.motion_profile(code)
-    lag, lag_score = metrics.best_lag(a, b, max_lag=round(fps / 2))
-    return {"fps": fps, "frames": n, "correlation": round(metrics.profile_correlation(a, b), 4),
-            "best_lag_frames": lag, "best_lag_correlation": round(lag_score, 4)}
+    return metrics.timing(src[:n], code, fps)

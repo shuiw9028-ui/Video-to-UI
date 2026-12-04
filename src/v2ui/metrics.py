@@ -66,3 +66,56 @@ def best_lag(a: np.ndarray, b: np.ndarray, max_lag: int = 12) -> tuple[int, floa
         if score > best[1]:
             best = (lag, score)
     return best
+
+
+def clip_spikes(profile: np.ndarray) -> np.ndarray:
+    """Motion profile with spikes capped at 1.5 x the 75th percentile of the frames that move.
+
+    A hard cut changes the whole picture in one frame, many times more than any eased motion, and
+    would decide a Pearson correlation on its own. Capped, it counts as one more moving frame.
+    """
+    moving = profile[profile > 1e-6]
+    return profile if len(moving) == 0 else np.minimum(profile, 1.5 * np.percentile(moving, 75))
+
+
+def source_step(profile: np.ndarray, max_step: int = 4, min_moving: int = 8) -> tuple[int, int]:
+    """How many frames the source holds each picture for, and the index of the first new picture.
+
+    A clip made at 12 fps and stored at 24 fps changes on every second frame only. Its profile
+    then jumps between zero and a doubled value, and correlates badly with smooth code however
+    right the code is. Returns (1, 0) for a source that changes on every frame, or when too few
+    frames move to tell. Held pictures must be near-identical: noise added after the frames were
+    repeated hides the pattern.
+    """
+    positive = profile[profile > 1e-6]
+    if len(positive) < min_moving:
+        return 1, 0
+    moving = np.flatnonzero(profile > 0.1 * np.percentile(positive, 90))
+    if len(moving) < min_moving:
+        return 1, 0
+    for step in range(max_step, 1, -1):
+        counts = np.bincount(moving % step, minlength=step)
+        if counts.max() >= 0.95 * len(moving):
+            # profile[i] is the change from frame i to i + 1, so the new picture is frame i + 1
+            return step, int(counts.argmax() + 1) % step
+    return 1, 0
+
+
+def timing(source: np.ndarray, code: np.ndarray, fps: float) -> dict:
+    """Timing report for two frame stacks of the same clock, both of shape (n, h, w, 3).
+
+    `correlation` compares the two motion profiles at the rate the source really changes at, with
+    hard cuts capped. `raw_correlation` is the plain frame-by-frame figure, kept for comparison.
+    """
+    n = min(len(source), len(code))
+    source, code = source[:n], code[:n]
+    raw_a, raw_b = motion_profile(source), motion_profile(code)
+    step, first = source_step(raw_a)
+    if step > 1:
+        source, code = source[first::step], code[first::step]
+    a, b = clip_spikes(motion_profile(source)), clip_spikes(motion_profile(code))
+    lag, lag_score = best_lag(a, b, max_lag=max(1, round(fps / step / 2)))
+    return {"fps": fps, "frames": n, "source_step": step, "effective_fps": round(fps / step, 3),
+            "correlation": round(profile_correlation(a, b), 4),
+            "raw_correlation": round(profile_correlation(raw_a, raw_b), 4),
+            "best_lag_frames": lag * step, "best_lag_correlation": round(lag_score, 4)}

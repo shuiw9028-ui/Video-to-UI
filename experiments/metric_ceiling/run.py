@@ -101,16 +101,6 @@ def encode(pngs: list[bytes], out: Path, args: list[str]) -> None:
         raise RuntimeError(f"ffmpeg failed writing {out}")
 
 
-def clipped(profile: np.ndarray) -> np.ndarray:
-    """Motion profile with spikes capped at 1.5 x the 75th percentile of the frames that move.
-
-    Exploratory: a hard cut is a spike many times larger than any eased motion, and it dominates
-    a Pearson correlation. Capping it is the idea behind motiscope's P75-anchored threshold.
-    """
-    moving = profile[profile > 1e-6]
-    return profile if len(moving) == 0 else np.minimum(profile, 1.5 * np.percentile(moving, 75))
-
-
 def profile_l1(a: np.ndarray, b: np.ndarray) -> float:
     """Exploratory: share of the motion that happens at different moments, 0 (same) to 1 (disjoint)."""
     total = float(a.sum() + b.sum())
@@ -118,7 +108,7 @@ def profile_l1(a: np.ndarray, b: np.ndarray) -> float:
 
 
 def score(ref: np.ndarray, code: np.ndarray) -> dict:
-    """The scores v2ui diff reports, on every frame and on the default stills, plus two probes."""
+    """The scores v2ui diff reports, on every frame and on the default stills, plus probes."""
     n = min(len(ref), len(code))
     ref, code = ref[:n], code[:n]
     diffs = np.array([metrics.mean_abs_diff(ref[i], code[i]) for i in range(n)])
@@ -126,15 +116,17 @@ def score(ref: np.ndarray, code: np.ndarray) -> dict:
     stills = slice(0, n, STILL_EVERY)
     a, b = metrics.motion_profile(ref), metrics.motion_profile(code)
     lag, lag_corr = metrics.best_lag(a, b, max_lag=FPS // 2)
+    t = metrics.timing(ref, code, FPS)                      # what v2ui diff reports as timing
     return {
         "diff_mean": round(float(diffs.mean()), 3), "diff_max": round(float(diffs.max()), 3),
         "ssim_mean": round(float(ssims.mean()), 4),
         "stills_diff_mean": round(float(diffs[stills].mean()), 3),
         "stills_diff_max": round(float(diffs[stills].max()), 3),
-        "timing_corr": round(metrics.profile_correlation(a, b), 4),
+        "timing_corr": round(metrics.profile_correlation(a, b), 4),      # plain, frame by frame
         "best_lag": lag, "best_lag_corr": round(lag_corr, 4),
-        "clipped_corr": round(metrics.profile_correlation(clipped(a), clipped(b)), 4),
+        "clipped_corr": round(metrics.profile_correlation(metrics.clip_spikes(a), metrics.clip_spikes(b)), 4),
         "profile_l1": round(profile_l1(a, b), 4),
+        "v2ui_corr": t["correlation"], "v2ui_lag": t["best_lag_frames"], "source_step": t["source_step"],
     }
 
 

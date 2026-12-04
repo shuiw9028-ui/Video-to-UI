@@ -35,6 +35,52 @@ def test_static_profiles_do_not_correlate():
     assert metrics.profile_correlation(np.zeros(10), np.zeros(10)) == 0.0
 
 
+def _moving_block(ease, cut: bool = False, frames: int = 96) -> np.ndarray:
+    """A block that slides across between frames 10 and 40, with an optional hard cut at frame 60."""
+    out = np.zeros((frames, 27, 48, 3), dtype=np.uint8)
+    cols = np.arange(48)
+    for i in range(frames):
+        x = 4 + 30 * ease(min(1.0, max(0.0, (i - 10) / 30)))
+        cover = np.clip(np.minimum(cols + 1, x + 10) - np.maximum(cols, x), 0, 1)   # anti-aliased edges
+        if cut and i >= 60:
+            out[i] = 200
+        out[i, 8:19] = np.maximum(out[i, 8:19], (cover * 255).astype(np.uint8)[None, :, None])
+    return out
+
+
+def _smooth(p):
+    return p * p * (3 - 2 * p)
+
+
+def _ease_out(p):
+    return 1 - (1 - p) ** 3
+
+
+def test_a_hard_cut_does_not_hide_wrong_easing():
+    source = _moving_block(_smooth, cut=True)
+    right = metrics.timing(source, _moving_block(_smooth, cut=True), 24)
+    wrong = metrics.timing(source, _moving_block(_ease_out, cut=True), 24)
+    assert right["correlation"] == pytest.approx(1.0)
+    assert wrong["raw_correlation"] > 0.98      # the cut alone decides the plain correlation
+    assert wrong["correlation"] < 0.8
+
+
+def test_a_source_that_holds_frames_is_compared_at_its_real_rate():
+    code = _moving_block(_smooth)
+    held = np.repeat(code[::2], 2, axis=0)      # a 12 fps clip stored at 24 fps
+    t = metrics.timing(held, code, 24)
+    assert (t["source_step"], t["effective_fps"]) == (2, 12)
+    assert t["raw_correlation"] < 0.8           # right code, poor plain score
+    assert t["correlation"] > 0.99
+    assert metrics.timing(np.repeat(code[::3], 3, axis=0), code, 24)["source_step"] == 3
+
+
+def test_an_ordinary_source_is_compared_frame_by_frame():
+    code = _moving_block(_smooth, cut=True)
+    assert metrics.source_step(metrics.motion_profile(code)) == (1, 0)
+    assert metrics.source_step(np.zeros(40)) == (1, 0)
+
+
 def test_palette_reports_flat_colors_by_share():
     frame = np.zeros((10, 10, 3), dtype=np.uint8)
     frame[:, :] = (0, 123, 225)

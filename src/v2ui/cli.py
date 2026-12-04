@@ -47,8 +47,11 @@ def cmd_diff(a) -> int:
     print("worst: " + ", ".join(f"{w['t']} s ({w['diff']})" for w in r["worst"]))
     if "timing" in r:
         t = r["timing"]
-        print(f"timing: correlation {t['correlation']}, best lag {t['best_lag_frames']} frames "
-              f"({t['best_lag_correlation']})")
+        print(f"timing: correlation {t['correlation']} (raw {t['raw_correlation']}), "
+              f"best lag {t['best_lag_frames']} frames ({t['best_lag_correlation']})")
+        if t["source_step"] > 1:
+            print(f"source holds each picture for {t['source_step']} frames: "
+                  f"timing compared at {t['effective_fps']} fps")
     return 0
 
 
