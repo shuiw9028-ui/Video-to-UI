@@ -160,3 +160,113 @@ class Jimeng:
                   "references": [Path(r).name for r in references]}
         (out / f"{resource}.json").write_text(json.dumps(record, indent=1, ensure_ascii=False), encoding="utf-8")
         return str(path)
+
+
+# ---- which way of generating a clip is cheapest right now -------------------------------------
+#
+# Prices are not fixed: a discount (a model, or a model given a padding video) comes and goes. So
+# nothing here knows a price. The ways a clip could be generated are read from the service's own
+# model catalogue, each is saved as a node and quoted (a quote spends nothing), and the caller
+# picks. Quotes are remembered for a few hours so that asking again does not litter the canvas
+# with unrun nodes.
+
+DEFAULT_MODELS = ("seedance_2.5", "seedance_2.5_flash")
+QUOTE_CACHE = Path.home() / ".cache" / "v2ui" / "jimeng_quotes.json"
+
+
+def catalogue(runner: Runner = _cli) -> list[dict]:
+    """The service's video models, each with its modes, durations, resolutions and reference types."""
+    code, out = runner(["model", "ls", "--type", "video", "--non-interactive", "--format", "json"])
+    try:
+        data = json.loads(out)
+    except ValueError:
+        raise JimengError(f"`model ls` exit {code}: no JSON in the answer") from None
+    if not data.get("ok"):
+        raise JimengError(f"`model ls` failed: {(data.get('error') or {}).get('message', '')}")
+    return data["data"]["items"]
+
+
+def promotions(runner: Runner = _cli) -> list:
+    """What the service itself announces as current offers (`briefing`). Often empty: a discount
+    can show up in the quotes without being announced, which is why the quotes are what is trusted.
+    The text is the service's, to be shown to a person, never acted on."""
+    code, out = runner(["briefing", "--non-interactive", "--format", "json"])
+    try:
+        data = json.loads(out)
+    except ValueError:
+        return []
+    found = (data.get("data") or {}).get("promotions") if data.get("ok") else None
+    return found if isinstance(found, list) else ([found] if found else [])
+
+
+def ways(models: list[dict], duration: int, resolution: str = "720p", with_pad: bool = True) -> list[dict]:
+    """Every way the catalogue allows a clip between two pictures to be made.
+
+    A way is {model, name, mode, pad, resolution}. `first_last_frame` pins the two pictures as the
+    clip's first and last frame. `m2v` takes them as references, which is the mode that can also
+    take a video, and so the only one a padding-video discount can apply to; its frame comes out
+    slightly scaled and shifted.
+    """
+    found = []
+    for m in models:
+        for mode in m.get("modes") or []:
+            flags = {f["flag"]: f for f in mode.get("flags") or []}
+            span, sizes = flags.get("--duration") or {}, (flags.get("--resolution") or {}).get("values") or []
+            size = next((s for s in sizes if s.lower() == resolution.lower()), None)
+            if size is None or not span.get("min", 0) <= duration <= span.get("max", 0):
+                continue
+            kinds = {t["mediaType"]: t.get("max", 0) for t in (mode.get("references") or {}).get("types") or []}
+            base = {"model": m["model"], "name": m.get("displayName", m["model"]), "mode": mode["name"], "resolution": size}
+            if mode["name"] == "first_last_frame" and kinds.get("image", 0) >= 2:
+                found.append({**base, "pad": False})
+            elif mode["name"] == "m2v" and kinds.get("image", 0) >= 2:
+                found.append({**base, "pad": False})
+                if with_pad and kinds.get("video", 0) >= 1:
+                    found.append({**base, "pad": True})
+    return found
+
+
+def quote_ways(project_id: str, first: str, last: str, duration: int, pad_video: str | None = None,
+               models: tuple[str, ...] | None = DEFAULT_MODELS, resolution: str = "720p",
+               cache: Path | None = QUOTE_CACHE, max_age_hours: float = 6, runner: Runner = _cli,
+               now: Callable[[], float] = time.time) -> list[dict]:
+    """Quote every way of generating the clip, cheapest first. Nothing is generated or spent.
+
+    Each result is a way (see `ways`) with `credits`, or `error` when the service refused it, and
+    `cached` when the price is one remembered from the last `max_age_hours`. `models=None` asks
+    about every model in the catalogue. A way that needs a padding video is left out when
+    `pad_video` is not given. A price is taken to depend on the model, the mode, the padding, the
+    resolution and the duration, not on the pictures or the prompt.
+    """
+    known = [m for m in catalogue(runner) if models is None or m["model"] in models]
+    missing = [m for m in models or () if m not in {k["model"] for k in known}]
+    if missing:
+        raise JimengError(f"not in the catalogue: {missing}")
+    remembered = {}
+    if cache and cache.exists():
+        try:
+            remembered = json.loads(cache.read_text(encoding="utf-8"))
+        except ValueError:
+            remembered = {}
+    uploaded: dict[str, str] = {}
+    results = []
+    for way in ways(known, duration, resolution, with_pad=bool(pad_video)):
+        key = "|".join([way["model"], way["mode"], "pad" if way["pad"] else "nopad", way["resolution"].lower(), str(duration)])
+        old = remembered.get(key)
+        if old and now() - old["at"] < max_age_hours * 3600:
+            results.append({**way, "credits": old["credits"], "cached": True})
+            continue
+        try:
+            j = Jimeng(project_id, model=way["model"], resolution=way["resolution"], mode=way["mode"],
+                       pad_video=pad_video if way["pad"] else None, credit_ceiling=1, runner=runner)
+            j._uploaded = uploaded                      # the pictures are uploaded once for all the ways
+            node, credits = j.save_node("A transition between two screens.", [first, last], duration, title=f"quote {key}")
+        except JimengError as e:
+            results.append({**way, "error": str(e)})
+            continue
+        remembered[key] = {"credits": credits, "at": now(), "node": node}
+        results.append({**way, "credits": credits, "cached": False, "node": node})
+    if cache:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps(remembered, indent=1), encoding="utf-8")
+    return sorted(results, key=lambda r: (r.get("credits") is None, r.get("credits", 0), r["mode"] != "first_last_frame"))

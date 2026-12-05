@@ -118,3 +118,90 @@ def test_settings_that_cannot_work_are_refused(tmp_path):
         Jimeng("canvas-1")
     with pytest.raises(JimengError, match="needs mode m2v"):
         Jimeng("canvas-1", credit_ceiling=24, mode="first_last_frame", pad_video="white.mp4")
+
+
+# ---- which way is cheapest right now ----------------------------------------------------------
+
+def _mode(name, images, video=0, lo=4, hi=15, sizes=("480p", "720p")):
+    types = [{"mediaType": "image", "max": images}] + ([{"mediaType": "video", "max": video}] if video else [])
+    return {"name": name, "flags": [{"flag": "--duration", "min": lo, "max": hi}, {"flag": "--resolution", "values": list(sizes)}],
+            "references": {"types": types}}
+
+
+CATALOGUE = [
+    {"model": "full", "displayName": "Full", "modes": [_mode("first_last_frame", 2), _mode("first_last_frame", 1), _mode("m2v", 9, video=3)]},
+    {"model": "flash", "displayName": "Flash", "modes": [_mode("first_last_frame", 2), _mode("m2v", 9, video=3)]},
+    {"model": "other", "displayName": "Other", "modes": [_mode("m2v", 7, sizes=("720P",)), _mode("t2v", 0)]},
+]
+
+
+class PricedCli(FakeCli):
+    """Quotes by what the node was created with, like a service with a discount on one combination."""
+
+    PRICES = {("full", "first_last_frame", False): 80, ("full", "m2v", False): 80, ("full", "m2v", True): 80,
+              ("flash", "first_last_frame", False): 60, ("flash", "m2v", False): 60, ("flash", "m2v", True): 24,
+              ("other", "m2v", False): 40}
+
+    def __call__(self, args):
+        cmd = " ".join(args[:2])
+        if cmd == "model ls":
+            self.calls.append(args)
+            return 0, json.dumps({"ok": True, "data": {"items": CATALOGUE}})
+        if cmd == "node create":
+            value = lambda flag: args[args.index(flag) + 1]
+            self.last = (value("--model"), value("--mode"), args.count("--ref") == 3)
+        if cmd == "node quote":
+            self.quote = self.PRICES[self.last]
+        return super().__call__(args)
+
+
+def test_the_ways_come_from_the_catalogue_not_from_a_list_of_names():
+    from v2ui.jimeng import ways
+    got = {(w["model"], w["mode"], w["pad"]) for w in ways(CATALOGUE, 4, "720p")}
+    assert got == set(PricedCli.PRICES)                    # one-image modes and text-only modes are not ways
+    assert next(w for w in ways(CATALOGUE, 4, "720p") if w["model"] == "other")["resolution"] == "720P"
+    assert not ways(CATALOGUE, 20, "720p")                 # longer than any model allows
+    assert all(not w["pad"] for w in ways(CATALOGUE, 4, "720p", with_pad=False))
+
+
+def test_quotes_every_way_cheapest_first_and_spends_nothing(tmp_path):
+    from v2ui.jimeng import quote_ways
+    first, last, white = _frames(tmp_path)
+    cli = PricedCli()
+    got = quote_ways("canvas-1", first, last, 4, pad_video=white, models=("full", "flash"), cache=tmp_path / "q.json", runner=cli)
+    assert [(r["model"], r["mode"], r["pad"], r["credits"]) for r in got][:2] == [
+        ("flash", "m2v", True, 24), ("flash", "first_last_frame", False, 60)]      # at one price, pinned ends first
+    assert len(got) == 6 and not cli.ran("node run") and not cli.ran("node confirm")
+    assert cli.uploads == 3                                # two pictures and the pad, once for all six
+
+
+def test_a_remembered_quote_is_not_asked_again_until_it_is_old(tmp_path):
+    from v2ui.jimeng import quote_ways
+    first, last, white = _frames(tmp_path)
+    cli, clock = PricedCli(), [1000.0]
+    ask = lambda: quote_ways("canvas-1", first, last, 4, pad_video=white, models=("flash",), cache=tmp_path / "q.json",
+                             max_age_hours=6, runner=cli, now=lambda: clock[0])
+    ask()
+    created = len(cli.ran("node create"))
+    assert all(r["cached"] for r in ask()) and len(cli.ran("node create")) == created
+    clock[0] += 7 * 3600                                   # a discount may have ended since
+    cli.PRICES = {**PricedCli.PRICES, ("flash", "m2v", True): 60}
+    again = ask()
+    assert not any(r["cached"] for r in again) and {r["credits"] for r in again} == {60}
+
+
+def test_an_unknown_model_is_an_error_and_without_a_pad_no_padded_way(tmp_path):
+    from v2ui.jimeng import quote_ways
+    first, last, white = _frames(tmp_path)
+    with pytest.raises(JimengError, match="not in the catalogue"):
+        quote_ways("canvas-1", first, last, 4, models=("nope",), cache=None, runner=PricedCli())
+    got = quote_ways("canvas-1", first, last, 4, pad_video=None, models=("flash",), cache=None, runner=PricedCli())
+    assert {(r["mode"], r["pad"]) for r in got} == {("first_last_frame", False), ("m2v", False)}      # no pad given, no padded way
+
+
+def test_announced_offers_are_read_and_an_empty_or_broken_answer_is_no_offers():
+    from v2ui.jimeng import promotions
+    answer = lambda data: (lambda args: (0, json.dumps({"ok": True, "data": data})))
+    assert promotions(answer({"promotions": [{"title": "half price"}]})) == [{"title": "half price"}]
+    assert promotions(answer({"guidance": None, "promotions": None})) == []
+    assert promotions(lambda args: (1, "not json")) == []

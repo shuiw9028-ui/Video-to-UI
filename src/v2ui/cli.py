@@ -141,6 +141,45 @@ def cmd_generate(a) -> int:
     return 0
 
 
+def cmd_quote(a) -> int:
+    """Every way of generating the clip, cheapest first. Spends nothing."""
+    import json
+    import subprocess
+    from pathlib import Path
+
+    from .jimeng import DEFAULT_MODELS, QUOTE_CACHE, promotions, quote_ways
+    pad = a.pad
+    if not pad:                                            # the blank clip a padding discount needs, made once
+        pad = QUOTE_CACHE.parent / "white_2s.mp4"
+        if not pad.exists():
+            pad.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=white:s=1280x720:r=24:d=2",
+                            "-c:v", "libx264", "-pix_fmt", "yuv420p", str(pad)], check=True)
+    models = None if a.all_models else tuple(a.models or DEFAULT_MODELS)
+    got = quote_ways(a.canvas, a.first, a.last, a.duration, pad_video=str(pad), models=models,
+                     resolution=a.resolution, max_age_hours=0 if a.refresh else a.max_age)
+    print(f"{a.duration} s at {a.resolution}, cheapest first (quotes spend nothing):")
+    for r in got:
+        how = "ends pinned to the pictures" if r["mode"] == "first_last_frame" else "ends approximate, frame shifts slightly"
+        flags = f"--model {r['model']} --mode {r['mode']}" + (f" --pad {Path(pad).as_posix()}" if r["pad"] else "")
+        if "error" in r:
+            print(f"   refused  {flags}   ({r['error'][:80]})")
+        else:
+            print(f"  {r['credits']:5d}{' *' if r['cached'] else '  '} {flags}   ({how})")
+    if any(r.get("cached") for r in got):
+        print(f"* a price remembered from the last {a.max_age:g} hours; --refresh asks again")
+    offers = promotions()
+    for offer in offers:                                   # the service's own words, shown as they are
+        print("announced offer: " + json.dumps(offer, ensure_ascii=False)[:300])
+    if not offers:
+        print("no offers announced by the service; the prices above are what it would charge now")
+    priced = [r for r in got if "credits" in r]
+    pinned = [r for r in priced if r["mode"] == "first_last_frame"]
+    if priced and pinned and priced[0]["credits"] < pinned[0]["credits"]:
+        print(f"cheapest overall {priced[0]['credits']}, cheapest with pinned ends {pinned[0]['credits']}")
+    return 0
+
+
 def _plan(path):
     import json
     from pathlib import Path
@@ -317,6 +356,19 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--size", help="viewport WxH (default: the svg viewBox)")
     p.add_argument("--query", help="extra query string for the page, for example scene=slide")
     p.set_defaults(fn=cmd_frame)
+
+    p = sub.add_parser("quote", help="jimeng: every way of generating a clip between two pictures, cheapest first")
+    p.add_argument("--canvas", required=True)
+    p.add_argument("--first", required=True)
+    p.add_argument("--last", required=True)
+    p.add_argument("--duration", type=int, default=5)
+    p.add_argument("--resolution", default="720p")
+    p.add_argument("--models", nargs="+", help="model ids to compare (default: seedance_2.5 and seedance_2.5_flash)")
+    p.add_argument("--all-models", action="store_true", help="compare every video model the service lists")
+    p.add_argument("--pad", help="the blank clip for padded ways (default: a 2 s white clip, made once)")
+    p.add_argument("--max-age", type=float, default=6, help="hours a remembered price is trusted")
+    p.add_argument("--refresh", action="store_true", help="ask for every price again")
+    p.set_defaults(fn=cmd_quote)
 
     p = sub.add_parser("page", help="a page as a static, tagged document to plan key states on")
     p.add_argument("page")
