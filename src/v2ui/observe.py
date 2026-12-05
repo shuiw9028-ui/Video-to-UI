@@ -95,6 +95,41 @@ def state_distances(frames: np.ndarray, states: list[np.ndarray], focus: bool = 
     return np.stack([np.abs(inner[:, mask] - s[b:-b, b:-b][mask]).mean(axis=(1, 2)) for s in states], axis=1)
 
 
+def element_regions(states: list[dict], keys: list[str], stage: tuple[int, int]) -> dict[str, np.ndarray]:
+    """For each element, the pixels it accounts for: everywhere its box is in any state.
+
+    Masks are in the cropped frame state_distances compares (SIZE minus BORDER on every side).
+    Where boxes overlap, a pixel goes to the smallest element, so a panel sliding over a dimming
+    page is read on its own pixels and the page on the rest. Elements left with almost no pixels
+    are dropped.
+    """
+    b = BORDER
+    h, w = SIZE[1] - 2 * b, SIZE[0] - 2 * b
+    sx, sy = SIZE[0] / stage[0], SIZE[1] / stage[1]
+    covers, areas = {}, {}
+    for key in keys:
+        mask = np.zeros((h, w), dtype=bool)
+        for state in states:
+            x, y, bw, bh = state[key]["box"]
+            x0, y0 = int(np.floor(x * sx)) - b, int(np.floor(y * sy)) - b
+            x1, y1 = int(np.ceil((x + bw) * sx)) - b, int(np.ceil((y + bh) * sy)) - b
+            mask[max(0, y0):max(0, y1), max(0, x0):max(0, x1)] = True
+        covers[key], areas[key] = mask, int(mask.sum())
+    owner = np.full((h, w), -1)
+    order = sorted(keys, key=lambda k: -areas[k])              # smallest painted last, so it wins
+    for n, key in enumerate(order):
+        owner[covers[key]] = n
+    regions = {key: owner == n for n, key in enumerate(order)}
+    return {key: m for key, m in regions.items() if m.sum() >= 12}
+
+
+def region_distances(frames: np.ndarray, states: list[np.ndarray], region: np.ndarray) -> np.ndarray:
+    """state_distances over one region only (a mask from element_regions)."""
+    b = BORDER
+    inner = frames[:, b:-b, b:-b]
+    return np.stack([np.abs(inner[:, region] - s[b:-b, b:-b][region]).mean(axis=(1, 2)) for s in states], axis=1)
+
+
 def state_runs(distances: np.ndarray, fps: float, shortest: float = 0.15) -> list[dict]:
     """Stretches of time during which one state is the closest: [{state, start, end}], in order.
 

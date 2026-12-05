@@ -20,8 +20,8 @@ _READ = """() => {
   const out = {};
   all.forEach((e, i) => {
     e.setAttribute('data-v2ui', i);
-    const cs = getComputedStyle(e);
-    out[i] = { transform: cs.transform, origin: cs.transformOrigin, opacity: parseFloat(cs.opacity),
+    const cs = getComputedStyle(e), r = e.getBoundingClientRect();
+    out[i] = { box: [r.x, r.y, r.width, r.height], transform: cs.transform, origin: cs.transformOrigin, opacity: parseFloat(cs.opacity),
                height: parseFloat(cs.height), width: parseFloat(cs.width),
                label: (e.id ? '#' + e.id : e.tagName.toLowerCase() + (e.classList.length ? '.' + e.classList[0] : '')) };
   });
@@ -48,7 +48,7 @@ def read_state(page) -> dict:
     for key, raw in page.evaluate(_READ).items():
         props = decompose(raw["transform"])
         props.update(opacity=raw["opacity"], height=raw["height"], width=raw["width"])
-        state[key] = {"label": raw["label"], "origin": raw["origin"],
+        state[key] = {"label": raw["label"], "origin": raw["origin"], "box": [round(v, 1) for v in raw["box"]],
                       **{k: round(float(v), 3) for k, v in props.items()}}
     return state
 

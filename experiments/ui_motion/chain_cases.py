@@ -1,4 +1,7 @@
-"""The chain on every single-transition case: two key states + a generated clip -> spec -> page -> check.
+"""First version of the chain, kept to reproduce docs/experiments/chain.md: default durations and eases.
+The current chain is v2ui/chain.py (`v2ui build`); rebuild.py runs it on all the data.
+
+The chain on every single-transition case: two key states + a generated clip -> spec -> page -> check.
 
     python experiments/ui_motion/chain_cases.py
         For every clip under out/<case>/<settings>/ of the eight single-transition cases, and for

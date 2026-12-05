@@ -221,3 +221,64 @@ def test_the_progress_between_two_states_is_read_frame_by_frame():
     assert curve["q"][10] == pytest.approx(0) and curve["q"][60] == pytest.approx(1)
     assert 0.2 < curve["q"][36] < 0.8 and curve["t"][36] == 1.5
     assert progress_curves(np.ones((n, 2)), runs, 24.0) == [None]
+
+
+@pytest.mark.browser
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg is not installed")
+@pytest.mark.skipif(mirror_path(GSAP) is None, reason="run scripts/setup_vendor.sh first")
+def test_the_chain_recovers_when_how_long_and_how_a_recorded_step_moves(tmp_path):
+    """Source page -> its recording -> states + recording -> spec: the step comes back as it was made."""
+    from v2ui.browser import browser, open_anim, serve
+    from v2ui.chain import capture_states, rebuild
+    from v2ui.render import render
+    from v2ui.snapshot import read_state
+    from v2ui.spec import MotionSpec
+
+    (tmp_path / "src.html").write_text(PAGE, encoding="utf-8")          # the box moves from 1 s to 2 s, linearly
+    render(tmp_path / "src.html", tmp_path / "clip.mp4", size=(640, 360))
+    out = tmp_path / "built"
+    with serve(tmp_path) as base, browser() as b:
+        states, html, images, seconds = capture_states(b, base, tmp_path, tmp_path / "src.html", (640, 360), [0.0, 3.0], out)
+        assert seconds == 3 and [p.name for p in images] == ["state1.png", "state2.png"]
+        report = rebuild(b, base, tmp_path, states, html, images, tmp_path / "clip.mp4", (640, 360), seconds, out)
+        assert report["order"] == [1, 2] == report["rebuilt_order"] and report["built"]
+        step = report["steps"][0]
+        assert step["from_clip"] and step["ease"] == "none"
+        assert step["start"] == pytest.approx(1.0, abs=0.1) and step["seconds"] == pytest.approx(1.0, rel=0.15)
+
+        spec = MotionSpec.load(out / "spec.json")
+        assert {t.property for t in spec.tracks} == {"x", "opacity", "scaleX", "scaleY"}
+        page = open_anim(b, out / "index.html", base, tmp_path, (640, 360))
+        page.seek(3)
+        box = next(k for k, v in states[1].items() if v["label"] == "#box")
+        assert read_state(page.page)[box] == states[1][box]
+        page.close()
+
+
+# --- elements timed on their own within a step ---------------------------------------------------
+
+def test_overlapping_elements_each_get_their_own_part_of_the_picture():
+    from v2ui.observe import BORDER, SIZE, element_regions
+    page = {**_el("div.backdrop"), "box": [0, 0, 1280, 720]}
+    hidden = {**_el("aside.drawer"), "box": [-340, 64, 340, 656]}          # off screen in the first state
+    shown = {**_el("aside.drawer"), "box": [0, 64, 340, 656]}
+    dot = {**_el("i.dot"), "box": [600, 300, 4, 4]}                        # too small to measure
+    states = [{"0": page, "1": hidden, "2": dot}, {"0": page, "1": shown, "2": dot}]
+    regions = element_regions(states, ["0", "1", "2"], (1280, 720))
+    assert set(regions) == {"0", "1"}
+    h, w = SIZE[1] - 2 * BORDER, SIZE[0] - 2 * BORDER
+    assert regions["1"].shape == (h, w) and not (regions["0"] & regions["1"]).any()
+    assert regions["1"][100, 30] and not regions["1"][100, 200]            # the drawer is the left 340 px, below the bar
+    assert regions["0"][100, 200] and regions["0"][2, 30]                  # the page is everything else
+
+
+def test_elements_of_a_step_can_keep_their_own_times():
+    runs = [{"state": 0, "start": 0.0, "end": 1.2}, {"state": 1, "start": 1.2, "end": 3.0}]
+    timing = [{"start": 1.0, "seconds": 0.8, "ease": "power2.out",
+               "elements": {"1": {"start": 1.3, "seconds": 0.5, "ease": "power3.out"}}}]
+    spec = spec_from_states(_states(), runs, (1280, 720), 4.0, timing=timing)
+    drawer = next(t for t in spec.tracks if t.element == "1")
+    page = next(t for t in spec.tracks if t.element == "0")
+    assert [(k.t, k.ease) for k in drawer.keyframes[1:]] == [(1.3, "none"), (1.8, "power3.out")]    # its own
+    assert [(k.t, k.ease) for k in page.keyframes[1:]] == [(1.0, "none"), (1.8, "power2.out")]      # the step's
+    assert [(s.start, s.end) for s in spec.shots] == [(1.0, 1.8)]

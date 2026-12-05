@@ -1,4 +1,4 @@
-"""Command line: v2ui study | track | diff | check | render | frame | generate."""
+"""Command line: v2ui study | track | diff | check | render | frame | generate | build."""
 from __future__ import annotations
 
 import argparse
@@ -117,6 +117,35 @@ def cmd_generate(a) -> int:
     return 0
 
 
+def cmd_build(a) -> int:
+    from pathlib import Path
+
+    from .browser import browser, serve, stage_size
+    from .chain import capture_states, rebuild
+    source, out = Path(a.page).resolve(), Path(a.out).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    size = _size(a.size) or stage_size(source)
+    with browser() as b:
+        with serve(source.parent) as base:
+            states, html, images, duration = capture_states(b, base, source.parent, source, size, a.at, out, a.query or "")
+        with serve(out) as base:
+            r = rebuild(b, base, out, states, html, images, Path(a.clip), size, a.seconds or duration, out,
+                        per_element=a.per_element)
+    print(f"clip passes through states {r['order']}, laid over the page with {r['alignment']}")
+    if not r["built"]:
+        print("nothing built: the clip stays in one state")
+        return 1
+    for step in r["steps"]:
+        how = f"{step['ease']}, fitted to the clip" if step["from_clip"] else "defaults (not measurable in the clip)"
+        print(f"  {step['what']:22s} starts {step['start']:6.2f} s, takes {step['seconds']:5.2f} s, {how}")
+        for key, (start, seconds, ease) in step["own_times"].items():
+            print(f"      element {key:>4s} starts {start:6.2f} s, takes {seconds:5.2f} s, {ease}")
+    print(f"{r['elements']} elements, {r['tracks']} tracks -> {out / 'spec.json'}, {out / 'index.html'}")
+    if r["rebuilt_order"] != r["order"]:
+        print(f"warning: the built page passes through states {r['rebuilt_order']}, not {r['order']}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="v2ui", description=__doc__)
     ap.add_argument("--version", action="version", version=__version__)
@@ -181,6 +210,19 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("-o", "--out", default="out/generated")
     p.add_argument("--dry-run", action="store_true", help="print the request and send nothing")
     p.set_defaults(fn=cmd_generate)
+
+    p = sub.add_parser("build", help="a page in its key states + a clip -> spec.json and index.html")
+    p.add_argument("page", help="the source page, under the page contract")
+    p.add_argument("--at", type=float, nargs="+", required=True, help="times at which the page is in each key state")
+    p.add_argument("--clip", required=True, help="the clip to take order and timing from")
+    p.add_argument("-o", "--out", default="out/build")
+    p.add_argument("--query", help="extra query string for the source page, for example case=modal")
+    p.add_argument("--size", help="viewport WxH (default: the svg viewBox)")
+    p.add_argument("--seconds", type=float, help="length of the built animation (default: the source page's)")
+    p.add_argument("--per-element", action="store_true",
+                   help="also time each element on its own: keeps the order of elements that arrive one after another; "
+                        "use with a clean clip, it is less robust on generated ones")
+    p.set_defaults(fn=cmd_build)
 
     a = ap.parse_args(argv)
     return a.fn(a)

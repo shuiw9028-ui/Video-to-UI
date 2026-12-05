@@ -43,7 +43,8 @@ def spec_from_states(states: list[dict], runs: list[dict], size: tuple[int, int]
     Both lists have one entry per step between runs. `shifts` moves the start of a step (seconds);
     it is how `retimed` corrects the first guess of when a step starts. `timing` replaces the
     guess and the defaults for a step altogether: {"start", "seconds", "ease"}, shared by every
-    track of the step. It is what fit.py fills in from a clip.
+    track of the step, optionally with "elements": {element: {"start", "seconds", "ease"}} for the
+    elements that keep their own time within the step. It is what fit.py fills in from a clip.
     """
     defaults = defaults or DEFAULTS
     shifts = shifts or [0.0] * (len(runs) - 1)
@@ -64,13 +65,23 @@ def spec_from_states(states: list[dict], runs: list[dict], size: tuple[int, int]
             longest = max(defaults[k][0] for k in kinds.values())
             # first guess: the moment the closest state changes is the middle of the transition
             start = round(max(0.0, min(max(cursor, after["start"] - longest / 2 + shifts[step]), duration - longest)), 3)
+        own = (fixed or {}).get("elements") or {}
+        ends = []
         for key, d in diff.items():
-            seconds, ease = (longest, fixed["ease"]) if fixed else defaults[kinds[key]]
+            begin, (seconds, ease) = start, (longest, fixed["ease"]) if fixed else defaults[kinds[key]]
+            if key in own:                                           # this element keeps its own time
+                seconds = round(min(own[key]["seconds"], duration), 3)
+                begin = round(max(0.0, min(own[key]["start"], duration - seconds)), 3)
+                ease = own[key]["ease"]
+            ends.append(round(begin + seconds, 3))
             for prop, (a, b) in d.items():
                 track = points.setdefault((key, prop), [Keyframe(0.0, first[key][prop])])
-                if track[-1].t < start:
-                    track.append(Keyframe(start, a))                 # hold until the transition starts
-                track.append(Keyframe(round(start + seconds, 3), b, ease))
+                if track[-1].t < begin:
+                    track.append(Keyframe(begin, a))                 # hold until the element starts
+                track.append(Keyframe(max(ends[-1], round(track[-1].t + 0.001, 3)), b, ease))
+        if own:
+            begins = [own[k]["start"] for k in own if k in diff]
+            start, longest = round(max(0.0, min([start] + begins)), 3), round(max(ends) - max(0.0, min([start] + begins)), 3)
         cursor = round(start + longest, 3)
         shots.append(Shot(start, cursor, f"state {before['state'] + 1} to state {after['state'] + 1}"))
     elements = sorted({key for key, _ in points}, key=int)
