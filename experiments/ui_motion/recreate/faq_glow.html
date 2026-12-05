@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>UI motion cases</title>
+<link rel="icon" href="data:,">
+<style>
+  /* One fixed 1280x720 stage, exactly 16:9: video models take the ratio as a parameter. System fonts only. */
+  * { box-sizing: border-box }
+  html, body { margin: 0; background: #0E1116; overflow: hidden }
+  body { font: 16px/1.4 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; color: #E8ECF1 }
+  #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; background: #0E1116 }
+  .nav { height: 64px; display: flex; align-items: center; gap: 32px; padding: 0 40px; border-bottom: 1px solid #222A35 }
+  .nav b { font-size: 20px; color: #3DDC97; margin-right: 24px }
+  .nav span { color: #9AA7B5 }
+  .nav button { margin-left: auto }
+  button { font: inherit; color: #0E1116; background: #3DDC97; border: 0; border-radius: 8px; padding: 9px 18px; font-weight: 600 }
+  button.ghost { background: #222A35; color: #E8ECF1 }
+  #main { position: absolute; inset: 64px 0 0 0; padding: 40px }
+  h1 { font-size: 52px; line-height: 1.1; margin: 24px 0 12px; letter-spacing: -1px }
+  h2 { font-size: 24px; margin: 0 0 8px }
+  p { color: #9AA7B5; margin: 0 }
+  .lead { font-size: 20px; max-width: 640px }
+  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px }
+  .card { background: #171C24; border: 1px solid #222A35; border-radius: 14px; padding: 22px }
+  .card h3 { margin: 0 0 6px; font-size: 18px }
+  .list { border: 1px solid #222A35; border-radius: 14px; overflow: hidden }
+  .item { display: flex; align-items: center; gap: 16px; height: 68px; padding: 0 22px; background: #171C24; border-bottom: 1px solid #222A35 }
+  .item:last-child { border-bottom: 0 }
+  .item i { width: 36px; height: 36px; border-radius: 10px; background: #2B6CF6; flex: none }
+  .item em { margin-left: auto; font-style: normal; color: #9AA7B5 }
+  .backdrop { position: absolute; inset: 0; background: #000; opacity: 0 }
+  .dialog { position: absolute; left: 400px; top: 220px; width: 480px; padding: 28px; background: #1B222C; border: 1px solid #2C3644; border-radius: 16px }
+  .dialog .actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 28px }
+  .drawer { position: absolute; left: 0; top: 0; bottom: 0; width: 340px; padding: 28px; background: #171C24; border-right: 1px solid #2C3644 }
+  .drawer div { padding: 14px 0; border-bottom: 1px solid #222A35; font-size: 18px }
+  .tabs { position: relative; display: flex; gap: 40px; border-bottom: 1px solid #222A35; font-size: 18px }
+  .tabs span { padding: 12px 0; color: #9AA7B5 }
+  .tabs .ink { position: absolute; left: 0; bottom: -1px; height: 3px; width: 80px; background: #3DDC97; border-radius: 2px }
+  .panel { position: absolute; left: 40px; right: 40px; top: 120px }
+  .toast { position: absolute; right: 32px; top: 0; width: 360px; padding: 16px 20px; background: #1B222C; border: 1px solid #3DDC97; border-radius: 12px }
+  .faq .q { display: flex; justify-content: space-between; padding: 20px 22px; background: #171C24; border: 1px solid #222A35; border-radius: 12px; margin-top: 12px; font-size: 18px }
+  .faq .a { overflow: hidden; height: 0; padding: 0 22px }
+  .faq .a p { padding: 14px 0 6px }
+  .chev { display: inline-block; color: #9AA7B5 }
+  .bar { height: 12px; border-radius: 6px; background: #222A35; overflow: hidden; margin: 22px 0 14px }
+  .bar div { height: 100%; width: 12%; background: #3DDC97; border-radius: 6px }
+  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #3DDC97; color: #0E1116; font-weight: 600 }
+</style>
+</head>
+<body>
+<!--
+  Ground-truth pages for the "can a video model draw UI motion" experiment.
+
+    ?case=hero | modal | drawer | tabs | toast | accordion | swap | progress | flow
+
+  Every case but `flow` is 4 s: still for the first second, one UI transition, then still to the end.
+  `flow` is 10 s and chains five transitions, to test one long clip that shows a whole flow.
+  seek(0) is the first frame given to the video model and seek(4) the last; rendered frame by
+  frame, the same page is the reference the generated clip is compared with.
+
+  Uses the page contract of templates/index.html, except that it does not loop: the last frame
+  is the end state of the transition, not the opening frame.
+-->
+<div id="stage" data-v2ui="0">
+  <header class="nav" data-v2ui="1"><b data-v2ui="2">Northwind</b><span data-v2ui="3">Products</span><span data-v2ui="4">Pricing</span><span data-v2ui="5">Docs</span><button data-v2ui="6">Sign in</button></header>
+  <main id="main" data-v2ui="7"><h2 data-v2ui="8">Questions</h2><div class="faq" data-v2ui="9"><div class="q" data-v2ui="10"><span data-v2ui="11">How is timing measured?</span><span class="chev" data-v2ui="12">▾</span></div>
+        <div class="a" data-v2ui="13"><p data-v2ui="14">Yes. Every track keeps its duration, delay and easing as plain numbers you can change.</p></div><div class="q" data-v2ui="15"><span data-v2ui="16">Can I edit the easing?</span><span class="chev" data-v2ui="17">▾</span></div>
+        <div class="a" data-v2ui="18"><p data-v2ui="19">Yes. Every track keeps its duration, delay and easing as plain numbers you can change.</p></div><div class="q" data-v2ui="20"><span data-v2ui="21">Which browsers are supported?</span><span class="chev" data-v2ui="22">▾</span></div>
+        <div class="a" data-v2ui="23"><p data-v2ui="24">Yes. Every track keeps its duration, delay and easing as plain numbers you can change.</p></div><div class="q" data-v2ui="25"><span data-v2ui="26">Is there a free plan?</span><span class="chev" data-v2ui="27">▾</span></div>
+        <div class="a" data-v2ui="28"><p data-v2ui="29">Yes. Every track keeps its duration, delay and easing as plain numbers you can change.</p></div></div></main>
+</div>
+
+
+
+
+
+<script src="faq_glow.js"></script>
+</body></html>

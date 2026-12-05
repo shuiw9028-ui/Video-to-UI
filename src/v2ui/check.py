@@ -46,7 +46,11 @@ def static_check(path: str | Path) -> CheckResult:
     """Contract, script allowlist and no embedded raster or video, from the file alone."""
     res = CheckResult(str(path))
     text = Path(path).read_text(encoding="utf-8", errors="ignore")
-    code = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    for src in re.findall(r"<script[^>]+src=[\"']([^\"']+)", text, flags=re.I):       # the page's own script files are part of it
+        local = Path(path).parent / src
+        if not src.startswith(("http:", "https:", "//")) and local.is_file():
+            text += " " + local.read_text(encoding="utf-8", errors="ignore")
+    code = re.sub(r"<!--.*?-->|/\*.*?\*/", "", text, flags=re.S)
     err, warn = res.errors, res.warnings
     if "window.anim" not in code:
         err.append("window.anim is not defined")
@@ -59,8 +63,9 @@ def static_check(path: str | Path) -> CheckResult:
         err.append("?external=1 is not handled (renderers need the page not to autoplay)")
     if not re.search(r"""(get|has)\(\s*['"]t['"]\s*\)""", code):
         warn.append("?t= (freeze at a time) is not handled")
-    if not re.search(r"gsap\.timeline|gsap\.to|gsap\.fromTo", code):
-        err.append("no GSAP timeline: GSAP must be the single clock")
+    # one clock: a GSAP timeline, or a page that draws every frame itself from t and loads no GSAP at all
+    if "gsap" in code.lower() and not re.search(r"gsap\.timeline|gsap\.to|gsap\.fromTo", code):
+        err.append("GSAP is loaded but there is no timeline: GSAP must be the single clock")
     if re.search(r"requestAnimationFrame\s*\(\s*(loop|tick|animate|render)\b", code):
         warn.append("a requestAnimationFrame loop drives something besides GSAP: it will ignore seek(t)")
     if re.search(r"\bsetInterval\s*\(", code):
@@ -106,6 +111,8 @@ def runtime_check(path: str | Path, fps: float = 24, seam: float = 1.0, seam_ste
             return res
         f0, f_end = anim.shot(0, small), anim.shot(dur, small)
         f_last, f_mid = anim.shot(dur - 1 / fps, small), anim.shot(dur * 0.5, small)
+        moving = max(metrics.mean_abs_diff(f0, anim.shot(dur * k, small)) for k in (0.25, 0.4, 0.6, 0.75))
+        loops = anim.page.evaluate("window.anim.loop !== false")       # a transition says loop: false
         anim.seek(dur * 0.83)
         anim.seek(dur * 0.11)
         f_mid2 = anim.shot(dur * 0.5, small)
@@ -113,17 +120,17 @@ def runtime_check(path: str | Path, fps: float = 24, seam: float = 1.0, seam_ste
                      "seam_end": round(metrics.mean_abs_diff(f0, f_end), 2),
                      "seam_last_frame": round(metrics.mean_abs_diff(f0, f_last), 2),
                      "determinism": round(metrics.mean_abs_diff(f_mid, f_mid2), 2),
-                     "start_vs_mid": round(metrics.mean_abs_diff(f0, f_mid), 2)}
+                     "start_vs_mid": round(max(moving, metrics.mean_abs_diff(f0, f_mid)), 2)}
         s = res.stats
-        if s["seam_end"] > seam:
+        if loops and s["seam_end"] > seam:
             err.append(f"loop seam: frame at t=duration differs from t=0 (mean diff {s['seam_end']} > {seam})")
-        if s["seam_last_frame"] > seam_step:
+        if loops and s["seam_last_frame"] > seam_step:
             err.append("loop jump: last frame before the wrap differs from t=0 "
                        f"(mean diff {s['seam_last_frame']} > {seam_step})")
         if s["determinism"] > 0.5:
             err.append(f"seek is not deterministic: same t, different image after other seeks ({s['determinism']})")
-        if s["start_vs_mid"] < 0.5:
-            warn.append("frame at mid-duration equals frame 0: is anything animating?")
+        if s["start_vs_mid"] < 0.05:
+            warn.append("no frame along the way differs from frame 0: is anything animating?")
         errors, requests = anim.errors, anim.requests
         anim.close()
 

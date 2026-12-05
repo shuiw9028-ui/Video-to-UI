@@ -77,7 +77,10 @@ def cmd_check(a) -> int:
 
 def cmd_render(a) -> int:
     from .render import render
-    r = render(a.html, a.out, fps=a.fps, size=_size(a.size))
+    try:
+        r = render(a.html, a.out, fps=a.fps, size=_size(a.size), query=a.query or "")
+    except RuntimeError as e:                                # the page failed to start: its console error is the message
+        raise SystemExit(f"{a.html} did not start: {e}\nRun `v2ui check --runtime {a.html}` for the page's errors.") from None
     print(f"{r['out']}: {r['frames']} frames at {r['fps']} fps, {r['width']}x{r['height']}")
     return 0
 
@@ -179,6 +182,33 @@ def cmd_quote(a) -> int:
     pinned = [r for r in priced if r["mode"] == "first_last_frame"]
     if priced and pinned and priced[0]["credits"] < pinned[0]["credits"]:
         print(f"cheapest overall {priced[0]['credits']}, cheapest with pinned ends {pinned[0]['credits']}")
+    return 0
+
+
+def cmd_strip(a) -> int:
+    from pathlib import Path
+
+    from .recreate import strip
+    crop = tuple(int(v) for v in a.crop.split(",")) if a.crop else None
+    if crop and len(crop) != 4:
+        raise SystemExit("--crop takes x,y,width,height")
+    missing = [v for v in a.videos if not Path(v).is_file()]
+    if missing:
+        raise SystemExit(f"no such video: {', '.join(missing)}")
+    r = strip(a.videos, a.out, every=a.every, start=a.start, end=a.end, crop=crop, width=a.width, offsets=a.offset,
+              origin=a.origin)
+    what = "one row a time, one column a video" if len(a.videos) > 1 else "left to right, top to bottom"
+    print(f"{r['out']}: {len(r['times'])} moments from {r['times'][0]} s to {r['times'][-1]} s, {what}")
+    return 0
+
+
+def cmd_scaffold(a) -> int:
+    from pathlib import Path
+
+    from .recreate import scaffold
+    r = scaffold(Path(a.page).read_text(encoding="utf-8"), a.out)
+    print(f"{r['page']}: the page with the effect script attached")
+    print(f"{r['script']}: " + ("already there, left as it is" if r["script_kept"] else "the effect script to fill in"))
     return 0
 
 
@@ -347,6 +377,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("-o", "--out", default="out/render.mp4")
     p.add_argument("--fps", type=float, default=24)
     p.add_argument("--size", help="viewport WxH (default: the svg viewBox)")
+    p.add_argument("--query", help="extra query string for the page, for example count=14&glow=0.7")
     p.set_defaults(fn=cmd_render)
 
     p = sub.add_parser("frame", help="save stills of a page at given times, for example a first and a last frame")
@@ -378,6 +409,25 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--size", help="viewport WxH (default: the svg viewBox, else 1920x1080)")
     p.add_argument("--query", help="extra query string for the page")
     p.set_defaults(fn=cmd_page)
+
+    p = sub.add_parser("strip", help="timed frames of a clip on one sheet; two clips side by side at the same times")
+    p.add_argument("videos", nargs="+")
+    p.add_argument("-o", "--out", default="out/strip.png")
+    p.add_argument("--every", type=float, default=0.2, help="seconds between frames")
+    p.add_argument("--start", type=float, default=0.0)
+    p.add_argument("--end", type=float)
+    p.add_argument("--crop", help="x,y,width,height of the part to look at, in the video's pixels")
+    p.add_argument("--width", type=int, default=640, help="width of each frame on the sheet")
+    p.add_argument("--offset", type=float, nargs="+",
+                   help="one number a video, in the order given: seconds added to the time asked of that video")
+    p.add_argument("--origin", type=float, default=0.0,
+                   help="label times from this second of the video (0.6 for a rendered page: seconds into the effect)")
+    p.set_defaults(fn=cmd_strip)
+
+    p = sub.add_parser("scaffold", help="a tagged page -> index.html + effect.js, an effect script to fill in")
+    p.add_argument("page", help="page.html written by `v2ui page`")
+    p.add_argument("-o", "--out", default="out/code")
+    p.set_defaults(fn=cmd_scaffold)
 
     p = sub.add_parser("states", help="a tagged page + a plan of key states -> states.html and a picture of each state")
     p.add_argument("page", help="page.html written by `v2ui page`")
