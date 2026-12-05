@@ -159,8 +159,20 @@ EFFECTS = {
                     "A stylised transition between two screens of the same app. Several frosted glass panels slide in over "
                     "the page content below the navigation bar, softly blurring it, overlap until the content is fully "
                     "blurred, and then slide apart to reveal the second screen: a large headline, a paragraph and three cards."),
+    # The same liquid transition once more, as the skill now writes it: the flat-vector sentence from the style
+    # library and the closing sentence that forbids photorealism. Does the ban hold?
+    "style_flat": (LIST, HERO, 4,
+                   "A stylised transition between two screens of the same app. The page content below the navigation bar "
+                   "melts into smooth flat liquid shapes with rounded edges, dark grey with a thin green outline, like a "
+                   "vector illustration of liquid, and flows downward into a flat pool at the bottom of the screen; then "
+                   "the flat liquid shapes rise back up in smooth rounded waves and settle into the second screen: a large "
+                   "headline, a paragraph and three cards."),
 }
+BANNED = {"style_flat"}                # prompts that end with NO_REAL
 STYLE_SENTENCES = {
+    "flat": "Everything is drawn in the same flat 2D style as the interface itself: clean vector shapes with crisp edges, "
+            "flat solid fills with no shading or gradients, colours from the page's own palette, thin lines and soft glows. "
+            "Motion-graphics animation, not live action: no photorealistic textures, no 3D lighting, no depth of field. ",
     "line": "Everything is drawn as thin glowing green line art on the dark background: outlines only, no filled shapes, like "
             "a wireframe or a blueprint being drawn and erased. 2D motion graphics, no photorealistic textures, no 3D shading. ",
     "pixel": "Everything is drawn as retro pixel art: large square pixels, a limited palette taken from the page's own colours, "
@@ -187,7 +199,7 @@ SPILLS = {"ink", "cloth", "ink2", "cloth2", "ink3", "cloth3"} | {n for n in EFFE
 
 def prompt(name: str) -> str:
     style = STYLE if name in STYLED else STYLE_SENTENCES.get(name.removeprefix("style_"), "")
-    return HEAD + style + EFFECTS[name][3] + TAIL
+    return HEAD + style + EFFECTS[name][3] + TAIL + (NO_REAL if name in BANNED else "")
 
 
 def sheet(clip, out) -> None:
