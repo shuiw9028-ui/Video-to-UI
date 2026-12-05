@@ -282,3 +282,12 @@ def test_elements_of_a_step_can_keep_their_own_times():
     assert [(k.t, k.ease) for k in drawer.keyframes[1:]] == [(1.3, "none"), (1.8, "power3.out")]    # its own
     assert [(k.t, k.ease) for k in page.keyframes[1:]] == [(1.0, "none"), (1.8, "power2.out")]      # the step's
     assert [(s.start, s.end) for s in spec.shots] == [(1.0, 1.8)]
+
+
+def test_a_step_given_only_its_start_keeps_the_default_durations_and_eases():
+    runs = [{"state": 0, "start": 0.0, "end": 1.2}, {"state": 1, "start": 1.2, "end": 3.0}]
+    spec = spec_from_states(_states(), runs, (1280, 720), 4.0, timing=[{"start": 2.0}])
+    drawer = next(t for t in spec.tracks if t.element == "1")
+    assert [(k.t, k.ease) for k in drawer.keyframes[1:]] == [(2.0, "none"), (2.45, "power3.out")]   # an entrance
+    timed = spec_from_states(_states(), runs, (1280, 720), 4.0, timing=[{"start": 2.0, "seconds": 1.0}])
+    assert [(k.t, k.ease) for k in next(t for t in timed.tracks if t.element == "1").keyframes[1:]] == [(2.0, "none"), (3.0, "power3.out")]

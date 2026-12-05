@@ -1,0 +1,1235 @@
+[
+ {
+  "case": "hero",
+  "condition": "order only",
+  "starts": [
+   1.8
+  ],
+  "seconds": [
+   0.45
+  ],
+  "mean_diff": 1.06,
+  "max_diff": 5.8,
+  "frames_over_5": 11,
+  "frames": 96,
+  "timing": -0.1173
+ },
+ {
+  "case": "hero",
+  "condition": "text, starts",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   0.45
+  ],
+  "mean_diff": 0.38,
+  "max_diff": 4.08,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.7421
+ },
+ {
+  "case": "hero",
+  "condition": "text, starts+durs",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   1.0
+  ],
+  "mean_diff": 0.4,
+  "max_diff": 3.76,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.9619
+ },
+ {
+  "case": "hero",
+  "condition": "real recording",
+  "clip": "reference.mp4",
+  "model": "real",
+  "starts": [
+   1.042
+  ],
+  "seconds": [
+   0.743
+  ],
+  "mean_diff": 0.38,
+  "max_diff": 3.83,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.9575
+ },
+ {
+  "case": "hero",
+  "condition": "generated clip",
+  "clip": "1dea34b5-a6de-4498-907b-61dc7d0a0452.mp4",
+  "model": "seedance_2.5_720p_first_last_frame",
+  "starts": [
+   1.511
+  ],
+  "seconds": [
+   1.629
+  ],
+  "mean_diff": 1.61,
+  "max_diff": 5.81,
+  "frames_over_5": 14,
+  "frames": 96,
+  "timing": -0.1737
+ },
+ {
+  "case": "hero",
+  "condition": "generated clip",
+  "clip": "216567af-2dd3-422c-9c1b-8c8bf22e16af.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   0.932
+  ],
+  "seconds": [
+   1.493
+  ],
+  "mean_diff": 0.57,
+  "max_diff": 3.86,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.8775
+ },
+ {
+  "case": "hero",
+  "condition": "generated clip",
+  "clip": "33f7974e-f625-4e4e-ade8-4f1e8ea15aa3.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   0.952
+  ],
+  "seconds": [
+   1.778
+  ],
+  "mean_diff": 0.97,
+  "max_diff": 4.66,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.6526
+ },
+ {
+  "case": "hero",
+  "condition": "generated clip",
+  "clip": "ff0cf557-5de1-4cd4-b080-8225b5e1ff75.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   1.118
+  ],
+  "seconds": [
+   1.629
+  ],
+  "mean_diff": 0.86,
+  "max_diff": 4.69,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.6051
+ },
+ {
+  "case": "modal",
+  "condition": "order only",
+  "starts": [
+   1.8
+  ],
+  "seconds": [
+   0.45
+  ],
+  "mean_diff": 2.48,
+  "max_diff": 12.22,
+  "frames_over_5": 20,
+  "frames": 96,
+  "timing": -0.0615
+ },
+ {
+  "case": "modal",
+  "condition": "text, starts",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   0.45
+  ],
+  "mean_diff": 0.06,
+  "max_diff": 1.22,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.9807
+ },
+ {
+  "case": "modal",
+  "condition": "text, starts+durs",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   0.5
+  ],
+  "mean_diff": 0.07,
+  "max_diff": 1.38,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.9598
+ },
+ {
+  "case": "modal",
+  "condition": "real recording",
+  "clip": "reference.mp4",
+  "model": "real",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   0.219
+  ],
+  "mean_diff": 0.07,
+  "max_diff": 1.65,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.9819
+ },
+ {
+  "case": "modal",
+  "condition": "generated clip",
+  "clip": "d73d1559-cbe1-4209-a949-98a25ab49f51.mp4",
+  "model": "seedance_2.5_720p_first_last_frame",
+  "starts": [
+   0.704
+  ],
+  "seconds": [
+   0.44
+  ],
+  "mean_diff": 0.5,
+  "max_diff": 7.39,
+  "frames_over_5": 4,
+  "frames": 96,
+  "timing": 0.5734
+ },
+ {
+  "case": "modal",
+  "condition": "generated clip",
+  "clip": "0e2b5907.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   0.973
+  ],
+  "seconds": [
+   0.44
+  ],
+  "mean_diff": 0.38,
+  "max_diff": 5.86,
+  "frames_over_5": 3,
+  "frames": 96,
+  "timing": 0.6394
+ },
+ {
+  "case": "modal",
+  "condition": "generated clip",
+  "clip": "b93a68d2-b02b-4ce0-bd38-bbb729d6c052.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   0.973
+  ],
+  "seconds": [
+   0.44
+  ],
+  "mean_diff": 0.38,
+  "max_diff": 5.86,
+  "frames_over_5": 3,
+  "frames": 96,
+  "timing": 0.6394
+ },
+ {
+  "case": "modal",
+  "condition": "generated clip",
+  "clip": "c7e9b992-3dc3-4146-8b73-4a837f13a50a.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   0.849
+  ],
+  "seconds": [
+   0.624
+  ],
+  "mean_diff": 0.32,
+  "max_diff": 4.84,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.7242
+ },
+ {
+  "case": "drawer",
+  "condition": "order only",
+  "starts": [
+   1.8
+  ],
+  "seconds": [
+   0.45
+  ],
+  "mean_diff": 2.26,
+  "max_diff": 10.87,
+  "frames_over_5": 20,
+  "frames": 96,
+  "timing": -0.0803
+ },
+ {
+  "case": "drawer",
+  "condition": "text, starts",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   0.45
+  ],
+  "mean_diff": 0.04,
+  "max_diff": 1.0,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.9795
+ },
+ {
+  "case": "drawer",
+  "condition": "text, starts+durs",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   0.5
+  ],
+  "mean_diff": 0.07,
+  "max_diff": 1.19,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.9638
+ },
+ {
+  "case": "drawer",
+  "condition": "real recording",
+  "clip": "reference.mp4",
+  "model": "real",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   0.239
+  ],
+  "mean_diff": 0.09,
+  "max_diff": 1.55,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.9572
+ },
+ {
+  "case": "drawer",
+  "condition": "generated clip",
+  "clip": "69b6d30b-6a2d-4a04-abff-b8d2a59f170a.mp4",
+  "model": "seedance_2.5_720p_first_last_frame",
+  "starts": [
+   0.745
+  ],
+  "seconds": [
+   1.149
+  ],
+  "mean_diff": 0.94,
+  "max_diff": 6.21,
+  "frames_over_5": 7,
+  "frames": 96,
+  "timing": 0.3235
+ },
+ {
+  "case": "drawer",
+  "condition": "generated clip",
+  "clip": "168ff94e-81b5-4fd1-b06f-0a023f5975be.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   0.932
+  ],
+  "seconds": [
+   0.681
+  ],
+  "mean_diff": 0.87,
+  "max_diff": 8.69,
+  "frames_over_5": 9,
+  "frames": 96,
+  "timing": 0.2685
+ },
+ {
+  "case": "drawer",
+  "condition": "generated clip",
+  "clip": "4dbd549e-c353-4a0c-96da-4b9aef00a675.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   0.704
+  ],
+  "seconds": [
+   1.369
+  ],
+  "mean_diff": 1.6,
+  "max_diff": 9.32,
+  "frames_over_5": 18,
+  "frames": 96,
+  "timing": 0.2418
+ },
+ {
+  "case": "drawer",
+  "condition": "generated clip",
+  "clip": "ca28c830-cbc8-4383-a54c-174e80346cc3.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   0.911
+  ],
+  "seconds": [
+   0.681
+  ],
+  "mean_diff": 0.58,
+  "max_diff": 5.72,
+  "frames_over_5": 5,
+  "frames": 96,
+  "timing": 0.5579
+ },
+ {
+  "case": "tabs",
+  "condition": "order only",
+  "starts": [
+   1.8
+  ],
+  "seconds": [
+   0.45
+  ],
+  "mean_diff": 0.11,
+  "max_diff": 0.55,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": -0.098
+ },
+ {
+  "case": "tabs",
+  "condition": "text, starts",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   0.45
+  ],
+  "mean_diff": 0.04,
+  "max_diff": 0.69,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.9207
+ },
+ {
+  "case": "tabs",
+  "condition": "text, starts+durs",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   0.5
+  ],
+  "mean_diff": 0.05,
+  "max_diff": 0.75,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.7696
+ },
+ {
+  "case": "tabs",
+  "condition": "real recording",
+  "clip": "reference.mp4",
+  "model": "real",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   0.524
+  ],
+  "mean_diff": 0.02,
+  "max_diff": 0.48,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.8802
+ },
+ {
+  "case": "tabs",
+  "condition": "generated clip",
+  "clip": "564ecbc7-9d8c-4924-9405-acd0b4c228fc.mp4",
+  "model": "seedance_2.5_720p_first_last_frame",
+  "starts": [
+   0.87
+  ],
+  "seconds": [
+   1.254
+  ],
+  "mean_diff": 0.05,
+  "max_diff": 0.48,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.5182
+ },
+ {
+  "case": "tabs",
+  "condition": "generated clip",
+  "clip": "ad201015-7054-4198-ace1-6c417709f25a.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   0.849
+  ],
+  "seconds": [
+   1.369
+  ],
+  "mean_diff": 0.08,
+  "max_diff": 0.51,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.1817
+ },
+ {
+  "case": "tabs",
+  "condition": "generated clip",
+  "clip": "f0f96741-93d6-4861-a61e-03ecf25bac0b.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   1.139
+  ],
+  "seconds": [
+   0.885
+  ],
+  "mean_diff": 0.08,
+  "max_diff": 0.56,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.015
+ },
+ {
+  "case": "tabs",
+  "condition": "generated clip",
+  "clip": "f8154a89-9c03-476f-9bae-80b097714af8.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   1.594
+  ],
+  "seconds": [
+   1.369
+  ],
+  "mean_diff": 0.12,
+  "max_diff": 0.55,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": -0.1445
+ },
+ {
+  "case": "toast",
+  "condition": "order only",
+  "starts": [
+   1.8
+  ],
+  "seconds": [
+   0.45
+  ],
+  "mean_diff": 0.23,
+  "max_diff": 1.8,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": -0.092
+ },
+ {
+  "case": "toast",
+  "condition": "text, starts",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   0.45
+  ],
+  "mean_diff": 0.07,
+  "max_diff": 0.91,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.933
+ },
+ {
+  "case": "toast",
+  "condition": "text, starts+durs",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   0.5
+  ],
+  "mean_diff": 0.08,
+  "max_diff": 1.07,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.9403
+ },
+ {
+  "case": "toast",
+  "condition": "real recording",
+  "clip": "reference.mp4",
+  "model": "real",
+  "starts": [
+   0.729
+  ],
+  "seconds": [
+   0.811
+  ],
+  "mean_diff": 0.13,
+  "max_diff": 1.09,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.8552
+ },
+ {
+  "case": "toast",
+  "condition": "generated clip",
+  "clip": "adab8915-7d11-4c3f-ad9a-c4522bc2f92d.mp4",
+  "model": "seedance_2.5_720p_first_last_frame",
+  "starts": [
+   0.6
+  ],
+  "seconds": [
+   1.94
+  ],
+  "mean_diff": 0.25,
+  "max_diff": 1.35,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.7329
+ },
+ {
+  "case": "toast",
+  "condition": "generated clip",
+  "clip": "0b04556a-8215-4c44-97bc-bf0daeebac62.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   0.725
+  ],
+  "seconds": [
+   1.149
+  ],
+  "mean_diff": 0.15,
+  "max_diff": 1.35,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.7382
+ },
+ {
+  "case": "toast",
+  "condition": "generated clip",
+  "clip": "37334b0a-cf33-44ef-bd59-aec5eeef1cca.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   0.166
+  ],
+  "seconds": [
+   3.0
+  ],
+  "mean_diff": 0.44,
+  "max_diff": 1.6,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.5891
+ },
+ {
+  "case": "toast",
+  "condition": "generated clip",
+  "clip": "7cfefa2d-7745-4d3d-ae28-b7494ab8e428.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   0.787
+  ],
+  "seconds": [
+   0.965
+  ],
+  "mean_diff": 0.13,
+  "max_diff": 1.33,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.7931
+ },
+ {
+  "case": "accordion",
+  "condition": "order only",
+  "starts": [
+   1.8
+  ],
+  "seconds": [
+   0.4
+  ],
+  "mean_diff": 0.64,
+  "max_diff": 2.96,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": -0.0698
+ },
+ {
+  "case": "accordion",
+  "condition": "text, starts",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   0.4
+  ],
+  "mean_diff": 0.0,
+  "max_diff": 0.0,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 1.0
+ },
+ {
+  "case": "accordion",
+  "condition": "text, starts+durs",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   0.5
+  ],
+  "mean_diff": 0.09,
+  "max_diff": 1.75,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.8896
+ },
+ {
+  "case": "accordion",
+  "condition": "real recording",
+  "clip": "reference.mp4",
+  "model": "real",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   0.404
+  ],
+  "mean_diff": 0.01,
+  "max_diff": 0.19,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.9983
+ },
+ {
+  "case": "accordion",
+  "condition": "generated clip",
+  "clip": "fecca680-4628-4680-b6a8-ac6163e7bb33.mp4",
+  "model": "seedance_2.5_720p_first_last_frame",
+  "starts": [
+   0.642
+  ],
+  "seconds": [
+   2.117
+  ],
+  "mean_diff": 0.62,
+  "max_diff": 2.66,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.1886
+ },
+ {
+  "case": "accordion",
+  "condition": "generated clip",
+  "clip": "4808d373-1fd2-4a69-b55c-3e6a331d86b5.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   1.304
+  ],
+  "seconds": [
+   0.624
+  ],
+  "mean_diff": 0.32,
+  "max_diff": 2.79,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": -0.0112
+ },
+ {
+  "case": "accordion",
+  "condition": "generated clip",
+  "clip": "d25eb6f5-c526-4fa8-8e49-92fa57f0cd5a.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   0.87
+  ],
+  "seconds": [
+   0.811
+  ],
+  "mean_diff": 0.17,
+  "max_diff": 1.75,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.7439
+ },
+ {
+  "case": "accordion",
+  "condition": "generated clip",
+  "clip": "f218bcc8-0db7-44c8-9ca0-28abadd8e88e.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   1.346
+  ],
+  "seconds": [
+   0.811
+  ],
+  "mean_diff": 0.36,
+  "max_diff": 2.9,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": -0.0778
+ },
+ {
+  "case": "swap",
+  "condition": "order only",
+  "starts": [
+   1.8
+  ],
+  "seconds": [
+   0.3
+  ],
+  "mean_diff": 0.27,
+  "max_diff": 2.59,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": -0.0872
+ },
+ {
+  "case": "swap",
+  "condition": "text, starts",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   0.3
+  ],
+  "mean_diff": 0.15,
+  "max_diff": 2.55,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.7051
+ },
+ {
+  "case": "swap",
+  "condition": "text, starts+durs",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   0.5
+  ],
+  "mean_diff": 0.13,
+  "max_diff": 2.1,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.8119
+ },
+ {
+  "case": "swap",
+  "condition": "real recording",
+  "clip": "reference.mp4",
+  "model": "real",
+  "starts": [
+   0.979
+  ],
+  "seconds": [
+   0.524
+  ],
+  "mean_diff": 0.12,
+  "max_diff": 2.09,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.8446
+ },
+ {
+  "case": "swap",
+  "condition": "generated clip",
+  "clip": "7f8b7f8f-703e-4c21-977b-85b4d9bd75c2.mp4",
+  "model": "seedance_2.5_720p_first_last_frame",
+  "starts": [
+   2.257
+  ],
+  "seconds": [
+   0.311
+  ],
+  "mean_diff": 0.29,
+  "max_diff": 2.59,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": -0.0861
+ },
+ {
+  "case": "swap",
+  "condition": "generated clip",
+  "clip": "78f2a3bd-5239-4bb0-b978-eb0193541c33.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   1.077
+  ],
+  "seconds": [
+   0.624
+  ],
+  "mean_diff": 0.17,
+  "max_diff": 2.1,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.8286
+ },
+ {
+  "case": "swap",
+  "condition": "generated clip",
+  "clip": "91c82841-23c5-447c-9709-9e2e6be2afeb.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   1.656
+  ],
+  "seconds": [
+   1.778
+  ],
+  "mean_diff": 0.65,
+  "max_diff": 2.59,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": -0.2166
+ },
+ {
+  "case": "swap",
+  "condition": "generated clip",
+  "clip": "99abe7ad-ea9a-4c21-bf34-956e45eefc4b.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   1.532
+  ],
+  "seconds": [
+   1.629
+  ],
+  "mean_diff": 0.59,
+  "max_diff": 2.59,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": -0.1648
+ },
+ {
+  "case": "progress",
+  "condition": "order only",
+  "starts": [
+   1.8
+  ],
+  "seconds": [
+   0.4
+  ],
+  "mean_diff": 0.08,
+  "max_diff": 0.37,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.2499
+ },
+ {
+  "case": "progress",
+  "condition": "text, starts",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   0.4
+  ],
+  "mean_diff": 0.15,
+  "max_diff": 0.69,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.2439
+ },
+ {
+  "case": "progress",
+  "condition": "text, starts+durs",
+  "starts": [
+   1.0
+  ],
+  "seconds": [
+   1.5
+  ],
+  "mean_diff": 0.06,
+  "max_diff": 0.29,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.5292
+ },
+ {
+  "case": "progress",
+  "condition": "real recording",
+  "clip": "reference.mp4",
+  "model": "real",
+  "starts": [
+   1.042
+  ],
+  "seconds": [
+   1.629
+  ],
+  "mean_diff": 0.05,
+  "max_diff": 0.26,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.9348
+ },
+ {
+  "case": "progress",
+  "condition": "generated clip",
+  "clip": "a7e9bf4a-49f2-4710-96e1-523d8f96d5cc.mp4",
+  "model": "seedance_2.5_720p_first_last_frame",
+  "starts": [
+   0.497
+  ],
+  "seconds": [
+   1.493
+  ],
+  "mean_diff": 0.13,
+  "max_diff": 0.41,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.4005
+ },
+ {
+  "case": "progress",
+  "condition": "generated clip",
+  "clip": "3f77eddb-abd9-494a-b377-d511040112db.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   0.89
+  ],
+  "seconds": [
+   2.117
+  ],
+  "mean_diff": 0.07,
+  "max_diff": 0.32,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.7012
+ },
+ {
+  "case": "progress",
+  "condition": "generated clip",
+  "clip": "a16aaf80-b62d-499c-84cd-ad7d0e7e4dd4.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   0.828
+  ],
+  "seconds": [
+   1.778
+  ],
+  "mean_diff": 0.05,
+  "max_diff": 0.25,
+  "frames_over_5": 0,
+  "frames": 96,
+  "timing": 0.8567
+ },
+ {
+  "case": "flow",
+  "condition": "order only",
+  "starts": [
+   0.633,
+   2.3,
+   3.967,
+   5.633,
+   7.3,
+   8.967
+  ],
+  "seconds": [
+   0.45,
+   0.3,
+   0.45,
+   0.3,
+   0.4,
+   0.45
+  ],
+  "mean_diff": 3.09,
+  "max_diff": 12.22,
+  "frames_over_5": 61,
+  "frames": 240,
+  "timing": -0.1597
+ },
+ {
+  "case": "flow",
+  "condition": "text, starts",
+  "starts": [
+   1.0,
+   3.0,
+   4.5,
+   6.5,
+   7.0,
+   8.5
+  ],
+  "seconds": [
+   0.45,
+   0.3,
+   0.45,
+   0.3,
+   0.4,
+   0.45
+  ],
+  "mean_diff": 0.32,
+  "max_diff": 4.75,
+  "frames_over_5": 0,
+  "frames": 240,
+  "timing": 0.8288
+ },
+ {
+  "case": "flow",
+  "condition": "text, starts+durs",
+  "starts": [
+   1.0,
+   3.0,
+   4.5,
+   6.5,
+   7.0,
+   8.5
+  ],
+  "seconds": [
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "mean_diff": 0.69,
+  "max_diff": 10.37,
+  "frames_over_5": 12,
+  "frames": 240,
+  "timing": 0.657
+ },
+ {
+  "case": "flow",
+  "condition": "real recording",
+  "clip": "reference.mp4",
+  "model": "real",
+  "starts": [
+   1.0,
+   3.062,
+   4.5,
+   6.458,
+   6.854,
+   7.708
+  ],
+  "seconds": [
+   0.311,
+   0.261,
+   0.219,
+   0.285,
+   0.339,
+   1.493
+  ],
+  "mean_diff": 0.25,
+  "max_diff": 2.73,
+  "frames_over_5": 0,
+  "frames": 240,
+  "timing": 0.9679
+ },
+ {
+  "case": "flow",
+  "condition": "generated clip",
+  "clip": "081594b7-2800-4ec2-9626-4c5af4c7b7eb.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   1.081,
+   3.283,
+   4.385,
+   6.068,
+   7.502,
+   7.959
+  ],
+  "seconds": [
+   0.311,
+   0.404,
+   0.44,
+   0.239,
+   0.339,
+   1.053
+  ],
+  "mean_diff": 1.41,
+  "max_diff": 12.22,
+  "frames_over_5": 25,
+  "frames": 240,
+  "timing": 0.2088
+ },
+ {
+  "case": "flow",
+  "condition": "generated clip",
+  "clip": "4147f494-1ceb-410b-8ec3-d8c20337a28c.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   0.914,
+   3.283,
+   4.281,
+   6.172,
+   6.983,
+   7.793
+  ],
+  "seconds": [
+   0.481,
+   0.404,
+   0.624,
+   0.239,
+   0.339,
+   0.572
+  ],
+  "mean_diff": 1.11,
+  "max_diff": 12.22,
+  "frames_over_5": 17,
+  "frames": 240,
+  "timing": 0.3262
+ },
+ {
+  "case": "flow",
+  "condition": "generated clip",
+  "clip": "77d6f5c3-1832-4ae7-b62e-e654080fc04f.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   0.977,
+   3.346,
+   4.468,
+   6.255,
+   6.941,
+   7.918
+  ],
+  "seconds": [
+   0.37,
+   0.339,
+   0.339,
+   0.184,
+   0.624,
+   1.149
+  ],
+  "mean_diff": 1.14,
+  "max_diff": 12.22,
+  "frames_over_5": 16,
+  "frames": 240,
+  "timing": 0.2733
+ },
+ {
+  "case": "flow",
+  "condition": "generated clip",
+  "clip": "92217b75-0a32-4b03-b934-15f40d636e61.mp4",
+  "model": "seedance_2.5_flash_720p_m2v_pad",
+  "starts": [
+   0.79,
+   3.346,
+   4.426,
+   6.089,
+   7.149,
+   8.001
+  ],
+  "seconds": [
+   0.681,
+   0.572,
+   0.404,
+   0.261,
+   0.44,
+   0.37
+  ],
+  "mean_diff": 1.45,
+  "max_diff": 12.22,
+  "frames_over_5": 25,
+  "frames": 240,
+  "timing": 0.1525
+ }
+]

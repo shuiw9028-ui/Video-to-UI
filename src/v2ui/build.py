@@ -42,8 +42,8 @@ def spec_from_states(states: list[dict], runs: list[dict], size: tuple[int, int]
 
     Both lists have one entry per step between runs. `shifts` moves the start of a step (seconds);
     it is how `retimed` corrects the first guess of when a step starts. `timing` replaces the
-    guess and the defaults for a step altogether: {"start", "seconds", "ease"}, shared by every
-    track of the step, optionally with "elements": {element: {"start", "seconds", "ease"}} for the
+    guess for a step: {"start", "seconds", "ease"}, shared by every track of the step ("seconds"
+    and "ease" may be left out, and the defaults by kind of change then apply), optionally with "elements": {element: {"start", "seconds", "ease"}} for the
     elements that keep their own time within the step. It is what fit.py fills in from a clip.
     """
     defaults = defaults or DEFAULTS
@@ -58,8 +58,8 @@ def spec_from_states(states: list[dict], runs: list[dict], size: tuple[int, int]
             continue
         kinds = {key: kind_of(d) for key, d in diff.items()}
         fixed = timing[step]
-        if fixed:
-            longest = round(min(fixed["seconds"], duration), 3)
+        if fixed:                                # "seconds" and "ease" may be left out: the defaults then apply
+            longest = round(min(fixed.get("seconds") or max(defaults[k][0] for k in kinds.values()), duration), 3)
             start = round(max(0.0, min(fixed["start"], duration - longest)), 3)
         else:
             longest = max(defaults[k][0] for k in kinds.values())
@@ -68,7 +68,9 @@ def spec_from_states(states: list[dict], runs: list[dict], size: tuple[int, int]
         own = (fixed or {}).get("elements") or {}
         ends = []
         for key, d in diff.items():
-            begin, (seconds, ease) = start, (longest, fixed["ease"]) if fixed else defaults[kinds[key]]
+            begin, (seconds, ease) = start, defaults[kinds[key]]
+            if fixed:
+                seconds, ease = fixed.get("seconds") or seconds, fixed.get("ease") or ease
             if key in own:                                           # this element keeps its own time
                 seconds = round(min(own[key]["seconds"], duration), 3)
                 begin = round(max(0.0, min(own[key]["start"], duration - seconds)), 3)

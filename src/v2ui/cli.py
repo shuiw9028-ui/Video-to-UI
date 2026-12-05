@@ -1,4 +1,4 @@
-"""Command line: v2ui study | track | diff | check | render | frame | generate | build."""
+"""Command line: v2ui study | track | diff | check | render | frame | page | states | prompt | generate | build | compile | effect."""
 from __future__ import annotations
 
 import argparse
@@ -102,18 +102,125 @@ def cmd_frame(a) -> int:
 def cmd_generate(a) -> int:
     import json
 
+    images = a.images or ([a.first] + ([a.last] if a.last else []) if a.first else [])
+    if not images:
+        raise SystemExit("give --images, or --first (and --last)")
+    if a.backend == "jimeng":
+        from .jimeng import Jimeng
+        if not a.canvas or not a.credit_ceiling:
+            raise SystemExit("the jimeng backend needs --canvas and --credit-ceiling")
+        provider = Jimeng(a.canvas, model=a.model or "seedance_2.5_flash", resolution=a.resolution or "720p", mode=a.mode,
+                          credit_ceiling=a.credit_ceiling, pad_video=a.pad)
+        if not a.yes:
+            node, credits = provider.save_node(a.prompt, images, a.duration, title=a.title)
+            print(f"quoted {credits} credits for {a.duration} s with {provider.model} (node {node} saved on the canvas, not run)")
+            print("nothing generated. Add --yes to generate.")
+            return 0
+        print(provider.generate(a.prompt, images, a.duration, a.out))
+        return 0
     from .minimax import MiniMaxH3
-    provider = MiniMaxH3(model=a.model, resolution=a.resolution)
-    references = [a.first] + ([a.last] if a.last else [])
-    if a.dry_run:
-        body = provider.request_body(a.prompt, references, a.duration)
+    provider = MiniMaxH3(model=a.model or "MiniMax-H3", resolution=a.resolution or "768P")
+    if a.dry_run or not a.yes:
+        body = provider.request_body(a.prompt, images, a.duration)
         for item in body["content"]:
             if item["type"] == "image_url":
                 item["image_url"]["url"] = item["image_url"]["url"][:40] + "..."
         print(f"POST {provider.base}/v2/video_generation")
         print(json.dumps(body, indent=1, ensure_ascii=False))
+        print("nothing sent. Add --yes to generate (billed per second).")
         return 0
-    print(provider.generate(a.prompt, references, a.duration, a.out))
+    print(provider.generate(a.prompt, images, a.duration, a.out))
+    return 0
+
+
+def _plan(path):
+    import json
+    from pathlib import Path
+
+    from .intent import check
+    return check(json.loads(Path(path).read_text(encoding="utf-8")))
+
+
+def cmd_page(a) -> int:
+    from pathlib import Path
+
+    from .browser import READY, browser, open_page, serve, stage_size
+    from .snapshot import base_html, read_state
+    source, out = Path(a.page).resolve(), Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    size = _size(a.size) or stage_size(source)
+    with serve(source.parent) as base, browser() as b:
+        page, errors, _ = open_page(b, f"{base}/{source.name}?external=1" + (f"&{a.query}" if a.query else ""), size)
+        try:
+            page.wait_for_function(READY, timeout=4000)          # a page under the contract says when it is drawn
+            page.evaluate("window.anim && window.anim.seek && window.anim.seek(0)")
+        except Exception:  # noqa: BLE001
+            pass                                                 # a plain page: take it as loaded
+        elements = read_state(page)                              # tags every element with data-v2ui
+        (out / "page.html").write_text(base_html(page), encoding="utf-8")
+        page.screenshot(path=str(out / "page.png"), type="png")
+        page.close()
+    print(f"{out / 'page.html'}: {len(elements)} elements, each tagged data-v2ui; scripts removed")
+    print(f"{out / 'page.png'}: how it looks now ({size[0]}x{size[1]})")
+    return 0
+
+
+def cmd_states(a) -> int:
+    from pathlib import Path
+
+    from .browser import browser, open_anim, serve
+    from .chain import capture_states
+    from .intent import state_page
+    plan = _plan(a.plan)
+    source, out = Path(a.page).resolve(), Path(a.out).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    size = _size(a.size) or (1280, 720)
+    (out / "states.html").write_text(state_page(source.read_text(encoding="utf-8"), plan), encoding="utf-8")
+    with serve(out) as base, browser() as b:
+        page = open_anim(b, out / "states.html", base, out, size)
+        problems = page.page.evaluate("window.anim.problems")
+        page.close()
+        _, _, images, _ = capture_states(b, base, out, out / "states.html", size, [float(i) for i in range(len(plan.states))], out)
+    for i, (state, image) in enumerate(zip(plan.states, images)):
+        print(f"state {i + 1} {state.get('name', '')}: {image}")
+    print(f"order {[i + 1 for i in plan.order]}, {plan.seconds} s, steps at {[s['at'] for s in plan.steps]}")
+    print(f"{out / 'states.html'} shows state n at second n - 1")
+    for problem in problems:
+        print(f"PROBLEM: {problem}")
+    return 1 if problems else 0
+
+
+def cmd_compile(a) -> int:
+    from pathlib import Path
+
+    from .build import compile_page
+    from .spec import MotionSpec
+    spec = MotionSpec.load(a.spec)                       # validates the edited spec
+    out = Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(compile_page(spec, Path(a.page).read_text(encoding="utf-8")), encoding="utf-8")
+    print(f"{out}: {len(spec.tracks)} tracks, {spec.duration} s")
+    return 0
+
+
+def cmd_effect(a) -> int:
+    from .asset import build_effect
+    protect = [tuple(int(v) for v in p.split(",")) for p in a.protect or []]
+    if any(len(p) != 4 for p in protect):
+        raise SystemExit("--protect takes x,y,width,height")
+    r = build_effect(a.clip, a.first, a.last, a.out, size=_size(a.size) or (1280, 720), speed=a.speed, hold=a.hold,
+                     protect=protect)
+    print(f"kept frames {r['kept'][0]}-{r['kept'][1]} of {r['clip_frames']}: {r['frames']} frames, "
+          f"{r['effect_seconds']} s at speed {r['speed']}, {r['bytes'] / 1e6:.1f} MB")
+    print(f"laid over the page with {r['alignment']}")
+    print(f"seams (0 is a perfect join, about 2 is video noise): into the effect {r['seam_in']}, out of it {r['seam_out']}")
+    print(f"{a.out}/index.html")
+    return 0
+
+
+def cmd_prompt(a) -> int:
+    from .intent import video_prompt
+    print(video_prompt(_plan(a.plan)))
     return 0
 
 
@@ -200,15 +307,59 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--query", help="extra query string for the page, for example scene=slide")
     p.set_defaults(fn=cmd_frame)
 
-    p = sub.add_parser("generate", help="generate a clip with MiniMax H3 from a first (and last) frame; costs money")
-    p.add_argument("--first", required=True, help="first frame image")
+    p = sub.add_parser("page", help="a page as a static, tagged document to plan key states on")
+    p.add_argument("page")
+    p.add_argument("-o", "--out", default="out/plan")
+    p.add_argument("--size", help="viewport WxH (default: the svg viewBox, else 1920x1080)")
+    p.add_argument("--query", help="extra query string for the page")
+    p.set_defaults(fn=cmd_page)
+
+    p = sub.add_parser("states", help="a tagged page + a plan of key states -> states.html and a picture of each state")
+    p.add_argument("page", help="page.html written by `v2ui page`")
+    p.add_argument("plan", help="plan.json: states, order, steps, seconds (see skills/video-to-ui/SKILL.md)")
+    p.add_argument("-o", "--out", default="out/plan")
+    p.add_argument("--size", help="viewport WxH (default 1280x720)")
+    p.set_defaults(fn=cmd_states)
+
+    p = sub.add_parser("effect", help="asset route: a clip as the effect between two page states -> frames + index.html")
+    p.add_argument("--clip", required=True)
+    p.add_argument("--first", required=True, help="picture of the state the effect starts from (the clip's first frame)")
+    p.add_argument("--last", required=True, help="picture of the state it ends in (the clip's last frame)")
+    p.add_argument("-o", "--out", default="out/effect")
+    p.add_argument("--size", help="stage WxH (default 1280x720)")
+    p.add_argument("--speed", type=float, default=1.0, help="play the effect this many times faster than the clip")
+    p.add_argument("--hold", type=float, default=0.6, help="seconds the demo rests on each state")
+    p.add_argument("--protect", nargs="*", metavar="X,Y,W,H",
+                   help="rectangles that stay the page whatever the clip shows there, for example 0,0,1280,64 for a top bar")
+    p.set_defaults(fn=cmd_effect)
+
+    p = sub.add_parser("compile", help="an edited spec.json + the tagged page -> index.html")
+    p.add_argument("spec")
+    p.add_argument("page", help="page.html written by `v2ui page`")
+    p.add_argument("-o", "--out", default="out/build/index.html")
+    p.set_defaults(fn=cmd_compile)
+
+    p = sub.add_parser("prompt", help="the video prompt for a plan, naming state n as {refN}")
+    p.add_argument("plan")
+    p.set_defaults(fn=cmd_prompt)
+
+    p = sub.add_parser("generate", help="generate a clip from state pictures; without --yes only quotes. Costs credits or money")
+    p.add_argument("--backend", default="jimeng", choices=["jimeng", "minimax"])
+    p.add_argument("--images", nargs="+", help="state pictures in order; name each in the prompt as {ref1}, {ref2}, ... (jimeng)")
+    p.add_argument("--first", help="first frame image (instead of --images)")
     p.add_argument("--last", help="last frame image")
     p.add_argument("--prompt", required=True)
     p.add_argument("--duration", type=int, default=4, help="whole seconds, 4 to 15")
-    p.add_argument("--model", default="MiniMax-H3")
-    p.add_argument("--resolution", default="768P", choices=["480P", "768P", "2K"])
+    p.add_argument("--model", help="default: seedance_2.5_flash (jimeng) or MiniMax-H3 (minimax)")
+    p.add_argument("--resolution", help="default: 720p (jimeng) or 768P (minimax)")
+    p.add_argument("--canvas", help="jimeng: canvas (project) id")
+    p.add_argument("--mode", default="m2v", choices=["m2v", "first_last_frame"], help="jimeng: how the pictures are given")
+    p.add_argument("--pad", help="jimeng, m2v: a short blank video added as a reference (lowers the price of some models)")
+    p.add_argument("--credit-ceiling", type=int, default=0, help="jimeng: the most credits the clip may cost")
+    p.add_argument("--title", default="v2ui", help="jimeng: title of the node on the canvas")
     p.add_argument("-o", "--out", default="out/generated")
-    p.add_argument("--dry-run", action="store_true", help="print the request and send nothing")
+    p.add_argument("--dry-run", action="store_true", help="minimax: print the request and send nothing (the default without --yes)")
+    p.add_argument("--yes", action="store_true", help="really generate")
     p.set_defaults(fn=cmd_generate)
 
     p = sub.add_parser("build", help="a page in its key states + a clip -> spec.json and index.html")
