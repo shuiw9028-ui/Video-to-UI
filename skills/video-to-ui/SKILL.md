@@ -22,7 +22,7 @@ description: 给一个已有的网页加上动效，尤其是用代码难以实�
 两条路共同的原则：
 
 - **画面上的一切以页面为准。** 文字、布局、颜色不从视频里读。
-- **特效要像是这个界面自己长出来的。** 每条特效都要定一种风格，按页面的设计语言从风格库里选；写实只是其中一种，不是默认。
+- **特效要像是这个界面自己长出来的。** 每条特效都要定一种风格，按页面的设计语言从风格库里选。**不做写实风格**：它没法复刻成代码，提示词里要明确禁止。
 - **视频出自扩散模型，给的是一个大致的样子。** 不要追求复刻到几十毫秒。
 - **花积分之前先报价，得到同意再生成。**
 
@@ -41,7 +41,7 @@ description: 给一个已有的网页加上动效，尤其是用代码难以实�
 这条路上最要紧的两件事各有一份专门的说明，**做到那一步时必须先读**：
 
 - [references/prompt-writing.md](references/prompt-writing.md)：怎么把用户的话理解到位，怎么写出具体、规范的提示词。
-- [references/styles.md](references/styles.md)：风格库。十二种画法（扁平矢量、线稿、像素、手绘、赛璐璐、剪纸、毛玻璃、霓虹全息、低多边形、水墨、印刷半调、写实），各有一句现成的风格句。
+- [references/styles.md](references/styles.md)：风格库。十一种画法（扁平矢量、线稿、像素、手绘、赛璐璐、剪纸、毛玻璃、霓虹全息、低多边形、水墨、印刷半调），各有一句现成的风格句。没有写实。
 - [references/assets.md](references/assets.md)：怎么判断需要准备哪些素材。
 - [references/recreate.md](references/recreate.md)：怎么把生成的特效复刻成代码。
 
@@ -49,7 +49,7 @@ description: 给一个已有的网页加上动效，尤其是用代码难以实�
 
 先看页面，再谈理解：读页面源码，并导出一张现状的截图来看（`v2ui frame <页面.html> --at 0 --size 1280x720 -o W`；页面靠地址参数切换内容时加 `--query`，例如 `--query case=accordion`）。
 
-读 [references/prompt-writing.md](references/prompt-writing.md) 的第一、二节。把用户的描述拆成七项：两端、主体、风格、质感、运动、光与色、不变的部分。风格从 [references/styles.md](references/styles.md) 里按页面的设计语言选，有两三种都合适时作为选项问用户；不要不选，不选就是写实。能从页面推断的就推断；只为会让结果大不相同的事提问（两端、风格、质感、克制还是华丽），一次问完，每个问题给出具体选项。
+读 [references/prompt-writing.md](references/prompt-writing.md) 的第一、二节。把用户的描述拆成七项：两端、主体、风格、质感、运动、光与色、不变的部分。风格从 [references/styles.md](references/styles.md) 里按页面的设计语言选，有两三种都合适时作为选项问用户；不要不选，不选就是写实，而写实是不做的。能从页面推断的就推断；只为会让结果大不相同的事提问（两端、风格、质感、克制还是华丽），一次问完，每个问题给出具体选项。
 
 **停下来，用两三句话把你的理解说给用户听**，点明哪些是你推断的。用户确认后再往下。这一步不花钱，理解错了后面全错。
 
@@ -108,7 +108,7 @@ v2ui effect --clip W/clips/<片段>.mp4 --first W/from.png --last W/to.png -o W/
 **先自己看 `W/effect/sheet.png`**，对照第 1 步用户确认过的理解逐项核对：
 
 - 动的是不是用户说的那个元素；
-- 画法是不是和界面一致（不是贴上去的一段实拍素材），质感是不是要的那种；
+- 画法是不是选定的那种风格，有没有被画成写实（实拍质感、三维渲染的光照）；质感是不是要的那种；
 - 颜色是不是页面的颜色；
 - 强弱和范围是不是用户要的（克制还是华丽，亮度、数量、有没有越出该在的区域）。
 
@@ -125,7 +125,7 @@ v2ui effect --clip W/clips/<片段>.mp4 --first W/from.png --last W/to.png -o W/
 
 读 [references/recreate.md](references/recreate.md)，照它做。概要：
 
-1. **判断能不能复刻。** 线、光点、粒子、色块、模糊、像素块这类页面画得出来的东西可以；写实的液体、烟、布料很难，如实告诉用户，以特效层交付或换一种风格重新生成。
+1. **判断能不能复刻。** 线、光点、粒子、色块、模糊、像素块这类页面画得出来的东西可以。提示词已经禁止写实；如果视频还是画成了写实的液体、烟、布料，不要复刻，也不要交付画面帧，按 prompt-writing.md 第七节改提示词重新生成（先告诉用户要再花一次积分）。
 2. **读视频**：`v2ui strip W/effect.mp4 --origin 0.6 --every 0.2 --crop <特效所在的区域> -o W/code/clip.png`（读特效层渲染出的视频，不是原始片段），对着它写出阶段表（什么时候、是什么、在哪、怎么动、什么颜色）。
 3. **起骨架**：`v2ui page <页面.html> --size 1280x720 -o W`（页面带地址参数时加 `--query`），`v2ui scaffold W/page.html -o W/code`，然后只改 `W/code/effect.js`。画面只由时间决定，位置从元素取，随机数带种子，数量、亮度、范围、速度做成参数。
 4. **对比**：`v2ui check --runtime W/code/index.html`，`v2ui render W/code/index.html --size 1280x720 -o W/code.mp4`，`v2ui strip W/effect.mp4 W/code.mp4 --origin 0.6 --every 0.4 --crop <区域> -o W/code/compare.png`，看图修两三轮，到“并排看是同一个特效”为止。视频里模型多画的东西不抄，改画在真实内容上，那一段不要求像。

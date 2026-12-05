@@ -1,13 +1,15 @@
 # 风格库
 
-风格是“用什么画法画”，和质感（什么材料）、运动（怎么动）是三件独立的事。同一个“内容散开再聚起来”，可以画成像素块、铅笔线稿、剪纸或实拍的玻璃碎片。**写实也是其中一种风格，不是默认值，也不是错误。**
+风格是“用什么画法画”，和质感（什么材料）、运动（怎么动）是三件独立的事。同一个“内容散开再聚起来”，可以画成像素块、铅笔线稿、剪纸或毛玻璃。
 
-视频模型在不指定画法时一律画成写实的。所以每条提示词都要有一句风格句（提示词的第 2 段），从下面选一种，原样使用，再按页面改颜色。
+**库里没有写实风格，而且每条提示词都要明确禁止它。** 写实的液体、烟、布料、玻璃叠在界面上像贴了一段实拍素材；更要紧的是它没法用代码复刻出同样的质感（试过一条液体，形和动能对上，质感差一档），只能以几兆的画面帧交付。前端特效要的是页面自己画得出来的东西。用户明说要写实、电影感时，告诉他这个原因，并从库里推荐最接近的一种（要体积感选低多边形，要通透选毛玻璃，要冲击力选赛璐璐）。
+
+视频模型在不指定画法时一律画成写实的。所以每条提示词都要有一句风格句（提示词的第 2 段），从下面选一种，原样使用，再按页面改颜色；并且保留收尾约束里禁止写实的那一句。
 
 ## 一、怎么选
 
 1. **先看页面的设计语言**，选和它同一路的：扁平的后台选扁平矢量或线稿；有毛玻璃和渐变的落地页选毛玻璃；游戏、复古主题选像素；插画风的品牌页选手绘或剪纸。
-2. **再看用户要的感觉**：克制的选线稿、扁平、毛玻璃；华丽的选赛璐璐、霓虹全息、写实。
+2. **再看用户要的感觉**：克制的选线稿、扁平、毛玻璃；华丽的选赛璐璐、霓虹全息、低多边形。
 3. **拿不准就在第 1 步问用户**，给两三个候选，每个用一句话说它看起来什么样。风格是值得问的事，和质感一样。
 4. 一个产品里的动效用同一种风格。不要这个转场像素、那个转场水墨。
 
@@ -28,7 +30,6 @@
 | 低多边形 | 由平面三角面组成的立体形体，每个面一种纯色 | 三维感的品牌页、创意工具 | 未测 |
 | 水墨 | 毛笔的笔触，飞白，墨在宣纸上晕开，黑白灰加一点朱红 | 国风、文化类 | 未测 |
 | 印刷半调 | 网点、套色错位、有限的两三种油墨色、纸的颗粒 | 杂志感、独立品牌 | 未测 |
-| 写实 | 真实的材料和光照，像实拍或三维渲染 | 页面本身是摄影或三维风格；用户明说要电影感 | 已测多条：材料逼真，但叠在扁平界面上像贴了一段素材 |
 
 实测得到的两条经验（2026-12-05，同一个转场六种风格各一条）：
 
@@ -94,20 +95,15 @@ Everything is drawn as Chinese ink wash painting: black brush strokes with dry-b
 Everything is drawn as a risograph print: halftone dot patterns, two or three flat ink colours from the page's palette slightly misregistered, paper grain, shapes that jump between printed frames. No photorealistic textures, no smooth gradients.
 ```
 
-**写实**
-```text
-Everything is rendered photorealistically, as if filmed: real materials with accurate texture, physically based lighting, natural reflections and soft shadows, shallow motion blur.
-```
-
 ## 四、选了风格之后，材质也要跟着改写
 
 风格句管整体，过程里的名词也要是这种风格下的东西，否则两者打架，模型多半听名词的。写法是“风格里的基本单元 + 原来的动作”：
 
-| 原来的意思 | 像素 | 线稿 | 剪纸 | 写实 |
-|---|---|---|---|---|
-| 内容碎开 | breaks into large square pixels | its outlines come apart into separate line segments | splits into paper shapes that lift off | cracks and shatters like a sheet of glass |
-| 液体流下 | pixels trickle down in columns | lines sag and drip downward | paper strips slide down | melts like thick glossy liquid |
-| 烟雾盖住 | a dithered pattern of pixels spreads | dense hatching lines sweep across | layered paper clouds slide over | clouds of smoke roll across |
-| 聚成新内容 | pixels stack up into | lines redraw the outlines of | paper shapes settle into | the pieces settle and fuse into |
+| 原来的意思 | 像素 | 线稿 | 剪纸 |
+|---|---|---|---|
+| 内容碎开 | breaks into large square pixels | its outlines come apart into separate line segments | splits into paper shapes that lift off |
+| 液体流下 | pixels trickle down in columns | lines sag and drip downward | paper strips slide down |
+| 烟雾盖住 | a dithered pattern of pixels spreads | dense hatching lines sweep across | layered paper clouds slide over |
+| 聚成新内容 | pixels stack up into | lines redraw the outlines of | paper shapes settle into |
 
 其它风格照此类推：赛璐璐用 bold flat shapes、smear；毛玻璃用 frosted panels；水墨用 brush strokes、ink wash；低多边形用 flat triangular facets。

@@ -108,6 +108,7 @@ def checks(answer: dict, html: str) -> dict:
         "style sentence from the library": bool(used),
         "style matches the one named": bool(used) and answer.get("style") in used,
         "ends with the constraints": "no cuts" in low and "hold perfectly still" in low,
+        "forbids photorealism": "never photorealistic" in low,
         "names a colour": any(re.search(rf"\b{c}\b", low) for c in COLOURS),
         "points by text on the page": bool(strings),
         "says what stays unchanged": "unchanged" in low or "stays in place" in low or "stay sharp" in low,

@@ -34,6 +34,9 @@ MODEL, CEILING = "seedance_2.5", {4: 80, 5: 100}       # credits quoted on 2026-
 HEAD = "Screen recording of a dark web app interface, static camera, no camera movement, no zoom. "
 TAIL = (" The top navigation bar stays in place and unchanged the whole time. The first half second and the last "
         "half second hold perfectly still. No cuts, no fade to black, smooth continuous motion.")
+# Since 2026-12-05 every new prompt also forbids photorealism (see skills/video-to-ui/references/styles.md):
+# it cannot be recreated in code. The effects below were generated before that and are kept as they were sent.
+NO_REAL = " Never photorealistic: no live-action footage, no realistic materials, textures or lighting."
 STYLE = ("Everything is drawn in the same flat 2D style as the interface itself: clean vector shapes with crisp edges, "
          "solid colours from the page's own palette, thin lines and soft glows. It is motion-graphics animation, not "
          "live action: no photorealistic textures, no realistic smoke, fluid, glass or fabric, no 3D lighting, no depth "

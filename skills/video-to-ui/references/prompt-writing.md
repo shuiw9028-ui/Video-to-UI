@@ -12,7 +12,7 @@
 |---|---|---|
 | **两端** | 从页面的哪个样子开始，到哪个样子结束 | 必须问清，或从页面和上下文确定。这一项错了全错 |
 | **主体** | 画面里的什么在变：整页、某个区域、某一个元素 | 按触发它的东西推断：点了某一行，主体就是那一行 |
-| **风格** | 特效用什么画法：扁平矢量、线稿、像素、手绘、剪纸、毛玻璃、写实……见 [styles.md](styles.md) | **必须定下来一种。** 不写的话模型一律画成写实的，叠在扁平界面上格格不入。按页面的设计语言从风格库里选；有两三种都合适时值得问用户。写实是其中一种，页面本身是摄影或三维风格、或用户明说要时用它 |
+| **风格** | 特效用什么画法：扁平矢量、线稿、像素、手绘、剪纸、毛玻璃……见 [styles.md](styles.md) | **必须定下来一种。** 不写的话模型一律画成写实的，叠在扁平界面上格格不入。按页面的设计语言从风格库里选；有两三种都合适时值得问用户。**写实不在可选之列**：它做不成代码，只能以画面帧交付。用户要写实时说明原因，推荐库里最接近的一种 |
 | **质感** | 它变成什么材质：粒子、液体、玻璃、纸、烟、光、像素 | **这一项决定效果的样子，值得问。** 问的时候给两三个具体选项，不要问“想要什么风格” |
 | **运动** | 怎么动：方向、受什么力（下坠、被吹散、卷入旋涡、弹开）、分几个阶段 | 按质感的物理常识补：液体往下流，烟往上飘，碎片下坠并翻转 |
 | **光与色** | 发不发光，什么颜色 | 用页面自己的主色和强调色，不引入新颜色 |
@@ -60,6 +60,7 @@
 [5 不变的部分] The top navigation bar stays in place and unchanged the whole time.
 [6 收尾约束]   The first half second and the last half second hold perfectly still. No cuts, no fade to black,
                smooth continuous motion.
+               Never photorealistic: no live-action footage, no realistic materials, textures or lighting.
 ```
 
 各段怎么写：
@@ -69,13 +70,13 @@
 3. **这是什么**：一句话定性。整页转场写 `A stylised transition between two screens of the same app.`；页面内的效果直接从第 4 段开始。
 4. **过程**：提示词的主体，见下一节。
 5. **不变的部分**：点名。没有就省略这一段。
-6. **收尾约束**：固定句式，原样保留。
+6. **收尾约束**：固定句式，原样保留。最后一句禁止写实，任何风格下都要有：模型一有机会就往写实画。
 
 ### 风格框定
 
 视频模型见过的液体、烟、布绝大多数是实拍的，只说材质，它就画成实拍的样子，叠在扁平的界面上像是贴了一段素材。所以除了第 2 段那一句，**过程里的材质名词也要写成所选风格下的样子**（各风格的写法见 styles.md 第四节）。以扁平矢量为例：
 
-| 写实风格的写法 | 扁平矢量风格的写法 |
+| 不要这样写（写实的材质，模型会照着画成实拍） | 这样写（扁平矢量风格下的同一个意思） |
 |---|---|
 | thick glossy liquid | smooth flat liquid shapes with rounded edges, a single solid colour, like a vector illustration |
 | clouds of ink / smoke | soft flat wisps drawn as simple curved shapes in one dark tone, no texture |
@@ -110,7 +111,7 @@
 4. 不该动的部分写了吗？
 5. 有没有页面上不存在的颜色、元素、文字？
 6. 有没有镜头运动、画质词、抽象形容词？
-7. 风格那一段在不在？过程里的材质名词是不是所选风格下的写法？
+7. 风格那一段在不在？过程里的材质名词是不是所选风格下的写法？有没有会把模型引向写实的词（glossy、realistic、cinematic、thick liquid、smoke、fabric、shards of glass）？收尾里禁止写实的那一句在不在？
 8. 七项理解里，哪些是用户说的，哪些是你推断的？推断的告诉用户了吗？
 
 ## 六、一个完整的例子

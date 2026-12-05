@@ -169,5 +169,6 @@ def video_prompt(plan_: Plan) -> str:
     for i, (step, target) in enumerate(zip(plan_.steps, plan_.order[1:]), 1):
         parts.append(f"Step {i}, at {step['at']:g} seconds: {step['what'].strip().rstrip('.')}, reaching {{ref{target + 1}}}.")
     parts.append("Each step takes about half a second and the interface is perfectly still between steps and until the end. "
-                 "All text stays sharp, legible and unchanged. No camera movement, no zoom, no cuts, no new elements, nothing else moves.")
+                 "All text stays sharp, legible and unchanged. No camera movement, no zoom, no cuts, no new elements, nothing else moves. "
+                 "Never photorealistic: no live-action footage, no realistic materials, textures or lighting.")
     return " ".join(parts)
