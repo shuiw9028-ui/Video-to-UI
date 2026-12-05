@@ -34,6 +34,10 @@ MODEL, CEILING = "seedance_2.5", {4: 80, 5: 100}       # credits quoted on 2026-
 HEAD = "Screen recording of a dark web app interface, static camera, no camera movement, no zoom. "
 TAIL = (" The top navigation bar stays in place and unchanged the whole time. The first half second and the last "
         "half second hold perfectly still. No cuts, no fade to black, smooth continuous motion.")
+STYLE = ("Everything is drawn in the same flat 2D style as the interface itself: clean vector shapes with crisp edges, "
+         "solid colours from the page's own palette, thin lines and soft glows. It is motion-graphics animation, not "
+         "live action: no photorealistic textures, no realistic smoke, fluid, glass or fabric, no 3D lighting, no depth "
+         "of field. ")
 LIST, HERO = "flow/state1_list.png", "hero/last.png"
 
 # name: (from picture, to picture, seconds, what happens)
@@ -81,15 +85,106 @@ EFFECTS = {
                "The content below the tabs breaks up into digital glitch: horizontal scan lines, shifting blocks of pixels "
                "and brief flickers of colour, while the green underline snaps from the first tab to the third with a small "
                "electric spark; the glitch then resolves into the new heading and paragraph."),
+    # Second attempts at the four that drifted, written by the counter-measures in
+    # skills/video-to-ui/references/prompt-writing.md section 8: repeat the material in every phase and
+    # rule out its look-alike, point at an element by its text and place, bound large effects, name the colour.
+    "ink2": (LIST, HERO, 5,
+             "A stylised transition between two screens of the same app. Thin wet black ink diffuses through clear water "
+             "over the page content below the navigation bar: soft feathered tendrils of ink spread and curl like ink "
+             "dropped into a glass of water, wet and translucent, not smoke, until the content is veiled; then the ink in "
+             "the water thins, dissolves and clears, revealing the second screen: a large headline, a paragraph and three "
+             "cards. The ink stays below the navigation bar."),
+    "dust2": (LIST, "e2e/delete/state3.png", 4,
+              "The row that reads Brand guidelines, second from the top of the list, crumbles from right to left into "
+              "fine glowing green dust that drifts away to the right and fades. Only that one row is affected: the row "
+              "above it, Quarterly report, and every other row stay sharp and unchanged, until the rows below slide up "
+              "smoothly to close the gap. Green dust only, no other colours."),
+    "blob2": (LIST, "e2e/delete/state2.png", 4,
+              "The page dims. From the row that reads Brand guidelines, second from the top of the list, a smooth, wet, "
+              "mirror-like droplet of dark liquid swells out and stretches toward the centre of the screen with elastic "
+              "flowing motion like mercury, its surface smooth and glossy with soft green highlights, never rough or "
+              "rocky, and settles into the flat rounded shape of a dialog box with a title, a line of text and two buttons."),
+    "cloth2": (LIST, "flow/state2_drawer.png", 4,
+               "A narrow navigation drawer unrolls from the left edge like a hanging strip of dark silk, only within the "
+               "left quarter of the screen: it swings in with soft ripples and folds, settles, and becomes a flat panel "
+               "with a list of menu items, while the page to the right of it dims. The fabric never covers the right three "
+               "quarters of the screen or the navigation bar."),
+    # Third attempts, with the style sentence (STYLE) and the materials reworded as flat shapes: the realistic
+    # materials of the first two rounds looked pasted onto the flat interface.
+    "liquid3": (LIST, HERO, 5,
+                "A stylised transition between two screens of the same app. The page content below the navigation bar "
+                "melts into smooth flat liquid shapes with rounded edges, dark grey with a thin green outline, like a "
+                "vector illustration of liquid, and flows downward into a flat pool at the bottom of the screen; then "
+                "the flat liquid shapes rise back up in smooth rounded waves and settle into the second screen: a large "
+                "headline, a paragraph and three cards."),
+    "ink3": (LIST, HERO, 5,
+             "A stylised transition between two screens of the same app. Soft flat wisps, drawn as simple curved "
+             "shapes in one dark tone with no texture, like a minimal vector illustration of ink spreading, grow from "
+             "the centre across the page content below the navigation bar until it is covered; then the flat wisps "
+             "shrink and slide away, revealing the second screen: a large headline, a paragraph and three cards."),
+    "cloth3": (LIST, "flow/state2_drawer.png", 4,
+               "A narrow navigation drawer swings in from the left edge as a flat dark panel with a few clean curved "
+               "fold lines, like a simple vector drawing of a banner unrolling, only within the left quarter of the "
+               "screen; the fold lines straighten out and it becomes a flat panel with a list of menu items, while "
+               "the page to the right of it dims."),
+    # One transition in six styles from skills/video-to-ui/references/styles.md: what does each style sentence give?
+    "style_line": (LIST, HERO, 5,
+                   "A stylised transition between two screens of the same app. The outlines of the page content below the "
+                   "navigation bar come apart into separate thin glowing green line segments that drift, rotate and sweep "
+                   "across the screen, and then the lines redraw the outlines of the second screen: a large headline, a "
+                   "paragraph and three cards, which fill in."),
+    "style_pixel": (LIST, HERO, 5,
+                    "A stylised transition between two screens of the same app. The page content below the navigation bar "
+                    "breaks into large square pixels that tumble down in columns and pile up at the bottom, and then the "
+                    "pixels stack back up row by row into the second screen: a large headline, a paragraph and three cards."),
+    "style_sketch": (LIST, HERO, 5,
+                     "A stylised transition between two screens of the same app. The page content below the navigation bar "
+                     "is scribbled over by quick white pencil strokes until it is hidden, the scribble is wiped away by a "
+                     "sweeping hand-drawn swoosh, and the second screen is sketched in as rough pencil outlines that "
+                     "tighten into: a large headline, a paragraph and three cards."),
+    "style_cel": (LIST, HERO, 5,
+                  "A stylised transition between two screens of the same app. A bold flat splash of green and white "
+                  "animated liquid bursts across the page content below the navigation bar from left to right with "
+                  "smear frames and speed lines, covers it, and snaps away to reveal the second screen: a large headline, "
+                  "a paragraph and three cards."),
+    "style_paper": (LIST, HERO, 5,
+                    "A stylised transition between two screens of the same app. The page content below the navigation bar "
+                    "splits into flat paper shapes that lift off and slide apart in layers, new dark paper layers slide in "
+                    "over them from the sides, and the paper shapes settle into the second screen: a large headline, a "
+                    "paragraph and three cards."),
+    "style_glass": (LIST, HERO, 5,
+                    "A stylised transition between two screens of the same app. Several frosted glass panels slide in over "
+                    "the page content below the navigation bar, softly blurring it, overlap until the content is fully "
+                    "blurred, and then slide apart to reveal the second screen: a large headline, a paragraph and three cards."),
 }
+STYLE_SENTENCES = {
+    "line": "Everything is drawn as thin glowing green line art on the dark background: outlines only, no filled shapes, like "
+            "a wireframe or a blueprint being drawn and erased. 2D motion graphics, no photorealistic textures, no 3D shading. ",
+    "pixel": "Everything is drawn as retro pixel art: large square pixels, a limited palette taken from the page's own colours, "
+             "hard edges with no anti-aliasing or blur, movement in visible steps like a 16-bit video game. No photorealistic "
+             "textures, no smooth gradients. ",
+    "sketch": "Everything is drawn by hand: loose pencil and marker lines with a slightly wobbly, boiling outline, flat marker "
+              "fills, animated frame by frame like a hand-drawn sketch animation. No photorealistic textures, no 3D rendering. ",
+    "cel": "Everything is drawn as 2D cel animation effects in the style of hand-drawn Japanese animation: bold flat shapes "
+           "with hard-edged two-tone shading, sharp graphic highlights, exaggerated stretch and smear frames, speed lines. No "
+           "photorealistic textures, no 3D rendering. ",
+    "paper": "Everything is made of flat layers of cut paper: simple shapes with clean cut edges, each layer a solid colour from "
+             "the page's palette, soft drop shadows between layers, moving like a stop-motion paper cutout animation. No "
+             "photorealistic liquids or smoke. ",
+    "glass": "Everything is made of frosted glass panels in a modern interface style: translucent rounded panels that softly "
+             "blur what is behind them, a thin bright line along each edge, gentle green tinted glow. Clean and minimal, no "
+             "shattering, no realistic reflections of a room. ",
+}
+STYLED = {"liquid3", "ink3", "cloth3"}
 
 
 NAV = (0, 0, 1280, 65)                 # the navigation bar of the demo page
-SPILLS = {"ink", "cloth"}             # effects whose clip drifts over the bar despite the prompt
+SPILLS = {"ink", "cloth", "ink2", "cloth2", "ink3", "cloth3"} | {n for n in EFFECTS if n.startswith("style_")}             # effects whose clip drifts over the bar despite the prompt
 
 
 def prompt(name: str) -> str:
-    return HEAD + EFFECTS[name][3] + TAIL
+    style = STYLE if name in STYLED else STYLE_SENTENCES.get(name.removeprefix("style_"), "")
+    return HEAD + style + EFFECTS[name][3] + TAIL
 
 
 def sheet(clip, out) -> None:

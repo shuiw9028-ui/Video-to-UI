@@ -126,7 +126,7 @@ Promise.all([...names.map(load), from.decode(), to.decode()]).then(loaded => {
 def build_effect(clip: str | Path, first_image: str | Path, last_image: str | Path, out: str | Path,
                  size: tuple[int, int] = (1280, 720), speed: float = 1.0, hold: float = 0.6, quality: int = 3,
                  protect: list[tuple[int, int, int, int]] | None = None) -> dict:
-    """Write out/index.html, out/from.png, out/to.png and out/frames/. Returns what was done.
+    """Write out/index.html, out/from.png, out/to.png, out/frames/ and out/sheet.png. Returns what was done.
 
     `speed` plays the effect faster than the clip (generated clips usually run slow); `hold` is how
     long the demo page rests on each state before and after. `protect` lists rectangles
@@ -167,4 +167,23 @@ def build_effect(clip: str | Path, first_image: str | Path, last_image: str | Pa
               "seam_in": round(seam_in, 2), "seam_out": round(seam_out, 2), "protect": fx["protect"],
               "bytes": sum(f.stat().st_size for f in (out / "frames").glob("f*.jpg"))}
     (out / "report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+    contact_sheet(out, protect or [])
     return report
+
+
+def contact_sheet(out: str | Path, protect: list[tuple[int, int, int, int]] = (), cell: tuple[int, int] = (640, 360)) -> Path:
+    """out/sheet.png: the starting page, ten moments of the effect and the final page, to check it by eye."""
+    out = Path(out)
+    start, frames = Image.open(out / "from.png").convert("RGB"), sorted((out / "frames").glob("f*.jpg"))
+    shots = [start]
+    for i in range(10):
+        frame = Image.open(frames[round(i * (len(frames) - 1) / 9)]).convert("RGB").resize(start.size)
+        for x, y, w, h in protect:
+            frame.paste(start.crop((x, y, x + w, y + h)), (x, y))
+        shots.append(frame)
+    shots.append(Image.open(out / "to.png").convert("RGB"))
+    sheet = Image.new("RGB", (4 * cell[0] + 12, 3 * cell[1] + 8), (40, 44, 50))
+    for i, shot in enumerate(shots):
+        sheet.paste(shot.resize(cell, Image.LANCZOS), (i % 4 * (cell[0] + 4), i // 4 * (cell[1] + 4)))
+    sheet.save(out / "sheet.png")
+    return out / "sheet.png"

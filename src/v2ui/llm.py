@@ -16,7 +16,7 @@ import urllib.request
 from typing import Callable
 
 BASE = "https://api.deepseek.com"
-MODEL = "deepseek-v4-pro"
+MODEL = "deepseek-flash"          # the everyday model; "deepseek-v4-pro" is the larger one
 
 # (url, headers, body) -> (http status, response body)
 Transport = Callable[[str, dict, bytes], "tuple[int, bytes]"]

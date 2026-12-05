@@ -4,7 +4,7 @@
 
 写提示词之前先做完“理解”这一步。理解不到位，提示词写得再规范也是错的。
 
-## 一、把用户的话拆成六项
+## 一、把用户的话拆成七项
 
 读完用户的描述和页面，逐项填出来。填不出的不要跳过，按下面的办法处理。
 
@@ -12,6 +12,7 @@
 |---|---|---|
 | **两端** | 从页面的哪个样子开始，到哪个样子结束 | 必须问清，或从页面和上下文确定。这一项错了全错 |
 | **主体** | 画面里的什么在变：整页、某个区域、某一个元素 | 按触发它的东西推断：点了某一行，主体就是那一行 |
+| **风格** | 特效用什么画法：扁平矢量、线稿、像素、手绘、剪纸、毛玻璃、写实……见 [styles.md](styles.md) | **必须定下来一种。** 不写的话模型一律画成写实的，叠在扁平界面上格格不入。按页面的设计语言从风格库里选；有两三种都合适时值得问用户。写实是其中一种，页面本身是摄影或三维风格、或用户明说要时用它 |
 | **质感** | 它变成什么材质：粒子、液体、玻璃、纸、烟、光、像素 | **这一项决定效果的样子，值得问。** 问的时候给两三个具体选项，不要问“想要什么风格” |
 | **运动** | 怎么动：方向、受什么力（下坠、被吹散、卷入旋涡、弹开）、分几个阶段 | 按质感的物理常识补：液体往下流，烟往上飘，碎片下坠并翻转 |
 | **光与色** | 发不发光，什么颜色 | 用页面自己的主色和强调色，不引入新颜色 |
@@ -37,32 +38,53 @@
 | 梦幻、空灵 | 发光的细小粒子，慢速漂浮，柔焦的光晕 |
 | 国风、水墨 | 墨在水中晕开，飞白，留白，黑白灰加一点朱红 |
 | 有力量、厚重 | 大块的形体，慢起快落，落定时有震动 |
+| 魔法、被点亮、发光 | 细小的光点或光尘，一道沿边缘走的柔光，由暗到亮再淡去；光点飘落或升起后化成内容 |
 
 同一个词在不同页面上要翻得不一样：深色的数据后台上的“酷炫”和儿童应用上的“酷炫”不是一回事。先看页面。
 
 ## 三、提示词的结构
 
-英文，一段话，60 到 130 个词。按固定的五段写，顺序不要变：
+英文，一段话。按固定的六段写，顺序不要变。第 1、2、6 段是固定句式，不计入长度；第 4、5 段合起来 50 到 110 个词，这是建议不是硬限制。写长了要删时，先删修饰和重复的比喻，最后才动这三样：用文字指认的元素、点名的颜色、不变的部分。
 
 ```text
 [1 场景与镜头] Screen recording of a dark web app interface, static camera, no camera movement, no zoom.
-[2 这是什么]   A stylised transition between two screens of the same app.
-[3 过程]       The whole page content below the navigation bar breaks apart into hundreds of small glowing
+[2 风格]       Everything is drawn in the same flat 2D style as the interface itself: clean vector shapes with
+               crisp edges, solid colours from the page's own palette, thin lines and soft glows. It is
+               motion-graphics animation, not live action: no photorealistic textures, no realistic smoke,
+               fluid, glass or fabric, no 3D lighting, no depth of field.
+[3 这是什么]   A stylised transition between two screens of the same app.
+[4 过程]       The whole page content below the navigation bar breaks apart into hundreds of small glowing
                square tiles that lift off the surface, swirl across the screen like a flock of particles with
                soft green light trails, and then fall back into place, assembling the second screen: a large
                headline, a paragraph and three cards.
-[4 不变的部分] The top navigation bar stays in place and unchanged the whole time.
-[5 收尾约束]   The first half second and the last half second hold perfectly still. No cuts, no fade to black,
+[5 不变的部分] The top navigation bar stays in place and unchanged the whole time.
+[6 收尾约束]   The first half second and the last half second hold perfectly still. No cuts, no fade to black,
                smooth continuous motion.
 ```
 
 各段怎么写：
 
 1. **场景与镜头**：固定句式。只按页面改 `dark` / `light`。永远是静止镜头。
-2. **这是什么**：一句话定性。整页转场写 `A stylised transition between two screens of the same app.`；页面内的效果直接从第 3 段开始。
-3. **过程**：提示词的主体，见下一节。
-4. **不变的部分**：点名。没有就省略这一段。
-5. **收尾约束**：固定句式，原样保留。
+2. **风格**：从 [styles.md](styles.md) 的风格库里选一种，用它的风格句（上面例子里是“扁平矢量”），并按页面改颜色和细节。**这一段不能省**，见下面“风格框定”。
+3. **这是什么**：一句话定性。整页转场写 `A stylised transition between two screens of the same app.`；页面内的效果直接从第 4 段开始。
+4. **过程**：提示词的主体，见下一节。
+5. **不变的部分**：点名。没有就省略这一段。
+6. **收尾约束**：固定句式，原样保留。
+
+### 风格框定
+
+视频模型见过的液体、烟、布绝大多数是实拍的，只说材质，它就画成实拍的样子，叠在扁平的界面上像是贴了一段素材。所以除了第 2 段那一句，**过程里的材质名词也要写成所选风格下的样子**（各风格的写法见 styles.md 第四节）。以扁平矢量为例：
+
+| 写实风格的写法 | 扁平矢量风格的写法 |
+|---|---|
+| thick glossy liquid | smooth flat liquid shapes with rounded edges, a single solid colour, like a vector illustration |
+| clouds of ink / smoke | soft flat wisps drawn as simple curved shapes in one dark tone, no texture |
+| sharp shards of glass that catch the light | flat translucent polygon panels with thin bright outlines |
+| fine glowing dust | small flat squares and dots in the page's accent colour |
+| a hanging sheet of fabric | a flat panel with a few clean curved fold lines |
+| a sheet of paper that creases | flat panels folding along straight lines, each face a solid colour |
+
+屏幕原生的东西不需要改写，它们本来就和界面是一种画法：发光的小方块、细线描边、扫描线和像素块、沿着控件流动的光。拿不准用什么质感时，优先从这一类里选。
 
 ## 四、过程怎么写
 
@@ -82,13 +104,14 @@
 
 逐条过一遍，有一条不满足就改：
 
-1. 一个没看过页面的人，只读第 3 段，能不能在脑子里放出这段画面？
+1. 一个没看过页面的人，只读第 4 段，能不能在脑子里放出这段画面？
 2. 每个阶段的主语是不是具体的材质名词，谓语是不是具体的动作？
 3. 结束画面里的主要内容点名了吗？
 4. 不该动的部分写了吗？
 5. 有没有页面上不存在的颜色、元素、文字？
 6. 有没有镜头运动、画质词、抽象形容词？
-7. 六项理解里，哪些是用户说的，哪些是你推断的？推断的告诉用户了吗？
+7. 风格那一段在不在？过程里的材质名词是不是所选风格下的写法？
+8. 七项理解里，哪些是用户说的，哪些是你推断的？推断的告诉用户了吗？
 
 ## 六、一个完整的例子
 
@@ -100,6 +123,7 @@
 |---|---|---|
 | 两端 | 项目列表页 → 首页 | 用户说的 |
 | 主体 | 导航栏以下的整个内容区 | 推断：整页切换，导航栏两页相同 |
+| 风格 | 扁平矢量 | 推断：页面是扁平的深色后台 |
 | 质感 | 发光的小方块 | 推断：“散开再聚起来”是粒子；“科技感”取方形而不是圆点 |
 | 运动 | 离开表面，成群盘旋，落回原位拼成新页面 | 推断：“散开再聚起来” |
 | 光与色 | 柔和的绿色光迹 | 推断：页面的强调色是绿色 |
@@ -115,16 +139,23 @@
 
 | 现象 | 改什么 |
 |---|---|
-| 质感不对（要液体却出了烟） | 第 3 段的名词：加材质的形容词（thick、glossy、viscous） |
-| 动得不对（方向、力度） | 第 3 段的动词和比喻 |
+| 和界面格格不入，像贴了一段实拍素材 | 第 2 段风格句在不在；第 4 段的材质名词换成“风格框定”表里的写法 |
+| 质感不对（要液体却出了烟） | 第 4 段的名词：加材质的形容词（thick、glossy、viscous） |
+| 动得不对（方向、力度） | 第 4 段的动词和比喻 |
 | 中间阶段太短或没有 | 把中间阶段单独写成一句，加上它持续的样子 |
-| 不该动的动了 | 第 4 段点名那个部分；必要时加 `Everything else stays sharp and unchanged.` |
-| 结束画面没接上 | 第 3 段末尾把结束画面的内容写得更具体 |
+| 不该动的动了 | 第 5 段点名那个部分；必要时加 `Everything else stays sharp and unchanged.` |
+| 结束画面没接上 | 第 4 段末尾把结束画面的内容写得更具体 |
+| 太亮、太多、太满（要克制却很华丽） | 形容词管不住强弱（见第八节）。改写成画面：只留一种光，说它在哪条边上、多细；数量写成个位数或十几个；删掉会被理解成“整个填满”的词（glow spreads、lights up） |
+| 越出了该在的范围 | 写它的边界和不能碰的邻居（never rises above the row, never touches the row above）；仍越界且那块区域两端相同，用 `--protect` |
 | 出现了页面上没有的东西 | 检查是不是自己写进去的；不是的话在收尾约束里加 `no new interface elements` |
 
 ## 八、实测过的写法
 
 2026-12-05 用这套写法生成了十一种特效（完整版 Seedance 2.5，首尾帧模式，每种一条），十一条都得到了连贯、两端贴住页面的特效。下面是哪些话起了作用、哪些没有。每种只有一条，是经验不是定律。
+
+**这十一条都没有写风格句。** 结果是：屏幕原生的几种（粒子方块、光线描边、能量流、数字故障）和界面融为一体；写实材质的几种（液态、玻璃、折纸、水墨、化尘、布帘）动作和衔接都对，但画成了实拍质感，和扁平的界面不是一种画法。下表里这几种的措辞只说明“模型听得懂”，实际使用时要按第三节“风格框定”改写。
+
+随后给液态、水墨、布帘加上风格句、并把材质改写成扁平画法各生成了一条：三条都变成了图形画法（描边的色块波浪、单色的曲线形体、带折线的平面板），和界面搭得上。形体上仍会留一点柔和的渐变明暗；要纯平的色块可以再加 `flat fills with no shading or gradients`，这一句没有试过。
 
 **照着写就出来的：**
 
@@ -149,12 +180,14 @@
 | unrolls from the left edge like a hanging sheet of dark fabric | 布帘盖住了大半个屏幕，包括导航栏 | 体积大的材质（布、烟、液体）会越界。提示词里写它的范围（only within the left third of the screen），并在做特效层时用 `--protect` 保住不能被盖的区域 |
 | The top navigation bar stays in place and unchanged | 多数时候做到了；烟和布帘飘过去时没做到 | 同上，用 `--protect` |
 | 光和色没写，或只写了 glowing | 化尘出了蓝色（取了图标的颜色），故障出了紫色 | 每次都点名颜色（green），需要时排除（no other colours） |
+| a faint, dim green glow … a few dozen tiny glowing motes … staying close to the row（用户要克制） | 整行被绿色填满，边框很亮，光点上百个，有些飘进了上一行 | **faint、dim、a few 这类强弱词基本不起作用**，模型默认把特效画足。要克制就少写东西：只写一种效果，写它具体在哪（a thin line of light along the bottom edge of the row），数量写小而具体（about ten），并写明边界 |
 | The first half second and the last half second hold perfectly still | 几乎都没留静止，5 秒里动了 4.6 秒 | 不用管。做特效层时会自动裁掉静止的部分，这句话留着无害 |
 
-由此补充三条规则：
+由此补充四条规则：
 
 - **材质要在每个阶段都重复一遍，并排除最容易混淆的那个。**
 - **指认元素用它的文字加位置，不用序数。** 生成后先核对动的是不是那个元素，不是就重来。
 - **体积大的效果一定会越界**，别指望提示词管得住，用 `--protect`。
+- **强弱靠写什么来控制，不靠形容词。** 克制的效果，提示词里只出现一样东西。
 
 同一段提示词每次生成的结果不一样。质感和动作基本对、只是细节不满意时，直接再生成一次，不用改提示词。每次重新生成都要先告诉用户要再花一次积分。

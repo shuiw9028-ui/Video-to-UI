@@ -91,8 +91,12 @@ def cmd_frame(a) -> int:
     size = _size(a.size) or stage_size(html)
     with serve(html.parent) as base, browser() as b:
         anim = open_anim(b, html, base, html.parent, size, query="external=1" + (f"&{a.query}" if a.query else ""))
+        shots: list = []
+        if a.names and len(a.names) != len(a.at):
+            raise SystemExit("--names needs one file name for each time in --at")
         for t in a.at:
-            path = out / f"{a.name}_t{t:07.3f}.png"
+            path = out / (a.names[len(shots)] if a.names else f"{a.name}_t{t:07.3f}.png")
+            shots.append(path)
             anim.shot_png(t, path)
             print(path)
         anim.close()
@@ -107,15 +111,19 @@ def cmd_generate(a) -> int:
         raise SystemExit("give --images, or --first (and --last)")
     if a.backend == "jimeng":
         from .jimeng import Jimeng
-        if not a.canvas or not a.credit_ceiling:
-            raise SystemExit("the jimeng backend needs --canvas and --credit-ceiling")
+        if not a.canvas:
+            raise SystemExit("the jimeng backend needs --canvas")
+        if a.yes and not a.credit_ceiling:
+            raise SystemExit("generating needs --credit-ceiling: the quote you were given")
+        # a quote spends nothing, so it needs no ceiling of its own
         provider = Jimeng(a.canvas, model=a.model or "seedance_2.5_flash", resolution=a.resolution or "720p", mode=a.mode,
-                          credit_ceiling=a.credit_ceiling, pad_video=a.pad)
+                          credit_ceiling=a.credit_ceiling or 1, pad_video=a.pad)
         if not a.yes:
             node, credits = provider.save_node(a.prompt, images, a.duration, title=a.title)
             print(f"quoted {credits} credits for {a.duration} s with {provider.model} (node {node} saved on the canvas, not run)")
-            print("nothing generated. Add --yes to generate.")
+            print(f"nothing generated. Add --yes --credit-ceiling {credits} to generate.")
             return 0
+        print(f"generating {a.duration} s with {provider.model}, at most {a.credit_ceiling} credits; this takes 3 to 5 minutes", flush=True)
         print(provider.generate(a.prompt, images, a.duration, a.out))
         return 0
     from .minimax import MiniMaxH3
@@ -213,8 +221,10 @@ def cmd_effect(a) -> int:
     print(f"kept frames {r['kept'][0]}-{r['kept'][1]} of {r['clip_frames']}: {r['frames']} frames, "
           f"{r['effect_seconds']} s at speed {r['speed']}, {r['bytes'] / 1e6:.1f} MB")
     print(f"laid over the page with {r['alignment']}")
-    print(f"seams (0 is a perfect join, about 2 is video noise): into the effect {r['seam_in']}, out of it {r['seam_out']}")
+    print(f"seams (0 is a perfect join, 2 to 4 is video noise, above 5 the clip left the page): "
+          f"into the effect {r['seam_in']}, out of it {r['seam_out']}")
     print(f"{a.out}/index.html")
+    print(f"{a.out}/sheet.png  (the page, ten moments of the effect, the page: look at it)")
     return 0
 
 
@@ -303,6 +313,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--at", type=float, nargs="+", required=True, help="times in seconds")
     p.add_argument("-o", "--out", default="out/frames")
     p.add_argument("--name", default="frame", help="file name prefix")
+    p.add_argument("--names", nargs="+", help="a file name for each time, for example from.png to.png")
     p.add_argument("--size", help="viewport WxH (default: the svg viewBox)")
     p.add_argument("--query", help="extra query string for the page, for example scene=slide")
     p.set_defaults(fn=cmd_frame)
@@ -355,7 +366,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--canvas", help="jimeng: canvas (project) id")
     p.add_argument("--mode", default="m2v", choices=["m2v", "first_last_frame"], help="jimeng: how the pictures are given")
     p.add_argument("--pad", help="jimeng, m2v: a short blank video added as a reference (lowers the price of some models)")
-    p.add_argument("--credit-ceiling", type=int, default=0, help="jimeng: the most credits the clip may cost")
+    p.add_argument("--credit-ceiling", type=int, default=0, help="jimeng: the most credits the clip may cost; needed with --yes, set it to the quote")
     p.add_argument("--title", default="v2ui", help="jimeng: title of the node on the canvas")
     p.add_argument("-o", "--out", default="out/generated")
     p.add_argument("--dry-run", action="store_true", help="minimax: print the request and send nothing (the default without --yes)")
