@@ -98,6 +98,8 @@ class Jimeng:
         """Upload the frames and save a video node without running it. Returns (node id, quoted credits)."""
         if duration != int(duration):
             raise JimengError("the duration is a whole number of seconds")
+        if not prompt.strip():
+            raise JimengError("the prompt is empty")
         named = "{ref1}" in prompt
         if named and self.mode != "m2v":
             raise JimengError("{refN} placeholders need mode m2v")

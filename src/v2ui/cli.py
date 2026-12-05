@@ -109,6 +109,8 @@ def cmd_generate(a) -> int:
     images = a.images or ([a.first] + ([a.last] if a.last else []) if a.first else [])
     if not images:
         raise SystemExit("give --images, or --first (and --last)")
+    if not (a.prompt or "").strip():
+        raise SystemExit("the prompt is empty: nothing sent (an empty prompt would still be billed)")
     if a.backend == "jimeng":
         from .jimeng import Jimeng
         if not a.canvas:

@@ -205,3 +205,11 @@ def test_announced_offers_are_read_and_an_empty_or_broken_answer_is_no_offers():
     assert promotions(answer({"promotions": [{"title": "half price"}]})) == [{"title": "half price"}]
     assert promotions(answer({"guidance": None, "promotions": None})) == []
     assert promotions(lambda args: (1, "not json")) == []
+
+
+def test_an_empty_prompt_is_refused_before_anything_is_sent(tmp_path):
+    first, last, _ = _frames(tmp_path)
+    cli = FakeCli()
+    with pytest.raises(JimengError, match="prompt is empty"):
+        _jimeng(cli, mode="first_last_frame").generate("  ", [first, last], 4, str(tmp_path / "out"))
+    assert not cli.calls
